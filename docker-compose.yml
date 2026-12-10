@@ -1,0 +1,19 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: tracenexus
+      POSTGRES_PASSWORD: tracenexus
+      POSTGRES_DB: tracenexus
+    ports:
+      - "127.0.0.1:5432:5432"  # loopback only: the local credentials are public
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tracenexus -d tracenexus"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
