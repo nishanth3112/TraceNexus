@@ -10,7 +10,7 @@ import re
 from trace_nexus.agents.schemas import AgentText, DecisionResult, PolicyResult, TriageResult
 from trace_nexus.llm.mock import register_mock
 from trace_nexus.schemas.enums import Recommendation, RiskBand
-from trace_nexus.schemas.shared import Claim
+from trace_nexus.schemas.shared import ChatAnswer, Claim
 
 EVIDENCE_LINE = re.compile(r"\[(E\d+)\] \((\w+)\)")
 
@@ -89,8 +89,17 @@ def decision(messages: list[dict[str, str]]) -> DecisionResult:
     )
 
 
+def chat(messages: list[dict[str, str]]) -> ChatAnswer:
+    found = _evidence(messages)
+    cited = _first(found, "list_hit", "transaction")
+    return ChatAnswer(
+        answer=f"(mock) The evidence that answers this is {cited[0]}.", evidence_ids=cited
+    )
+
+
 def register() -> None:
     register_mock(TriageResult, triage)
     register_mock(AgentText, behavioral)
     register_mock(PolicyResult, policy)
     register_mock(DecisionResult, decision)
+    register_mock(ChatAnswer, chat)
