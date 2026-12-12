@@ -107,10 +107,12 @@ def _fetch(params: dict[str, str]) -> Any:
         raise EtherscanError(f"Etherscan request failed: {exc.__class__.__name__}") from exc
 
 
-def get(params: dict[str, str], cached: bool = True) -> Any:
-    """One Etherscan call (chain 1). Returns `result`; raises EtherscanError on API errors."""
+def get(params: dict[str, str], cached: bool = True, max_age: float | None = None) -> Any:
+    """One Etherscan call (chain 1). Returns `result`; raises EtherscanError on API errors.
+    With cached=True the disk copy is used if younger than `max_age` seconds (None: any age)."""
     path = _cache_path(params)
-    if settings.ingestion_mode == "replay" or (cached and path.exists()):
+    fresh = path.exists() and (max_age is None or time.time() - path.stat().st_mtime < max_age)
+    if settings.ingestion_mode == "replay" or (cached and fresh):
         if not path.exists():
             raise EtherscanError(f"Not in the replay cache: {params}")
         return _result(json.loads(path.read_text())["response"])
@@ -150,16 +152,16 @@ def prune_cache(older_than: float) -> int:
     return len(old)
 
 
-def get_address_txs(address: str) -> list[dict]:
-    """The address's latest 1,000 normal transactions (cached)."""
+def get_address_txs(address: str, max_age: float | None = None) -> list[dict]:
+    """The address's latest 1,000 normal transactions (cached up to `max_age` seconds)."""
     params = {"module": "account", "action": "txlist", "address": address}
-    return get(params | {"page": "1", "offset": str(MAX_RECORDS), "sort": "desc"})
+    return get(params | {"page": "1", "offset": str(MAX_RECORDS), "sort": "desc"}, max_age=max_age)
 
 
-def get_address_token_transfers(address: str) -> list[dict]:
-    """The address's latest 1,000 ERC-20 transfers (cached)."""
+def get_address_token_transfers(address: str, max_age: float | None = None) -> list[dict]:
+    """The address's latest 1,000 ERC-20 transfers (cached up to `max_age` seconds)."""
     params = {"module": "account", "action": "tokentx", "address": address}
-    return get(params | {"page": "1", "offset": str(MAX_RECORDS), "sort": "desc"})
+    return get(params | {"page": "1", "offset": str(MAX_RECORDS), "sort": "desc"}, max_age=max_age)
 
 
 def get_token_transfers(contract: str, start_block: int) -> list[dict]:

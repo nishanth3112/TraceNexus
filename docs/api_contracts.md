@@ -93,7 +93,7 @@ These appear in several endpoints and seams. Each is a model in `schemas/shared.
 }
 ```
 
-**RiskFactor** (positive `contribution` pushes the score up):
+**RiskFactor** (`contribution` is the feature's signed log-odds contribution from LightGBM: positive raises the risk, negative lowers it; `top_factors` are the 5 largest by absolute size):
 
 ```json
 {
@@ -444,25 +444,25 @@ Types are from `trace_nexus.schemas`. PR-05 never reads or writes PR-06's tables
 # trace_nexus/services/scoring.py
 def score_address(address: str) -> AddressRisk: ...
 ```
-Scores one address with the LightGBM model from its cached Etherscan history, and attaches list hits from screening.
+Scores one address with the LightGBM model from its Etherscan history (cached copies up to 10 minutes old), and attaches list hits from screening. An address with no history at all scores `0.0` (`low`) with a single `no_history` factor (value and contribution `0.0`), since the model was never trained on one.
 
 ### Etherscan client (PR-01; reused by PR-02)
 
 ```python
 # trace_nexus/clients/etherscan.py
-def get(params: dict[str, str], cached: bool = True) -> Any: ...
+def get(params: dict[str, str], cached: bool = True, max_age: float | None = None) -> Any: ...
 ```
-One Etherscan API V2 call (chainid 1), at most 3 calls/s across the process. Every raw response is written to `data/raw/etherscan/`; `cached=True` returns the disk copy when present (replay mode). Returns `result`; raises `EtherscanError` on API errors.
+One Etherscan API V2 call (chainid 1), at most 3 calls/s across the process. Every raw response is written to `data/raw/etherscan/`; `cached=True` returns the disk copy when it is younger than `max_age` seconds (`None`: any age). With `INGESTION_MODE=replay`, every call returns the disk copy whatever `cached` and `max_age` say, and raises `EtherscanError` when there is none. Returns `result`; raises `EtherscanError` on API errors, which are never cached.
 
 ```python
-def get_address_txs(address: str) -> list[dict]: ...
+def get_address_txs(address: str, max_age: float | None = None) -> list[dict]: ...
 ```
-The address's latest 1,000 normal transactions (cached), for PR-01 features.
+The address's latest 1,000 normal transactions (`sort=desc`, cached), for PR-01 features. Training never expires the cache; `score_address` passes `max_age=600`.
 
 ```python
-def get_address_token_transfers(address: str) -> list[dict]: ...
+def get_address_token_transfers(address: str, max_age: float | None = None) -> list[dict]: ...
 ```
-The address's latest 1,000 ERC-20 transfers (cached), for PR-01 features.
+The address's latest 1,000 ERC-20 transfers (`sort=desc`, cached), for PR-01 features; `max_age` as above.
 
 ```python
 def get_token_transfers(contract: str, start_block: int) -> list[dict]: ...
@@ -480,7 +480,7 @@ A block with its full transactions, the latest when `number` is `None` (not cach
 # trace_nexus/services/labels.py
 def load_lists() -> dict[str, list[ListHit]]: ...
 ```
-Address → hits from the newest OFAC SDN (0xB10C extract) and ScamSniffer snapshots in `data/raw/labels/`, downloading them if none exist; cached in memory.
+Address → hits from the newest OFAC SDN (0xB10C extract) and ScamSniffer snapshots committed in `trace_nexus/artifacts/labels/` (`ml/refresh_lists.py` downloads new ones); cached in memory. Neither list names entities, so `label` is `null`.
 
 ```python
 def screen(address: str) -> list[ListHit]: ...
