@@ -13,6 +13,21 @@ jobs:
     runs-on: ubuntu-latest
     env:
       LLM_MODE: mock
+      TEST_DATABASE_URL: postgresql+psycopg://tracenexus:tracenexus@localhost:5432/tracenexus_test
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: tracenexus
+          POSTGRES_PASSWORD: tracenexus
+          POSTGRES_DB: tracenexus
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tracenexus -d tracenexus"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.2
