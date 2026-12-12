@@ -73,17 +73,6 @@ export function ErrorState({ error }: { error: Error }) {
   )
 }
 
-export function ComingSoon({ title, pr }: { title: string; pr: string }) {
-  return (
-    <div>
-      <PageHeader title={title} />
-      <div className="rounded-lg border border-dashed p-10 text-center text-sm text-muted-foreground">
-        Lands in {pr}.
-      </div>
-    </div>
-  )
-}
-
 export function NotFound() {
   return (
     <div>

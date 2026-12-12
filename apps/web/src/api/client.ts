@@ -13,6 +13,7 @@ import type {
   DecisionChoice,
   DecisionResult,
   EventsPage,
+  IntelligenceSummary,
   Investigation,
   InvestigationCreated,
   Page,
@@ -120,6 +121,7 @@ const realApi = {
     }),
   listAudit: (id: string, args: PageArgs = {}) =>
     request<Page<AuditEntry>>(`/api/investigations/${id}/audit`, { query: page(args) }),
+  intelligenceSummary: () => request<IntelligenceSummary>('/api/intelligence/summary'),
 }
 
 export type Api = typeof realApi

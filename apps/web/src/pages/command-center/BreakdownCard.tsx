@@ -7,7 +7,13 @@ export interface BreakdownRow {
   barClass?: string
 }
 
-export function BreakdownCard({ title, rows }: { title: string; rows: BreakdownRow[] }) {
+interface Props {
+  title: string
+  rows: BreakdownRow[]
+  wide?: boolean // longer labels, such as routing reasons
+}
+
+export function BreakdownCard({ title, rows, wide = false }: Props) {
   const max = Math.max(1, ...rows.map((r) => r.value))
   return (
     <Card>
@@ -17,7 +23,10 @@ export function BreakdownCard({ title, rows }: { title: string; rows: BreakdownR
       <CardContent className="flex flex-col gap-3">
         {rows.map((row) => (
           <div key={row.label} className="flex items-center gap-3">
-            <span className="w-28 shrink-0 truncate text-sm text-muted-foreground">
+            <span
+              className={`${wide ? 'w-56' : 'w-28'} shrink-0 truncate text-sm text-muted-foreground`}
+              title={row.label}
+            >
               {row.label}
             </span>
             <div className="h-2 min-w-8 flex-1 overflow-hidden rounded-full bg-muted">

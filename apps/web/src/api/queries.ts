@@ -25,6 +25,13 @@ export const useTransactions = (filters: TransactionFilters) =>
     getNextPageParam: (last) => last.next_cursor,
   })
 
+export const useIntelligenceSummary = () =>
+  useQuery({
+    queryKey: ['intelligence-summary'],
+    queryFn: api.intelligenceSummary,
+    refetchInterval: 60_000,
+  })
+
 export const useAddressRisk = (address: string | null) =>
   useQuery({
     queryKey: ['address-risk', address],
