@@ -1,0 +1,90 @@
+import { Activity, BrainCircuit, LayoutDashboard, ListTree, SearchCheck } from 'lucide-react'
+import { NavLink, Outlet } from 'react-router'
+import { USE_MOCKS } from '@/api/client'
+import { Badge } from '@/components/ui/badge'
+import { cn } from '@/lib/utils'
+
+const NAV = [
+  { to: '/', label: 'Command Center', icon: LayoutDashboard, end: true },
+  { to: '/transactions', label: 'Transaction Explorer', icon: ListTree, end: false },
+  { to: '/investigations', label: 'Investigation Workspace', icon: SearchCheck, end: false },
+  { to: '/intelligence', label: 'Agent Intelligence', icon: BrainCircuit, end: false },
+]
+
+function Sidebar() {
+  return (
+    <aside className="hidden w-60 shrink-0 flex-col border-r bg-sidebar md:flex">
+      <div className="flex h-14 items-center gap-2 border-b px-4">
+        <Activity className="size-5 text-primary" />
+        <span className="font-semibold tracking-tight">Trace Nexus</span>
+      </div>
+      <nav className="flex flex-col gap-1 p-2">
+        {NAV.map(({ to, label, icon: Icon, end }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={end}
+            className={({ isActive }) =>
+              cn(
+                'flex items-center gap-2 rounded-md px-3 py-2 text-sm text-sidebar-foreground/80 hover:bg-sidebar-accent',
+                isActive && 'bg-sidebar-accent font-medium text-sidebar-foreground',
+              )
+            }
+          >
+            <Icon className="size-4" />
+            {label}
+          </NavLink>
+        ))}
+      </nav>
+    </aside>
+  )
+}
+
+function MobileNav() {
+  return (
+    <nav className="flex gap-1 overflow-x-auto border-b px-2 py-2 md:hidden">
+      {NAV.map(({ to, label, end }) => (
+        <NavLink
+          key={to}
+          to={to}
+          end={end}
+          className={({ isActive }) =>
+            cn('rounded-md px-2 py-1 text-xs whitespace-nowrap', isActive && 'bg-muted font-medium')
+          }
+        >
+          {label}
+        </NavLink>
+      ))}
+    </nav>
+  )
+}
+
+export function AppLayout() {
+  return (
+    <div className="flex min-h-svh">
+      <Sidebar />
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex h-14 items-center justify-between border-b px-4 md:px-6">
+          <span className="text-sm text-muted-foreground">Agents recommend. Analysts decide.</span>
+          {USE_MOCKS && <Badge variant="outline">Mock data</Badge>}
+        </header>
+        <MobileNav />
+        <main className="flex-1 p-4 md:p-6">
+          <Outlet />
+        </main>
+        <footer className="border-t px-4 py-3 text-xs text-muted-foreground md:px-6">
+          Powered by{' '}
+          <a
+            href="https://etherscan.io/apis"
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-2"
+          >
+            Etherscan.io APIs
+          </a>
+          . Public chain data only; nothing is frozen or moved automatically.
+        </footer>
+      </div>
+    </div>
+  )
+}
