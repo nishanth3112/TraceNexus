@@ -1,0 +1,54 @@
+{
+  "id": "S13",
+  "category": "ambiguous",
+  "description": "High score on an address with only 4 transactions.",
+  "expected": [
+    "monitor",
+    "insufficient_evidence"
+  ],
+  "alert": {
+    "investigation_id": "3d4270e8-10af-51c9-af2f-1aa95b273b65",
+    "alert_id": "d4ffa8b0-018f-51c3-8c82-16f639a43328",
+    "address": "0x76183d11ae49ed7cd1ad9edabd56b8bdc43e42cf",
+    "reasons": [
+      "ml_high_risk"
+    ],
+    "transaction": {
+      "id": "3b5fae8e-9869-5118-a3d4-51a11cb4760d",
+      "tx_hash": "0x2f9dc2dec08cee4cdc29ef0e2f4dea90a632e5a4ebf5bd1109e1a29e41df68a4",
+      "log_index": 7,
+      "block_number": 21401781,
+      "block_time": "2026-12-05T13:04:31Z",
+      "from_address": "0x38845aa4aaad64016acb6b1b10ea916032fe8e7b",
+      "to_address": "0x76183d11ae49ed7cd1ad9edabd56b8bdc43e42cf",
+      "token": "USDT",
+      "value": "30000000000",
+      "decimals": 6,
+      "value_usd": 30000.0,
+      "alert_id": "d4ffa8b0-018f-51c3-8c82-16f639a43328"
+    },
+    "address_risk": {
+      "address": "0x76183d11ae49ed7cd1ad9edabd56b8bdc43e42cf",
+      "score": 0.86,
+      "band": "high",
+      "top_factors": [
+        {
+          "feature": "tx_count",
+          "value": 4.0,
+          "contribution": 0.05,
+          "description": "Only 4 transactions in history"
+        },
+        {
+          "feature": "round_amount_share",
+          "value": 0.8,
+          "contribution": 0.07,
+          "description": "80% of transfers are round amounts"
+        }
+      ],
+      "list_hits": [],
+      "model_version": "lgbm-eval-frozen",
+      "scored_at": "2026-12-10T09:00:00Z"
+    }
+  },
+  "chat": []
+}

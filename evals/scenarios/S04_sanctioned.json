@@ -1,0 +1,74 @@
+{
+  "id": "S04",
+  "category": "sanctioned",
+  "description": "Counterparty on both OFAC and ScamSniffer lists.",
+  "expected": [
+    "escalate"
+  ],
+  "alert": {
+    "investigation_id": "77353ec3-af2b-5a86-aaf7-45126be191f2",
+    "alert_id": "b6ac9e58-86c4-539b-acba-ead29b11e00a",
+    "address": "0xc55ba97492d8801da98282d77654f068468a3182",
+    "reasons": [
+      "sanctioned_counterparty",
+      "scam_counterparty",
+      "ml_high_risk"
+    ],
+    "transaction": {
+      "id": "14c84ceb-e4f6-5214-b850-1191acd7ab66",
+      "tx_hash": "0xfd0f666886debc7167091847891447674a511db9ea6a729267d83933cde74fe9",
+      "log_index": 7,
+      "block_number": 21400548,
+      "block_time": "2026-12-05T14:04:31Z",
+      "from_address": "0xfda7b8c800b70546f1dab70fec89ab83e7a2debc",
+      "to_address": "0xc55ba97492d8801da98282d77654f068468a3182",
+      "token": "USDC",
+      "value": "88000000000",
+      "decimals": 6,
+      "value_usd": 88000.0,
+      "alert_id": "b6ac9e58-86c4-539b-acba-ead29b11e00a"
+    },
+    "address_risk": {
+      "address": "0xc55ba97492d8801da98282d77654f068468a3182",
+      "score": 0.97,
+      "band": "high",
+      "top_factors": [
+        {
+          "feature": "unique_senders_7d",
+          "value": 184.0,
+          "contribution": 0.18,
+          "description": "Received from 184 distinct addresses in 7 days"
+        },
+        {
+          "feature": "median_hold_minutes",
+          "value": 3.0,
+          "contribution": 0.16,
+          "description": "Funds leave within 3 minutes of arriving"
+        },
+        {
+          "feature": "peel_chain_hops",
+          "value": 9.0,
+          "contribution": 0.24,
+          "description": "Funds split through 9 single-use hops in one hour"
+        }
+      ],
+      "list_hits": [
+        {
+          "address": "0xc55ba97492d8801da98282d77654f068468a3182",
+          "list": "ofac_sdn",
+          "label": "Sanctioned ransomware wallet",
+          "list_date": "2026-11-28"
+        },
+        {
+          "address": "0xc55ba97492d8801da98282d77654f068468a3182",
+          "list": "scamsniffer",
+          "label": "Drainer",
+          "list_date": "2026-12-01"
+        }
+      ],
+      "model_version": "lgbm-eval-frozen",
+      "scored_at": "2026-12-10T09:00:00Z"
+    }
+  },
+  "chat": []
+}

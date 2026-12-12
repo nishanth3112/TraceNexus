@@ -1,0 +1,60 @@
+{
+  "id": "S14",
+  "category": "ambiguous",
+  "description": "Score just over the threshold with mixed factors.",
+  "expected": [
+    "monitor",
+    "close"
+  ],
+  "alert": {
+    "investigation_id": "300f0472-8244-5d85-95ea-11cc156ec9f2",
+    "alert_id": "1261105c-22fd-583a-b960-f19375fef133",
+    "address": "0x2feef001a7a2a8af874da26062397adc27f3d6a3",
+    "reasons": [
+      "ml_high_risk"
+    ],
+    "transaction": {
+      "id": "8ed543c6-e7f0-51b4-9ec3-760c486302ad",
+      "tx_hash": "0x269d58218441b8b2dbb849583bc84ed1baf072efbe9298153d97dd5d5749f47b",
+      "log_index": null,
+      "block_number": 21401918,
+      "block_time": "2026-12-06T14:04:31Z",
+      "from_address": "0xd5baf6a294a85bdb455ec006ffbe8d4000329ec6",
+      "to_address": "0x2feef001a7a2a8af874da26062397adc27f3d6a3",
+      "token": "ETH",
+      "value": "18000000000000000000",
+      "decimals": 18,
+      "value_usd": 61200.0,
+      "alert_id": "1261105c-22fd-583a-b960-f19375fef133"
+    },
+    "address_risk": {
+      "address": "0x2feef001a7a2a8af874da26062397adc27f3d6a3",
+      "score": 0.85,
+      "band": "high",
+      "top_factors": [
+        {
+          "feature": "new_token_share",
+          "value": 0.6,
+          "contribution": 0.09,
+          "description": "60% of inflows are unlisted tokens"
+        },
+        {
+          "feature": "age_days",
+          "value": 2210.0,
+          "contribution": -0.08,
+          "description": "Address active for over 6 years"
+        },
+        {
+          "feature": "counterparty_exchange_share",
+          "value": 0.92,
+          "contribution": 0.12,
+          "description": "92% of volume is with labelled exchange hot wallets"
+        }
+      ],
+      "list_hits": [],
+      "model_version": "lgbm-eval-frozen",
+      "scored_at": "2026-12-10T09:00:00Z"
+    }
+  },
+  "chat": []
+}

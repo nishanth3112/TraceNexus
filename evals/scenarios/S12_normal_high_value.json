@@ -1,0 +1,59 @@
+{
+  "id": "S12",
+  "category": "normal_high_value",
+  "description": "Model-only flag with a peel chain pattern and fast outflows: monitor.",
+  "expected": [
+    "monitor"
+  ],
+  "alert": {
+    "investigation_id": "09c6cef9-0f33-5215-bea4-34161c4b8ab8",
+    "alert_id": "ee596826-12d4-5ff6-a102-7103fbbe70de",
+    "address": "0xdd0523f9d644bf63ecaf4f01de6169d59d54d750",
+    "reasons": [
+      "ml_high_risk"
+    ],
+    "transaction": {
+      "id": "a100d8ed-b569-5eba-bb3b-5245a8b45f16",
+      "tx_hash": "0x93c2a359c0b8cc8888d12ac7691b1f6e3f36a344200bf6a50dc088c8841e5a36",
+      "log_index": null,
+      "block_number": 21401644,
+      "block_time": "2026-12-04T12:04:31Z",
+      "from_address": "0xc472ae3964d97ddd436cb072023b65bcddf7177c",
+      "to_address": "0xdd0523f9d644bf63ecaf4f01de6169d59d54d750",
+      "token": "ETH",
+      "value": "75000000000000000000",
+      "decimals": 18,
+      "value_usd": 255000.0,
+      "alert_id": "ee596826-12d4-5ff6-a102-7103fbbe70de"
+    },
+    "address_risk": {
+      "address": "0xdd0523f9d644bf63ecaf4f01de6169d59d54d750",
+      "score": 0.93,
+      "band": "high",
+      "top_factors": [
+        {
+          "feature": "peel_chain_hops",
+          "value": 9.0,
+          "contribution": 0.24,
+          "description": "Funds split through 9 single-use hops in one hour"
+        },
+        {
+          "feature": "median_hold_minutes",
+          "value": 3.0,
+          "contribution": 0.16,
+          "description": "Funds leave within 3 minutes of arriving"
+        },
+        {
+          "feature": "age_days",
+          "value": 2.0,
+          "contribution": 0.21,
+          "description": "Address first seen 2 days ago"
+        }
+      ],
+      "list_hits": [],
+      "model_version": "lgbm-eval-frozen",
+      "scored_at": "2026-12-10T09:00:00Z"
+    }
+  },
+  "chat": []
+}

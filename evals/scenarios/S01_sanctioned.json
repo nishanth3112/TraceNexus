@@ -1,0 +1,67 @@
+{
+  "id": "S01",
+  "category": "sanctioned",
+  "description": "OFAC-listed counterparty, model agrees (high).",
+  "expected": [
+    "escalate"
+  ],
+  "alert": {
+    "investigation_id": "acec4149-48d3-5480-816e-c01110748af8",
+    "alert_id": "260bb110-c4c2-51ef-b0b4-290af5bd0bb9",
+    "address": "0xefed95cc2837d9a2a84597d333cf1a7d9497669f",
+    "reasons": [
+      "sanctioned_counterparty",
+      "ml_high_risk"
+    ],
+    "transaction": {
+      "id": "e2fd1bc8-2506-59de-a42a-d4b17a568b4c",
+      "tx_hash": "0xbb8c13b0285a8fb48906efeb549e71ed2c9b943529158939edc854361a02ded7",
+      "log_index": null,
+      "block_number": 21400137,
+      "block_time": "2026-12-02T11:04:31Z",
+      "from_address": "0xfac7f5a08084139f97b0e87cd5941fdbd659eef7",
+      "to_address": "0xefed95cc2837d9a2a84597d333cf1a7d9497669f",
+      "token": "ETH",
+      "value": "42500000000000000000",
+      "decimals": 18,
+      "value_usd": 144500.0,
+      "alert_id": "260bb110-c4c2-51ef-b0b4-290af5bd0bb9"
+    },
+    "address_risk": {
+      "address": "0xefed95cc2837d9a2a84597d333cf1a7d9497669f",
+      "score": 0.94,
+      "band": "high",
+      "top_factors": [
+        {
+          "feature": "peel_chain_hops",
+          "value": 9.0,
+          "contribution": 0.24,
+          "description": "Funds split through 9 single-use hops in one hour"
+        },
+        {
+          "feature": "median_hold_minutes",
+          "value": 3.0,
+          "contribution": 0.16,
+          "description": "Funds leave within 3 minutes of arriving"
+        },
+        {
+          "feature": "age_days",
+          "value": 2.0,
+          "contribution": 0.21,
+          "description": "Address first seen 2 days ago"
+        }
+      ],
+      "list_hits": [
+        {
+          "address": "0xefed95cc2837d9a2a84597d333cf1a7d9497669f",
+          "list": "ofac_sdn",
+          "label": "Sanctioned mixer deposit",
+          "list_date": "2026-11-28"
+        }
+      ],
+      "model_version": "lgbm-eval-frozen",
+      "scored_at": "2026-12-10T09:00:00Z"
+    }
+  },
+  "chat": []
+}
