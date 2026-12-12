@@ -5,16 +5,27 @@ Until that module exists, nothing is listed, so no list alerts are created.
 """
 
 import logging
+from collections.abc import Callable
 
 from trace_nexus.schemas.shared import ListHit
 
 logger = logging.getLogger(__name__)
 
-try:
-    from trace_nexus.services.labels import screen as _labels_screen  # PR-01
-except ImportError:
-    _labels_screen = None
-    logger.warning("services.labels is missing (PR-01 not merged): transfers are not screened")
+
+def _load_labels_screen() -> Callable[[str], list[ListHit]] | None:
+    """PR-01's screen, or None while services/labels.py doesn't exist. Any other import error
+    (a bug or missing dependency inside labels.py) is raised, so screening never fails silently."""
+    try:
+        from trace_nexus.services.labels import screen  # PR-01
+    except ModuleNotFoundError as exc:
+        if exc.name != "trace_nexus.services.labels":
+            raise
+        logger.warning("services.labels is missing (PR-01 not merged): transfers are not screened")
+        return None
+    return screen
+
+
+_labels_screen = _load_labels_screen()
 
 
 def screen(address: str) -> list[ListHit]:
