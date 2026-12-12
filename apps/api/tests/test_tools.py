@@ -93,6 +93,12 @@ def test_an_etherscan_failure_gives_no_score_and_none_is_invented(
     assert "No ML risk score" in risk_score.TOOL.invoke({"address": A})
 
 
+def test_pr01_scores_the_fixture_history() -> None:
+    [finding] = run_tool(risk_score.TOOL, address=A)
+    assert finding.kind == EvidenceKind.MODEL_SCORE
+    assert finding.source.startswith("model:")
+
+
 def test_risk_finding_reports_score_band_and_factors() -> None:
     risk = AddressRisk(
         address=A,
