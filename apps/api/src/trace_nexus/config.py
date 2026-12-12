@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     # replay: Etherscan responses come only from the disk cache in raw_data_dir/etherscan.
     ingestion_mode: Literal["live", "replay"] = "live"
     raw_data_dir: Path = Path("data/raw")
+    knowledge_dir: Path = Path("data/knowledge")  # RAG documents, ingested into pgvector
 
 
 settings = Settings()
