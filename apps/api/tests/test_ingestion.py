@@ -281,3 +281,14 @@ def test_full_pages_are_followed_and_the_last_block_refetched(
     assert starts == [start, start + 3]  # the partial last block is fetched again
     assert len(rows) == 1010
     assert state.last_block == start + 3
+
+
+def test_token_logs_behind_the_eth_head_are_not_skipped(
+    db: Session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    logs = fixture("logs_usdt.json")["result"]
+    newest = max(int(log["blockNumber"], 16) for log in logs)
+    monkeypatch.setattr(etherscan, "get_token_transfers", lambda contract, start: logs)
+    state = IngestionState(source="usdt", last_block=newest - 3)
+    ingestion._fetch_token(state, "USDT", head=newest + 2)  # the log index lags the proxy head
+    assert state.last_block == newest  # next tick starts at newest + 1, not head + 1

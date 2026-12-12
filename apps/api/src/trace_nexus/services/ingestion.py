@@ -241,6 +241,8 @@ def _fetch_eth(state: IngestionState, eth_usd: float | None) -> tuple[list[Row],
 def _fetch_token(state: IngestionState, token: str, head: int | None) -> list[Row]:
     if state.last_block is None and head is None:
         raise EtherscanError("No chain head yet to start from")
+    # The ETH head only seeds a new source; after that, follow the log index itself, which
+    # can lag the proxy head by a block or two.
     start = head if state.last_block is None else state.last_block + 1
     rows: list[Row] = []
     for _ in range(MAX_LOG_PAGES_PER_TICK):
@@ -248,7 +250,7 @@ def _fetch_token(state: IngestionState, token: str, head: int | None) -> list[Ro
         rows += normalize_logs(logs, token)
         newest = max((r["block_number"] for r in rows), default=start - 1)
         if len(logs) < etherscan.MAX_RECORDS:  # caught up
-            state.last_block = max(newest, head or 0, start - 1)
+            state.last_block = max(newest, start - 1)
             return rows
         start = newest if newest > start else start + 1  # newest block may be partial: refetch
     state.last_block = start - 1  # still behind; continue next tick
