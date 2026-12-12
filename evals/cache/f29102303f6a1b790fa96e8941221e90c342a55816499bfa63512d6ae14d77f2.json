@@ -1,0 +1,32 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 8691,
+  "output": {
+    "summary": "The alert is based on a high ML risk score (0.89) for the flagged Ethereum address 0xa09bac5a1a0e60d8fd32af267edba0dc5092235d. The score is not a definitive proof of wrongdoing, but rather a signal to investigate further. The transaction in question involves 55,000 USDT from the counterparty to the flagged address. The policy emphasizes that a high score alone is not sufficient for escalation and that false positives are common due to shared infrastructure, exchange activity, and other factors.",
+    "claims": [
+      {
+        "text": "The ML risk score is not a definitive proof of wrongdoing and should not be treated as such. It is derived from historical patterns and is not a current list match.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "A high ML score alone is not sufficient to justify escalation. The policy recommends a closer look but not immediate action without further evidence.",
+        "evidence_ids": [
+          "E3",
+          "E5"
+        ]
+      },
+      {
+        "text": "The transaction involves a large sum of USDT, which may warrant further investigation to determine if the address is involved in suspicious activity, such as theft or fraud.",
+        "evidence_ids": [
+          "E1",
+          "E5"
+        ]
+      }
+    ]
+  }
+}

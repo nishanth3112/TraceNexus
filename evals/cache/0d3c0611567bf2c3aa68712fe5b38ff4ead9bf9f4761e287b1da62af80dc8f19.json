@@ -1,0 +1,24 @@
+{
+  "setup": "agents_single",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1210,
+  "output": {
+    "risk_band": "medium",
+    "summary": "Address 0x76183d11ae49ed7cd1ad9edabd56b8bdc43e42cf received 30,000 USDT from 0x38845aa4aaad64016acb6b1b10ea916032fe8e7b. The transaction triggered an ml_high_risk alert with a score of 0.86. However, since a model score alone without a list hit is not definitive proof of fraud, the risk band is assessed as medium.",
+    "claims": [
+      {
+        "text": "Address 0x76183d11ae49ed7cd1ad9edabd56b8bdc43e42cf received 30,000 USDT from counterparty 0x38845aa4aaad64016acb6b1b10ea916032fe8e7b.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The machine learning model assigned a high risk score of 0.86 based on limited transaction history and round amounts, but there is no confirmed list hit.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 36715,
+  "output": {
+    "summary": "The flagged Ethereum address has a high ML risk score due to suspicious transaction behavior, such as rapid fund movement and new address activity. The alert is based on model output, but the playbook emphasizes that ML scores alone are not sufficient to justify escalation. Analysts should review the evidence and determine if the pattern matches known false positives or indicates malicious activity.",
+    "claims": [
+      {
+        "text": "The ML risk score of 0.93 is based on historical patterns from the LightGBM model, but it is not proof of wrongdoing and should not be the sole basis for escalation.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "The transaction shows a large movement of 75 ETH in a short time, which is a suspicious pattern but not definitive evidence of malicious activity.",
+        "evidence_ids": [
+          "E1",
+          "E2"
+        ]
+      },
+      {
+        "text": "The address is new and has few transactions, which can lead to an unstable or misleading ML score due to lack of data.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      }
+    ]
+  }
+}

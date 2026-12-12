@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 7949,
+  "output": {
+    "text": "{\n  \"summary\": \"The flagged address has a high ML risk score of 0.86, and a large USDT transfer from the counterparty was identified. Further investigation is required to identify any fan-out or suspicious patterns.\",\n  \"claims\": [\n    {\n      \"text\": \"The flagged address received 640,000 USDT from the counterparty on 2026-12-01.\",\n      \"evidence_ids\": [\"E1\"]\n    },\n    {\n      \"text\": \"The ML risk score for the flagged address is 0.86, indicating a high risk of fraudulent activity.\",\n      \"evidence_ids\": [\"E2\"]\n    }\n  ]\n}"
+  }
+}

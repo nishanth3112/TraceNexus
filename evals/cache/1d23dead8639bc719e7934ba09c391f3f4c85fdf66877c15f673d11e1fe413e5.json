@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 10237,
+  "output": {
+    "text": "The flagged address is associated with a high ML risk score and is listed as an Investment scam collector by ScamSniffer. It received a large USDT transfer from the counterparty. Further analysis is needed to confirm suspicious activity."
+  }
+}

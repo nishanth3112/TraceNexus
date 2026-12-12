@@ -1,0 +1,29 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 18257,
+  "output": {
+    "summary": "The alert involves a transfer from a counterparty on the ScamSniffer list, which is flagged as a 'Fake airdrop site'. According to the team-written playbook, the presence of a ScamSniffer hit alone is typically 'monitor' unless there is a converging-victims pattern. The ML model gives the flagged address a low risk score, which is not conclusive evidence of malicious intent. Further investigation is needed to determine if the flagged address is part of a larger scam pattern.",
+    "claims": [
+      {
+        "text": "The counterparty address 0xccd892ebc1a9fd6392f8799b5a79f65e7d75f883 is on the ScamSniffer list as a 'Fake airdrop site', indicating it may be part of a phishing scheme.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "According to the team-written playbook, a counterparty on the ScamSniffer list with no additional evidence of a converging-victims pattern should typically be 'monitor' rather than 'escalate'.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "The ML model assigned a low risk score to the flagged address, which may indicate it is not a high-priority threat, but this is not a definitive indicator of malicious intent.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

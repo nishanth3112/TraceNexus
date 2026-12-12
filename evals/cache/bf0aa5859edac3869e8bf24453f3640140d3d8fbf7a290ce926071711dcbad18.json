@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 13085,
+  "output": {
+    "text": "{\"summary\": \"The flagged address received a large USDT transfer from the counterparty and has a high ML risk score due to significant volume and activity with exchange wallets.\", \"claims\": [{\"text\": \"The flagged address received 2,400,000 USDT from the counterparty on 2026-12-01.\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"The ML risk score for the flagged address is 0.86, indicating high risk due to USD 48M moved in 30 days and activity with exchange hot wallets.\", \"evidence_ids\": [\"E2\"]}]}"
+  }
+}

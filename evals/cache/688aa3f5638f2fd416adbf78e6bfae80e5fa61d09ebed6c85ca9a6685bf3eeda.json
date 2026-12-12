@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 923,
+  "output": {
+    "text": "Thought: I have reviewed the available data and evidence regarding the flagged address. \nFinal Answer: The flagged address 0xf050f76cb8f561c0c9ede29d705a9f2eb1b63334 received 40 ETH from counterparty 0xb014631891fabf74cbeb1d6d9f3286e685e0940f [E1]. The address exhibits a high ML risk score of 0.90 due to being first seen 2 days ago, receiving funds from 184 distinct addresses in 7 days, and quickly transferring funds out within 3 minutes [E2]."
+  }
+}

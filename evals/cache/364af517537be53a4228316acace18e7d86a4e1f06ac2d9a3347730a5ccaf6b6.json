@@ -1,0 +1,31 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1207,
+  "output": {
+    "summary": "This report evaluates the applicability of sanctions policies and playbooks for an alert involving a sanctioned counterparty and a low ML risk score.",
+    "claims": [
+      {
+        "text": "The alert is triggered by a sanctioned counterparty where the address is on the OFAC SDN list from the snapshot date of 2026-11-28.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ]
+      },
+      {
+        "text": "The playbook notes that an exact match on the SDN list warrants escalation regardless of the low ML risk score, though analysts make the final decision.",
+        "evidence_ids": [
+          "E2",
+          "E4"
+        ]
+      },
+      {
+        "text": "Official OFAC FAQs state that blocked virtual property must be reported to OFAC within 10 business days and annually thereafter.",
+        "evidence_ids": [
+          "E5"
+        ]
+      }
+    ]
+  }
+}

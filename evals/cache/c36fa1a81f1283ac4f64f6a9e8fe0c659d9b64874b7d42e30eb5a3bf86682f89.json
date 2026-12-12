@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 1417,
+  "output": {
+    "text": "Thought: I now know the final answer\nFinal Answer: The flagged address 0x97b284c71ce63de20c91f50692d7d18d274db0d0 received 310 ETH from the sanctioned counterparty 0x9f0c37a966788245518407283592b97f9f336f7a [E1]. The address has an ML risk score of 0.55 driven by USD 48M moved in 30 days and 80% round amount transfers [E2], and is on the OFAC SDN list [E3].\n{\"summary\": \"The flagged address received a large transfer from a sanctioned counterparty and exhibits high-risk laundering indicators including massive volume and round-amount transfers.\", \"claims\": [{\"text\": \"Received 310 ETH from sanctioned counterparty 0x9f0c37a966788245518407283592b97f9f336f7a.\", \"evidence_ids\": [\"E1\"]}, {\text\": \"ML risk score is 0.55 with USD 48M moved in 30 days and 80% round amount transfers.\", \"evidence_ids\": [\"E2\"]}, {\text\": \"Address is on the OFAC SDN list.\", \"evidence_ids\": [\"E3\"]}]}"
+  }
+}

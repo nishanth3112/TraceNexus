@@ -1,0 +1,31 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1213,
+  "output": {
+    "summary": "The alerted address received 30,000 USDT from a counterparty and triggered a high ML risk score due to having few transactions and round amounts, requiring analysts to evaluate model limitations and potential false positive causes.",
+    "claims": [
+      {
+        "text": "The ML model score is 0.86 in the high band, but the team-written playbook notes that model scores are probabilities from historical patterns rather than proof, and new or low-activity addresses get unstable scores.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "Team guidance states that a high ML score should be treated as a reason to look closer and never as the sole basis for escalation.",
+        "evidence_ids": [
+          "E3",
+          "E5"
+        ]
+      },
+      {
+        "text": "Playbook policy on false positives indicates that receiving unsolicited transfers or interacting with certain entities can be common causes that need checking.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 978,
+  "output": {
+    "text": "Thought: The tool result indicates that address history is unavailable, so I will rely on the provided evidence.\nFinal Answer: The flagged address 0xb8c54095e1440da24c4a74c13331e4fc27c593d5 received 3.1 ETH from the counterparty 0x4df37e66df7f3906a63844ce43288148eb900d3d [E1]. The address has an ML risk score of 0.48 with round amounts and unlisted tokens as top factors [E2]. Additionally, it is listed on the ScamSniffer list as a wallet drainer [E3]."
+  }
+}

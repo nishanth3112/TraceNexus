@@ -1,0 +1,30 @@
+{
+  "setup": "agents_single",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1221,
+  "output": {
+    "risk_band": "high",
+    "summary": "Address 0xce3cfdf9697b12fe3d9681af92254558c4316bcf received 900 USDC from a counterparty. Although the machine learning risk band is low with a score of 0.30, the address is explicitly listed on the ScamSniffer list as a spam token airdropper. A list hit outweighs the model score, elevating the overall risk.",
+    "claims": [
+      {
+        "text": "Address 0xce3cfdf9697b12fe3d9681af92254558c4316bcf received 900 USDC from counterparty 0xf9ab3b770b79d124892c43b5c4a99fec6b0324e4.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is 0.30 in the low band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The address is on the ScamSniffer list as a spam token airdropper.",
+        "evidence_ids": [
+          "E3"
+        ]
+      }
+    ]
+  }
+}

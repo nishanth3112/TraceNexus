@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 1085,
+  "output": {
+    "text": "Thought: I now know the final answer\nFinal Answer: {\"summary\": \"The flagged address received 150 USDC from the counterparty and is associated with a fake airdrop site scam.\", \"claims\": [{\"text\": \"150 USDC was transferred from 0xccd892ebc1a9fd6392f8799b5a79f65e7d75f883 to 0xd33dfca845748106671d7eacc9772f9cf1a84693 on 2026-12-08.\", \"evidence_ids\": [\"E1\"]}, {\n\"text\": \"Address 0xd33dfca845748106671d7eacc9772f9cf1a84693 is listed on the ScamSniffer list as a Fake airdrop site.\", \"evidence_ids\": [\"E3\"]}]}"
+  }
+}

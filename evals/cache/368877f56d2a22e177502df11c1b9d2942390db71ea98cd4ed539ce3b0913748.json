@@ -1,0 +1,31 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 2403,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The flagged address generated a high machine learning risk score driven by exchange hot-wallet volume and high historical activity, with no concurrent list match or confirmed fraud. Therefore, the case presents a single weak or unconfirmed signal warranting a monitor recommendation.",
+    "claims": [
+      {
+        "text": "A transfer of 640,000 USDT occurred from 0xf95311cd0d54bcb0f1150df12525e1890ead5670 to the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The machine learning risk score for the flagged address is 0.86, driven by high volume with exchange hot wallets and substantial activity over 30 days.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "A high ML score with no list hit is treated as a single weak signal, suggesting a monitor recommendation.",
+        "evidence_ids": [
+          "E5"
+        ]
+      }
+    ]
+  }
+}

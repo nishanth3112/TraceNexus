@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 6036,
+  "output": {
+    "text": "{\"summary\": \"The tools failed to retrieve additional data due to Etherscan unavailability, preventing further investigation into the flagged address's transaction patterns.\", \"claims\": [{\"text\": \"The flagged address received 18 ETH from the counterparty on 2026-12-06.\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"The ML risk score for the flagged address is 0.85, indicating high risk.\", \"evidence_ids\": [\"E2\"]}]}"
+  }
+}

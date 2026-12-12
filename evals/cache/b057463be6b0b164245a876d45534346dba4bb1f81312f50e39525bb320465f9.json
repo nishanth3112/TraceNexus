@@ -1,0 +1,24 @@
+{
+  "setup": "agents_routed",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 3117,
+  "output": {
+    "risk_band": "high",
+    "summary": "The Ethereum address 0xa09bac5a1a0e60d8fd32af267edba0dc5092235d has been flagged due to a high-risk transaction. A transaction of 55,000 USDT was sent from 0xcce0e845c28cd25a4716560cdb7c72719964a8e1 to the flagged address. The transaction triggered a high ML risk score.",
+    "claims": [
+      {
+        "text": "The flagged address 0xa09bac5a1a0e60d8fd32af267edba0dc5092235d received 55,000 USDT from 0xcce0e845c28cd25a4716560cdb7c72719964a8e1 on 2026-12-08 16:04 UTC.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address 0xa09bac5a1a0e60d8fd32af267edba0dc5092235d is 0.89, which falls into the high-risk band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

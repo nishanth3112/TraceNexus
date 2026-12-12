@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 805,
+  "output": {
+    "text": "Thought: I now know the final answer\nFinal Answer: The flagged address 0x535e82f3781b7c0e791a9091b6ea6d6c11d0c830 received 640,000 USDT from counterparty 0xf95311cd0d54bcb0f1150df12525e1890ead5670 [E1]. The address holds an ML high-risk score of 0.86 with significant volume moved over 30 days [E2]."
+  }
+}

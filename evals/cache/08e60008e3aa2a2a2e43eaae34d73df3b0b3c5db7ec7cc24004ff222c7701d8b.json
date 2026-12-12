@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 7431,
+  "output": {
+    "text": "Thought: I need to investigate the flagged address's transfer history to identify patterns such as fan-out, zero-value transfers, or links to the counterparty. I'll start by retrieving its address history.\nAction: address_history\nAction Input: {\"address\": \"0x54c40bede556d32151110d174d3b567dfaec4652\"}\nObservation: Etherscan is unavailable right now; no data."
+  }
+}

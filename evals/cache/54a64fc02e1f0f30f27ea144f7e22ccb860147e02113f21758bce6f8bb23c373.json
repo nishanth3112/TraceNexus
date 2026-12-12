@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 1258,
+  "output": {
+    "text": "Thought: The address history tool returned no data, but I can use the existing evidence to form claims about the flagged address.\nFinal Answer: {\"summary\": \"The flagged address received funds from a scam counterparty and is associated with wallet drainer activity.\", \"claims\": [{\"text\": \"3.1 ETH was transferred from 0x4df37e66df7f3906a63844ce43288148eb900d3d to 0xb8c54095e1440da24c4a74c13331e4fc27c593d5 on 2026-12-07.\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"The ML risk score for the flagged address is 0.48, with inflows consisting of unlisted tokens and round amounts.\", \"evidence_ids\": [\"E2\"]}, {\"text\": \"The flagged address is listed on ScamSniffer as a wallet drainer.\", \"evidence_ids\": [\"E3\"]}]}"
+  }
+}

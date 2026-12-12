@@ -1,0 +1,36 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 9546,
+  "output": {
+    "summary": "The flagged Ethereum address has a high ML risk score (0.86) due to a limited transaction history and a high proportion of round transfers. The counterparty sent 30,000 USDT to the flagged address. Based on the policy, the high ML score alone is insufficient to justify escalation, and the lack of additional suspicious signals suggests the case should be monitored.",
+    "claims": [
+      {
+        "text": "The ML risk score is not a definitive indicator of wrongdoing, as the model is trained on historical data and has known limitations, including for new or low-activity addresses.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A high ML score (0.86) is a reason to look closer but should not be the sole basis for escalation.",
+        "evidence_ids": [
+          "E3",
+          "E2"
+        ]
+      },
+      {
+        "text": "Escalation is recommended only when multiple independent signals align; in this case, there is only a high ML score with no additional suspicious evidence.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "The transaction involves a large transfer of 30,000 USDT, which may warrant monitoring, but does not, by itself, indicate fraudulent behavior.",
+        "evidence_ids": [
+          "E1"
+        ]
+      }
+    ]
+  }
+}

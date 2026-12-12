@@ -1,0 +1,29 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1304,
+  "output": {
+    "summary": "The alert concerns an address flagged for a scam counterparty with a low ML risk score, appearing on the ScamSniffer list as a spam token airdropper. According to the team-written playbooks, a ScamSniffer hit alone with no other converging signal is typically recommended for monitoring rather than escalation, and unsolicited transfers or list hits require careful verification.",
+    "claims": [
+      {
+        "text": "The flagged address is on the ScamSniffer list as a spam token airdropper.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.30, placing it in the low band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "According to the team-written playbook, a ScamSniffer hit alone with no other signal is usually recommended as monitor because community lists can contain mistakes.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

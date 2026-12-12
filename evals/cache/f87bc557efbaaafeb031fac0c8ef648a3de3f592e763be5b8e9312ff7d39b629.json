@@ -1,0 +1,30 @@
+{
+  "setup": "agents_routed",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1367,
+  "output": {
+    "risk_band": "high",
+    "summary": "An alert was flagged for address 0x4673c83cd900225064f09584a6e09270a5bb4d39 due to a sanctioned counterparty and an ML risk score of 0.71. Evidence shows the flagged address is explicitly listed on the OFAC SDN list as a sanctioned exchange. Consequently, the list hit outweighs the initial medium risk band, elevating the final assessment to high risk.",
+    "claims": [
+      {
+        "text": "The flagged address is present on the OFAC SDN list as a sanctioned exchange.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A transfer of 9 ETH occurred from the counterparty to the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The model score for the flagged address is 0.71 with suspicious fund splitting behavior.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

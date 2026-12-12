@@ -1,0 +1,38 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1223,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The flagged address is present on the ScamSniffer list as a wallet drainer and has an ML risk score of 0.48 in the medium band. A transaction of 3.1 ETH was recorded between the counterparty and the flagged address. According to the team playbook, a ScamSniffer list hit alone with a single transfer and no converging-victims pattern is typically recommended for monitoring due to potential list errors.",
+    "claims": [
+      {
+        "text": "The flagged address is present on the ScamSniffer list as a wallet drainer.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A transaction of 3.1 ETH occurred from the counterparty to the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.48, placing it in the medium risk band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "A ScamSniffer hit alone with no other converging signal is usually a monitor recommendation because community lists can contain mistakes.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ]
+      }
+    ]
+  }
+}

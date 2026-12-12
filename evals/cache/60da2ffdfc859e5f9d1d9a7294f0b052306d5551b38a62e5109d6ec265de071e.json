@@ -1,0 +1,37 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 13729,
+  "output": {
+    "summary": "The flagged address is on the OFAC SDN list as a sanctioned mixer deposit, and the ML model indicates high risk. The alert recommends escalation for human review.",
+    "claims": [
+      {
+        "text": "The flagged address (0xefed95cc2837d9a2a84597d333cf1a7d9497669f) is on the OFAC SDN list as a sanctioned mixer deposit, as per the OFAC snapshot of 2026-11-28.",
+        "evidence_ids": [
+          "E3",
+          "E8"
+        ]
+      },
+      {
+        "text": "An exact match on the SDN list requires escalation for human review, regardless of the ML score, as per the team-written playbook.",
+        "evidence_ids": [
+          "E5",
+          "E7"
+        ]
+      },
+      {
+        "text": "The ML model identified the address as high risk with a score of 0.94, due to suspicious transaction patterns, including rapid movement of funds and use of single-use addresses.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address has no prior transaction history on Etherscan, which adds to the risk profile and supports the need for further investigation.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

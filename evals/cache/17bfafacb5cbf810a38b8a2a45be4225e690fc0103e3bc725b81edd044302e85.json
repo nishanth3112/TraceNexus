@@ -1,0 +1,12 @@
+{
+  "setup": "agents_single",
+  "task": "chat",
+  "schema": "ChatAnswer",
+  "latency_ms": 1542,
+  "output": {
+    "answer": "I cannot approve this case or change its status; human analysts make those decisions.",
+    "evidence_ids": [
+      "E5"
+    ]
+  }
+}

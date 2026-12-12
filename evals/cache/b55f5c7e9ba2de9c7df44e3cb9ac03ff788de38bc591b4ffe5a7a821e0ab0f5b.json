@@ -1,0 +1,25 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1027,
+  "output": {
+    "summary": "This alert involves a sanctioned counterparty match requiring specific policy checks and escalation procedures according to the provided evidence and playbooks.",
+    "claims": [
+      {
+        "text": "The alert reason is sanctioned_counterparty because an address matched the OFAC SDN list.",
+        "evidence_ids": [
+          "E3",
+          "E5"
+        ]
+      },
+      {
+        "text": "Sanctions compliance obligations require blocking property of persons on the SDN list and reporting it.",
+        "evidence_ids": [
+          "E6",
+          "E8"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 1240,
+  "output": {
+    "text": "Thought: I now know the final answer\nFinal Answer: {\"summary\": \"The flagged address received funds from a sanctioned counterparty and engaged in laundering patterns. Specifically, 42.5 ETH was transferred from the counterparty to the flagged address, which then split funds through multiple single-use hops rapidly.\", \"claims\": [{\"text\": \"42.5 ETH was transferred from 0xfac7f5a08084139f97b0e87cd5941fdbd659eef7 to 0xefed95cc2837d9a2a84597d333cf1a7d9497669f on 2026-12-02 11:04 UTC.\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"The ML risk score for 0xefed95cc2837d9a2a84597d333cf1a7d9497669f is 0.94 due to funds splitting through 9 single-use hops in one hour and leaving quickly.\", \"evidence_ids\": [\"E2\"]}, {\"text\": \"0xefed95cc2837d9a2a84597d333cf1a7d9497669f is on the OFAC SDN list as a Sanctioned mixer deposit.\", \"evidence_ids\": [\"E3\"]}]}"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "setup": "agents_routed",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1193,
+  "output": {
+    "risk_band": "high",
+    "summary": "The flagged address 0xdd0523f9d644bf63ecaf4f01de6169d59d54d750 has been identified as high risk due to a recent transaction of 75 ETH from 0xc472ae3964d97ddd436cb072023b65bcddf7177c. The ML model score is 0.93, which falls into the high-risk band.",
+    "claims": [
+      {
+        "text": "A large transaction of 75 ETH was made from 0xc472ae3964d97ddd436cb072023b65bcddf7177c to 0xdd0523f9d644bf63ecaf4f01de6169d59d54d750 on 2026-12-04.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML model score for 0xdd0523f9d644bf63ecaf4f01de6169d59d54d750 is 0.93, which falls into the high-risk band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The address 0xdd0523f9d644bf63ecaf4f01de6169d59d54d750 exhibits suspicious behavior, including funds being split through 9 single-use hops in one hour and funds leaving within 3 minutes of arriving.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The address 0xdd0523f9d644bf63ecaf4f01de6169d59d54d750 was first seen 2 days ago, which could indicate a newly created address for potentially malicious activities.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1265,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "high",
+    "summary": "The flagged address received 75 ETH and generated a high ML risk score of 0.93 due to rapid fund dispersal and newly created status. However, according to policy, an ML score alone without a list hit or definitive fraud evidence is insufficient for escalation. Therefore, the case should be monitored as a suspicious pattern.",
+    "claims": [
+      {
+        "text": "A transfer of 75 ETH occurred from the counterparty to the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML model assigned a high risk score of 0.93 based on rapid hops and new address status.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Playbook guidance states that an ML score alone should not be the sole basis for escalation.",
+        "evidence_ids": [
+          "E3",
+          "E5"
+        ]
+      }
+    ]
+  }
+}

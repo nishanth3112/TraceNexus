@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 16008,
+  "output": {
+    "text": "{\"summary\": \"The flagged address has a high ML risk score and received 120 ETH from the counterparty. It may be involved in suspicious activity.\", \"claims\": [{\"text\": \"The flagged address received 120 ETH from the counterparty on 2026-12-02.\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"The ML risk score for the flagged address is 0.88, indicating high risk.\", \"evidence_ids\": [\"E2\"]}]}"
+  }
+}

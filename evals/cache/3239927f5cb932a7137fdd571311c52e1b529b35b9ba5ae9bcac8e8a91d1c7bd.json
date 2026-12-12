@@ -1,0 +1,29 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 24124,
+  "output": {
+    "summary": "The alert involves a high ML risk score for the address 0x19c6e26b3308dec70cae93c57bf90c5eb205e73f, with a transaction of 2,400,000 USDT from 0xd3ed94f2e21f7fd5c99c32782da2539100d0ef8f. The model highlights factors such as high volume of funds, exchange wallet interactions, and long-term activity. The ML score is not a definitive proof of wrongdoing and should be treated as a reason to investigate further. The recommendation must be based on a review of the evidence and policy guidance.",
+    "claims": [
+      {
+        "text": "The high ML risk score is not a definitive proof of wrongdoing and should not be treated as the sole basis for escalation.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A high ML score combined with factors like USD 48M moved in 30 days and 92% of volume being with labelled exchange wallets suggests the need for further investigation.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "If the pattern is explained by common false positives (e.g., shared infrastructure, unsolicited transfers), the case may be recommended to close or monitor rather than escalate.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

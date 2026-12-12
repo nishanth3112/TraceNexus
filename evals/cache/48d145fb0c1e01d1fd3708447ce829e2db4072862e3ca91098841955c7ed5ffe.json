@@ -1,0 +1,24 @@
+{
+  "setup": "agents_single",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1244,
+  "output": {
+    "risk_band": "medium",
+    "summary": "An alert was triggered for address 0x19c6e26b3308dec70cae93c57bf90c5eb205e73f due to a high machine learning risk score of 0.86. The address received a transfer of 2,400,000 USDT from a counterparty. The model noted significant volume movement and interaction with exchange hot wallets.",
+    "claims": [
+      {
+        "text": "Address 0x19c6e26b3308dec70cae93c57bf90c5eb205e73f received 2,400,000 USDT from 0xd3ed94f2e21f7fd5c99c32782da2539100d0ef8f.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.86 in the high band, driven by factors such as large USD volume moved and exchange interactions.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

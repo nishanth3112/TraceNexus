@@ -1,0 +1,24 @@
+{
+  "setup": "agents_single",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1141,
+  "output": {
+    "risk_band": "medium",
+    "summary": "An alert was triggered for address 0x535e82f3781b7c0e791a9091b6ea6d6c11d0c830 due to a high machine learning risk score of 0.86. The alert involves a transfer of 640,000 USDT from counterparty 0xf95311cd0d54bcb0f1150df12525e1890ead5670. Since the assessment relies solely on model scores without an explicit sanctions or watchlist hit, the risk is categorized as medium.",
+    "claims": [
+      {
+        "text": "A transfer of 640,000 USDT occurred from 0xf95311cd0d54bcb0f1150df12525e1890ead5670 to the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The machine learning risk score for the flagged address is 0.86, driven by high volume with exchange hot wallets and substantial activity over 30 days.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

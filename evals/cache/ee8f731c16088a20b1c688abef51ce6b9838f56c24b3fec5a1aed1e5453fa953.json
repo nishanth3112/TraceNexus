@@ -1,0 +1,37 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1183,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is listed on ScamSniffer as a Fake_Phishing entity and has received a significant transfer of 7,800 USDC. Given the list hit and the medium ML risk score, the case warrants human review for potential phishing or drainage activity.",
+    "claims": [
+      {
+        "text": "The flagged address received 7,800 USDC from the counterparty.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.62, placing it in the medium band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address is on the ScamSniffer list as Fake_Phishing.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "ScamSniffer list hits indicate phishing or drainer patterns that suggest escalation.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

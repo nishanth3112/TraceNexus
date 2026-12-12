@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 15931,
+  "output": {
+    "text": "{\"summary\": \"The flagged address received 75 ETH from the counterparty and exhibited high-risk behavior according to the ML model, including rapid fund dispersal and use of single-use addresses.\", \"claims\": [{\"text\": \"The flagged address received 75 ETH from the counterparty.\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"The ML model identified high-risk factors such as funds split through 9 single-use hops in one hour, funds leaving within 3 minutes of arrival, and the address being newly created.\", \"evidence_ids\": [\"E2\"]}]}"
+  }
+}

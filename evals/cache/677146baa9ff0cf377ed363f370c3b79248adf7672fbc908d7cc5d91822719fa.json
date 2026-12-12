@@ -1,0 +1,27 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 978,
+  "output": {
+    "summary": "The alert involves a ScamSniffer list hit for a wallet drainer pattern where the flagged address received funds from a counterparty. Team-written playbooks provide guidance on evaluating wallet drainers, address poisoning, false positives, and mixer exposure.",
+    "claims": [
+      {
+        "text": "The flagged address appears on the ScamSniffer list as a wallet drainer, which matches the wallet-drainer phishing pattern described in the team-written playbooks.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ]
+      },
+      {
+        "text": "The team-written playbooks emphasize that team-written guides are not official guidance and outline criteria for investigating wallet drainers, poisoning, false positives, and mixer exposures.",
+        "evidence_ids": [
+          "E4",
+          "E5",
+          "E6",
+          "E7"
+        ]
+      }
+    ]
+  }
+}

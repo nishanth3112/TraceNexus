@@ -1,0 +1,24 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1021,
+  "output": {
+    "summary": "Based on the team-written policy excerpts, high ML scores alone should not be treated as proof of wrongdoing or sanctions matches, and analysts should evaluate whether the transaction represents ordinary activity or a false positive before deciding on escalation.",
+    "claims": [
+      {
+        "text": "The ML risk score is a probability estimated from historical patterns and serves as a reason to investigate further rather than the sole basis for an escalation.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "Team-written playbooks explicitly state that agents recommend while human analysts decide, and no agent can change a case's status.",
+        "evidence_ids": [
+          "E5"
+        ]
+      }
+    ]
+  }
+}

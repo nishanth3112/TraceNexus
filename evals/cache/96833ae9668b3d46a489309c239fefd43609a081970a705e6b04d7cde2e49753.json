@@ -1,0 +1,43 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1775,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "high",
+    "summary": "The flagged address received a large USDT transfer and has a high ML risk score, but the score is driven by exchange hot wallet interactions and there is no direct list match or evidence of theft. According to the playbook, a single high ML risk signal without corroborating fraud evidence warrants a monitor recommendation.",
+    "claims": [
+      {
+        "text": "The flagged address received 640,000 USDT from the counterparty on 2026-12-01.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The address has a high ML risk score of 0.86, driven by high volume and interactions with exchange hot wallets.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "An ML risk score alone is a probability and not proof of wrongdoing or a list match.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "Exchange hot wallets can cause high model scores without actual wrongdoing.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "A high ML score with no list hit and no other independent signals calls for a monitor recommendation.",
+        "evidence_ids": [
+          "E5"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "setup": "agents_routed",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 34506,
+  "output": {
+    "risk_band": "high",
+    "summary": "The flagged address 0xc55ba97492d8801da98282d77654f068468a3182 is associated with a sanctioned and scam counterparty, and the ML model assigned it a high risk score. The transaction involves a large amount of USDC transferred from the counterparty address, and the address is listed as a ransomware wallet and a Drainer on OFAC and ScamSniffer lists.",
+    "claims": [
+      {
+        "text": "The flagged address is on the OFAC SDN list as a Sanctioned ransomware wallet.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The flagged address is on the ScamSniffer list as a Drainer.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "The ML model assigned a high risk score (0.97) to the flagged address, citing suspicious transaction patterns such as funds leaving quickly and being split through multiple hops.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "A large transaction of 88,000 USDC was sent from the counterparty address to the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1168,
+  "output": {
+    "summary": "Based on the applicable policies and evidence, the alert triggers sanctions screening obligations and playbook escalation criteria due to a confirmed SDN list match.",
+    "claims": [
+      {
+        "text": "The alerted address appears on the OFAC SDN list as a sanctioned ransomware wallet based on the snapshot of 2026-11-28.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "According to official OFAC guidance, anyone holding property of a blocked person must block it and report it to OFAC.",
+        "evidence_ids": [
+          "E6",
+          "E7"
+        ]
+      },
+      {
+        "text": "The team-written playbook recommends escalation when the counterparty exactly matches a current SDN list entry.",
+        "evidence_ids": [
+          "E5",
+          "E8"
+        ]
+      }
+    ]
+  }
+}

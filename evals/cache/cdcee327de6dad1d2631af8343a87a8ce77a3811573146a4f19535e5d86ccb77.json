@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 1171,
+  "output": {
+    "text": "Thought: The tool result indicates that Etherscan is unavailable, so I must rely on the provided evidence.\nFinal Answer: The flagged address received 75 ETH from the counterparty on 2026-12-04 [E1], and exhibited a high ML risk score of 0.93 driven by rapid funds splitting through single-use hops [E2]."
+  }
+}

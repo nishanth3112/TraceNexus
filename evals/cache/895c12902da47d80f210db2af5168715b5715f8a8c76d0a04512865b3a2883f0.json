@@ -1,0 +1,37 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1427,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The flagged address is associated with a 3.1 ETH transaction and a medium ML risk score of 0.48, alongside a hit on the ScamSniffer list as a wallet drainer. According to the team-written playbook, a list hit alone with no other converging pattern warrants a monitor recommendation due to potential community list mistakes.",
+    "claims": [
+      {
+        "text": "The flagged address received 3.1 ETH from counterparty 0x4df37e66df7f3906a63844ce43288148eb900d3d.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.48 in the medium band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The address is on the ScamSniffer list as a wallet drainer.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A ScamSniffer hit alone, with no other signal, is usually monitor because community lists can contain mistakes.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

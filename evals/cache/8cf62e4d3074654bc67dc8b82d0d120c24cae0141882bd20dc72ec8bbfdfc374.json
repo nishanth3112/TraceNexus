@@ -1,0 +1,31 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1169,
+  "output": {
+    "summary": "The alert concerns an address with a high ML risk score and a large USDT transfer from a counterparty, requiring policy evaluation based on team-written playbooks.",
+    "claims": [
+      {
+        "text": "The alerted address received 2,400,000 USDT from a counterparty.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is 0.86, placing it in the high band with top factors including large USD volume and interaction with labelled exchange hot wallets.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Playbook guidance notes that high ML scores are probabilities and reasons to look closer, but should never be treated as sanctions matches or the sole basis for escalation without further evidence.",
+        "evidence_ids": [
+          "E4",
+          "E5",
+          "E6"
+        ]
+      }
+    ]
+  }
+}

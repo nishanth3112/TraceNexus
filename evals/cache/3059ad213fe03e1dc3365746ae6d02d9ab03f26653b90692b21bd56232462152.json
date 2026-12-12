@@ -1,0 +1,30 @@
+{
+  "setup": "agents_routed",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1095,
+  "output": {
+    "risk_band": "high",
+    "summary": "Address 0x849d783d2d7ce52f3aa33541c556a0d02dea26cf received 7,800 USDC from a counterparty. It is flagged on the ScamSniffer list as Fake_Phishing and has an ML risk score of 0.62 in the medium band. Since a list hit outweighs a model score alone, the overall risk is assessed as high.",
+    "claims": [
+      {
+        "text": "The flagged address received 7,800 USDC from counterparty 0x8234c08f2fe36541a35952be3fb8fbccfcb4b463.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is 0.62 placing it in the medium band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address is present on the ScamSniffer list as Fake_Phishing.",
+        "evidence_ids": [
+          "E3"
+        ]
+      }
+    ]
+  }
+}

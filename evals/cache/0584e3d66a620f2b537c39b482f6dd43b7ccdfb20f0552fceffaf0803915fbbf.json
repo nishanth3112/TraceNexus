@@ -1,0 +1,37 @@
+{
+  "setup": "agents_routed",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 11101,
+  "output": {
+    "risk_band": "high",
+    "summary": "The flagged address 0xefed95cc2837d9a2a84597d333cf1a7d9497669f received 42.5 ETH from a counterparty 0xfac7f5a08084139f97b0e87cd5941fdbd659eef7, which triggered a sanctioned_counterparty alert. The address is on the OFAC SDN list as a Sanctioned mixer deposit. The ML model also assigned a high risk score to this address.",
+    "claims": [
+      {
+        "text": "The flagged address 0xefed95cc2837d9a2a84597d333cf1a7d9497669f is on the OFAC SDN list as a Sanctioned mixer deposit.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The address received 42.5 ETH from a counterparty.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML model assigned a high risk score to the flagged address.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The counterparty is likely sanctioned.",
+        "evidence_ids": [
+          "E1",
+          "E3"
+        ]
+      }
+    ]
+  }
+}

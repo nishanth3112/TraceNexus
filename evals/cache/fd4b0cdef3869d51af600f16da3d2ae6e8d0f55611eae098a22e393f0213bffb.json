@@ -1,0 +1,36 @@
+{
+  "setup": "agents_routed",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1351,
+  "output": {
+    "risk_band": "high",
+    "summary": "A high-risk alert has been flagged for address 0x76183d11ae49ed7cd1ad9edabd56b8bdc43e42cf due to a high ML risk score of 0.86. The address received 30,000 USDT from 0x38845aa4aaad64016acb6b1b10ea916032fe8e7b on 2026-12-05. The high risk score is attributed to the address's limited transaction history and high percentage of round amount transfers.",
+    "claims": [
+      {
+        "text": "The flagged address 0x76183d11ae49ed7cd1ad9edabd56b8bdc43e42cf received 30,000 USDT from 0x38845aa4aaad64016acb6b1b10ea916032fe8e7b",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The address 0x76183d11ae49ed7cd1ad9edabd56b8bdc43e42cf has a high ML risk score of 0.86",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The address has only 4 transactions in its history, contributing to its high risk score",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "80% of transfers involving the address are round amounts, which is also a factor in its high risk score",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

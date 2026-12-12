@@ -1,0 +1,32 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 19175,
+  "output": {
+    "summary": "The flagged address is involved in a high-risk transaction with a known scam collector address according to the ScamSniffer list and a high ML risk score. This combination of signals suggests a potential wallet-drainer phishing pattern.",
+    "claims": [
+      {
+        "text": "The counterparty 0x3c0d7a98d76254df80761ccb7d3564e1d7e90a1a is on the ScamSniffer list as an investment scam collector, which is a signal to investigate further for a potential wallet-drainer phishing pattern.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ]
+      },
+      {
+        "text": "The flagged address has a high ML risk score (0.91), indicating its transaction behavior is similar to known scam or sanctioned addresses, which is a secondary signal to review the transaction history closely.",
+        "evidence_ids": [
+          "E2",
+          "E6"
+        ]
+      },
+      {
+        "text": "A large USDT transfer occurred from the scam list counterparty to the flagged address, which may indicate that the flagged address is a collector receiving funds from victims, as described in the wallet-drainer phishing pattern.",
+        "evidence_ids": [
+          "E1",
+          "E4"
+        ]
+      }
+    ]
+  }
+}

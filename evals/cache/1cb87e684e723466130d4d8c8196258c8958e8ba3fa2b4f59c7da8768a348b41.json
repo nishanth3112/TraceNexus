@@ -1,0 +1,24 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 2304,
+  "output": {
+    "summary": "Based on the policy guidelines and alert data, the address 0xdd0523f9d644bf63ecaf4f01de6169d59d54d750 has a high ML risk score but lacks other confirming signals such as a list hit.",
+    "claims": [
+      {
+        "text": "The model score of 0.93 indicates a high risk band, but the team-written playbooks explicitly state that a high score must be treated as a reason to look closer and never as the sole basis for escalation.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "The playbooks specify that when the only signal is a high ML score with no list hit, the appropriate action is to monitor rather than escalate.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

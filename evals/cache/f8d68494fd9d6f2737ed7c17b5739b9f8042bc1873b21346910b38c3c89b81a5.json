@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 1016,
+  "output": {
+    "text": "Thought: I now know the final answer\nFinal Answer: {\"summary\": \"The flagged address received 900 USDC from the counterparty and is associated with spam token airdrops and low ML risk scores.\", \"claims\": [{\"text\": \"900 USDC was transferred from 0xf9ab3b770b79d124892c43b5c4a99fec6b0324e4 to 0xce3cfdf9697b12fe3d9681af92254558c4316bcf\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"The ML risk score for the flagged address is 0.30 in the low band\", \"evidence_ids\": [\"E2\"]}, {\"text\": \"The address is listed on ScamSniffer as a spam token airdropper\", \"evidence_ids\": [\"E3\"]}]}"
+  }
+}

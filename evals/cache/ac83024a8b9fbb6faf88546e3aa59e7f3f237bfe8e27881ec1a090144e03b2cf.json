@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 24645,
+  "output": {
+    "text": "{\"summary\": \"The flagged address has a high ML risk score due to USD 48M moved in 30 days, 95% of outflows on a fixed monthly schedule to 40 recipients, and has been active for over 6 years. However, no additional transaction details could be retrieved as Etherscan was unavailable during the tool attempts.\", \"claims\": [{\"text\": \"The flagged address has a high ML risk score of 0.86 due to USD 48M moved in 30 days, 95% of outflows on a fixed monthly schedule to 40 recipients, and has been active for over 6 years.\", \"evidence_ids\": [\"E2\"]}]}"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "setup": "agents_routed",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1037,
+  "output": {
+    "risk_band": "high",
+    "summary": "The flagged Ethereum address was involved in a transfer with a counterparty and triggered an alert due to a sanctioned counterparty reason. Further investigation shows the address is present on the OFAC SDN list, which outweighs the medium ML risk score. A list hit clearly elevates the risk band to high.",
+    "claims": [
+      {
+        "text": "Address 0x97b284c71ce63de20c91f50692d7d18d274db0d0 is on the OFAC SDN list.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A transaction of 310 ETH occurred between the addresses.",
+        "evidence_ids": [
+          "E1"
+        ]
+      }
+    ]
+  }
+}

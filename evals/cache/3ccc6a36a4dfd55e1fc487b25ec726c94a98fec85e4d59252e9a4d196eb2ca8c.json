@@ -1,0 +1,43 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1370,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is listed on the OFAC SDN list as a sanctioned OTC desk and received a transfer of 12,500 USDT. Despite a low ML risk score, the exact list hit necessitates escalation for human review regarding potential blocking and reporting requirements. This ensures adherence to sanctions compliance guidelines.",
+    "claims": [
+      {
+        "text": "The flagged address 0x51a2bce5f3f3100193806a9a4f50c8a90507a0fa is on the OFAC SDN list as a sanctioned OTC desk.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The transaction involved 12,500 USDT transferred from the counterparty to the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.12, placing it in the low band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "An exact match on the SDN list is an escalate recommendation regardless of the ML score.",
+        "evidence_ids": [
+          "E6"
+        ]
+      },
+      {
+        "text": "U.S. persons must block property of persons on the SDN List and report it to OFAC.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

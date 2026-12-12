@@ -1,0 +1,32 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 2302,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The alerted address received a large USDT transfer from a counterparty and triggered a high ML risk score, but there is no list match or independent confirmation of theft or fraud. According to playbook guidance, a single high ML score without other signals warrants monitoring rather than immediate escalation.",
+    "claims": [
+      {
+        "text": "The flagged address received 2,400,000 USDT from the counterparty.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.86 in the high band, driven by factors such as large volume moved and exchange interactions.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Playbook guidance states that a high ML score with no list hit is a single weak signal and calls for monitoring.",
+        "evidence_ids": [
+          "E4",
+          "E5"
+        ]
+      }
+    ]
+  }
+}

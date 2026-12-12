@@ -1,0 +1,36 @@
+{
+  "setup": "agents_routed",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 3589,
+  "output": {
+    "risk_band": "high",
+    "summary": "The flagged address 0x43e1cb8aef72570143c656fc5b1202f15bf1307c has been identified as high risk due to a high ML risk score and suspicious transaction activity. A large transaction of 1,150,000 USDC was sent from 0x030f32986079ffdfce62781d98b6462a7c56f683 to the flagged address. The address has been active for over 6 years and has a high volume of USD moved in the last 30 days.",
+    "claims": [
+      {
+        "text": "The flagged address 0x43e1cb8aef72570143c656fc5b1202f15bf1307c received a large transaction of 1,150,000 USDC from 0x030f32986079ffdfce62781d98b6462a7c56f683",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.86, indicating a high risk",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address has been active for over 6 years and has moved USD 48M in the last 30 days",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "95% of outflows from the flagged address are on a fixed monthly schedule to the same 40 recipients",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

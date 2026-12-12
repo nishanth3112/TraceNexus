@@ -1,0 +1,24 @@
+{
+  "setup": "agents_single",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1166,
+  "output": {
+    "risk_band": "medium",
+    "summary": "An alert was triggered for address 0x2feef001a7a2a8af874da26062397adc27f3d6a3 due to a high machine learning risk score of 0.85. Evidence shows a transfer of 18 ETH from counterparty 0xd5baf6a294a85bdb455ec006ffbe8d4000329ec6. However, since a model score alone is never proof, the risk is assessed as medium.",
+    "claims": [
+      {
+        "text": "Address 0x2feef001a7a2a8af874da26062397adc27f3d6a3 received 18 ETH from counterparty 0xd5baf6a294a85bdb455ec006ffbe8d4000329ec6.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.85 in the high band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

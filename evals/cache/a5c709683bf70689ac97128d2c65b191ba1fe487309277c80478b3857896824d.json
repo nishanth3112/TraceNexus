@@ -1,0 +1,24 @@
+{
+  "setup": "agents_single",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 4280,
+  "output": {
+    "risk_band": "medium",
+    "summary": "An Ethereum address received 75 ETH from a counterparty. The transaction triggered an ML high risk alert with a score of 0.93 due to rapid fund movement patterns. However, since a model score alone is not proof of fraud, the risk is assessed as medium.",
+    "claims": [
+      {
+        "text": "Address 0xdd0523f9d644bf63ecaf4f01de6169d59d54d750 received 75 ETH from 0xc472ae3964d97ddd436cb072023b65bcddf7177c.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is 0.93 with suspicious factors including funds splitting and rapid departure.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

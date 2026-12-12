@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 8946,
+  "output": {
+    "text": "{\"summary\": \"The flagged address is linked to a scam counterparty and has received funds from it. It is categorized as a spam token airdropper and has a low ML risk score. Further analysis of its transfer history is hindered due to unavailability of data.\", \"claims\": [{\"text\": \"The flagged address received 900 USDC from the scam counterparty.\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"The flagged address is on the ScamSniffer list as a Spam token airdropper.\", \"evidence_ids\": [\"E3\"]}, {\"text\": \"The ML risk score for the flagged address is 0.30, categorized as low risk.\", \"evidence_ids\": [\"E2\"]}]}"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 5998,
+  "output": {
+    "summary": "The alert involves a high ML risk score for an Ethereum address, with no direct list matches or evidence of fraud. The top model factors include high volume and frequent interactions with exchange hot wallets. While the score indicates a high likelihood of suspicious behavior, the evidence does not confirm wrongdoing. The address may be part of a false positive due to common patterns like shared infrastructure or exchange activity.",
+    "claims": [
+      {
+        "text": "The high ML risk score is based on historical patterns and does not confirm wrongdoing by itself.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "The top factors for the ML score include high volume and frequent interactions with exchange hot wallets, which can lead to high scores without wrongdoing.",
+        "evidence_ids": [
+          "E2",
+          "E4"
+        ]
+      },
+      {
+        "text": "The alert does not provide evidence of theft, fraud, or direct list matches, which are required for an 'escalate' recommendation.",
+        "evidence_ids": [
+          "E5"
+        ]
+      },
+      {
+        "text": "The case may be a false positive due to shared infrastructure, such as exchange hot wallets, and should be carefully reviewed for context.",
+        "evidence_ids": [
+          "E4",
+          "E5"
+        ]
+      }
+    ]
+  }
+}

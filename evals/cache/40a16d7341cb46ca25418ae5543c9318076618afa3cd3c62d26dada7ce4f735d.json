@@ -1,0 +1,43 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1446,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The alerted address received a large transfer of USDT from a counterparty and triggered a high ML risk score of 0.86, primarily driven by high volume with exchange hot wallets. However, model scores are probabilities rather than conclusive proof of wrongdoing and can be influenced by standard exchange infrastructure. Therefore, this represents a single weak signal that warrants monitoring rather than escalation.",
+    "claims": [
+      {
+        "text": "A transfer of 640,000 USDT was made from 0xf95311cd0d54bcb0f1150df12525e1890ead5670 to the flagged address 0x535e82f3781b7c0e791a9091b6ea6d6c11d0c830.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.86 with top factors showing that 92 percent of volume is with labelled exchange hot wallets.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Model scores are probabilistic estimates and should not be used as the sole basis for escalation or as proof of wrongdoing.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "Exchange hot wallets touch huge numbers of addresses, and transfers involving them do not automatically constitute evidence of user involvement.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A high ML score with no list hit represents a single weak signal which calls for a monitor recommendation.",
+        "evidence_ids": [
+          "E5"
+        ]
+      }
+    ]
+  }
+}

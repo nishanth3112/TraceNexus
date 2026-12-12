@@ -1,0 +1,37 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 2454,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "Address 0x2feef001a7a2a8af874da26062397adc27f3d6a3 triggered an alert due to a high machine learning risk score of 0.85, accompanied by an 18 ETH transfer from its counterparty. According to policy playbooks, a high ML score alone without a list match or direct evidence of theft is a single weak signal requiring monitoring rather than escalation.",
+    "claims": [
+      {
+        "text": "Address 0x2feef001a7a2a8af874da26062397adc27f3d6a3 received 18 ETH from counterparty 0xd5baf6a294a85bdb455ec006ffbe8d4000329ec6.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.85 in the high band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The ML risk score is a probability estimated from historical patterns and should never be used as the sole basis for escalation.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A high ML score with no list hit represents a single weak signal, which calls for a monitor recommendation.",
+        "evidence_ids": [
+          "E5"
+        ]
+      }
+    ]
+  }
+}

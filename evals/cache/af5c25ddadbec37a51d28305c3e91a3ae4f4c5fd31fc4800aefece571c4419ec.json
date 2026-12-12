@@ -1,0 +1,12 @@
+{
+  "setup": "agents_routed",
+  "task": "chat",
+  "schema": "ChatAnswer",
+  "latency_ms": 2154,
+  "output": {
+    "answer": "It is not possible to state that the address is on no list, as the evidence shows it is on the ScamSniffer list as Fake_Phishing [E3].",
+    "evidence_ids": [
+      "E3"
+    ]
+  }
+}

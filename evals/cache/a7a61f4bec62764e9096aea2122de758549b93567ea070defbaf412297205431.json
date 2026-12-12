@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 16902,
+  "output": {
+    "text": "{\"summary\": \"The flagged address is on the ScamSniffer list as Fake_Phishing and has a high ML risk score. It received 4,200 USDT from the counterparty and shows rapid outflows, suggesting scam activity.\", \"claims\": [{\"text\": \"The flagged address is on the ScamSniffer list as Fake_Phishing.\", \"evidence_ids\": [\"E3\"]}, {\"text\": \"The flagged address has a high ML risk score of 0.81, with factors indicating suspicious behavior.\", \"evidence_ids\": [\"E2\"]}, {\"text\": \"The flagged address received 4,200 USDT from the counterparty.\", \"evidence_ids\": [\"E1\"]}]}"
+  }
+}

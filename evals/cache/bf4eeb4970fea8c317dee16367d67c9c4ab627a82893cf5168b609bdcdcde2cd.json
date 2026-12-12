@@ -1,0 +1,31 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 2620,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is listed on the ScamSniffer list as an investment scam collector and exhibits a high ML risk score with a high volume of rapidly moving funds. These converging signals strongly suggest fraudulent wallet-drainer activity, warranting a human review for potential blocking or reporting.",
+    "claims": [
+      {
+        "text": "The flagged address received a large USDT transfer from a counterparty.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The flagged address has a high ML risk score supported by high transactional velocity and volume.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address is listed on the ScamSniffer list as an investment scam collector.",
+        "evidence_ids": [
+          "E3"
+        ]
+      }
+    ]
+  }
+}

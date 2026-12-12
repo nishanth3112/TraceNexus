@@ -1,0 +1,39 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1367,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is an exact match on the OFAC SDN list snapshot from 2026-11-28. A transfer of 310 ETH occurred involving this listed address. Following policy, sanctions matches require an escalation for human review regardless of the ML risk score.",
+    "claims": [
+      {
+        "text": "The flagged address is on the OFAC SDN list as of the 2026-11-28 snapshot.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A transaction of 310 ETH was transferred between the addresses.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "Playbook guidance specifies that an exact match on the SDN list warrants an escalation recommendation.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "Sanctions obligations require handling digital currency matching the SDN list according to blocking and reporting rules.",
+        "evidence_ids": [
+          "E5",
+          "E6",
+          "E7"
+        ]
+      }
+    ]
+  }
+}

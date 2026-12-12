@@ -1,0 +1,43 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1494,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The alerted address received a large USDT transfer and holds a high ML risk score driven largely by exchange wallet interactions and high volume. Because the ML score alone is not proof of wrongdoing and exchange activity often triggers false positives, the situation warrants monitoring rather than immediate escalation.",
+    "claims": [
+      {
+        "text": "The flagged address received 2,400,000 USDT from the counterparty on 2026-12-01.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk model assigns a high risk score of 0.86 due to significant volume and interactions with exchange hot wallets.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The ML score is a probability estimate rather than proof of wrongdoing and should not be the sole basis for escalation.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "Exchange and protocol addresses have unusual volumes that can cause high model scores without actual wrongdoing.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "When there is one weak signal such as a high ML score without a list hit, the appropriate recommendation is to monitor.",
+        "evidence_ids": [
+          "E5"
+        ]
+      }
+    ]
+  }
+}

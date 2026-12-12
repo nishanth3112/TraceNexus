@@ -1,0 +1,30 @@
+{
+  "setup": "agents_single",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 2103,
+  "output": {
+    "risk_band": "high",
+    "summary": "An alert was triggered for address 0xb8c54095e1440da24c4a74c13331e4fc27c593d5 due to a scam counterparty and an ML score of 0.48. Evidence reveals that the flagged address is explicitly listed on the ScamSniffer list as a wallet drainer. Furthermore, a transaction of 3.1 ETH was recorded from the counterparty to the flagged address.",
+    "claims": [
+      {
+        "text": "The flagged address is present on the ScamSniffer list as a wallet drainer.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A transaction of 3.1 ETH occurred from the counterparty to the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.48, placing it in the medium band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

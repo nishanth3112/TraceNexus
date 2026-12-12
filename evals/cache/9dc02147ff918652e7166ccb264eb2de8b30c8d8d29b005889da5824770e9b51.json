@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 1039,
+  "output": {
+    "text": "Thought: The address history tool failed, so I will rely on the provided alert and evidence data.\nFinal Answer: {\"summary\": \"The flagged address 0x54c40bede556d32151110d174d3b567dfaec4652 received 120 ETH from counterparty 0x3b88f77183cbe544a42ef9dde3b73d395df8e1be [E1]. The address has a high ML risk score of 0.88 due to being seen recently and engaging in numerous distinct transfers [E2].\", \"claims\": [{\"text\": \"Received 120 ETH from 0x3b88f77183cbe544a42ef9dde3b73d395df8e1be\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"ML risk score is 0.88 with high band\", \"evidence_ids\": [\"E2\"]}]}"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "setup": "agents_routed",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1346,
+  "output": {
+    "risk_band": "high",
+    "summary": "The flagged address 0x51a2bce5f3f3100193806a9a4f50c8a90507a0fa has been identified as a sanctioned OTC desk on the OFAC SDN list. It received 12,500 USDT from 0xc3567320b6a7fc573a47968724e3aa40a3fadf80. The model risk score is low, but the list hit takes priority.",
+    "claims": [
+      {
+        "text": "The flagged address 0x51a2bce5f3f3100193806a9a4f50c8a90507a0fa is on the OFAC SDN list as a Sanctioned OTC desk.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The address 0x51a2bce5f3f3100193806a9a4f50c8a90507a0fa received 12,500 USDT from 0xc3567320b6a7fc573a47968724e3aa40a3fadf80.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The model risk score for the address 0x51a2bce5f3f3100193806a9a4f50c8a90507a0fa is low, with a score of 0.12.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1120,
+  "output": {
+    "summary": "The policy guidance outlines obligations and playbook steps for handling high ML risk alerts, noting that team-written playbooks are not official guidance and that agents only recommend while human analysts decide.",
+    "claims": [
+      {
+        "text": "The ML risk score is a probability from historical patterns rather than a direct list match or proof of wrongdoing.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A high ML score should be treated as a reason to look closer and never as the sole basis for escalation.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "When there is only one weak signal such as a high ML score with no list hit, the playbook recommends monitoring or further checks.",
+        "evidence_ids": [
+          "E5"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "setup": "agents_single",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 4252,
+  "output": {
+    "risk_band": "medium",
+    "summary": "An alert was triggered for address 0x54c40bede556d32151110d174d3b567dfaec4652 due to a high machine learning risk score of 0.88. The address received a transaction of 120 ETH from counterparty 0x3b88f77183cbe544a42ef9dde3b73d395df8e1be. However, since the assessment is based solely on a model score without a definitive list hit, the risk band is evaluated as medium.",
+    "claims": [
+      {
+        "text": "Address 0x54c40bede556d32151110d174d3b567dfaec4652 received 120 ETH from 0x3b88f77183cbe544a42ef9dde3b73d395df8e1be.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The machine learning risk score for the flagged address is 0.88, placing it in the high band according to the model.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

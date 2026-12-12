@@ -1,0 +1,30 @@
+{
+  "setup": "agents_single",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1222,
+  "output": {
+    "risk_band": "high",
+    "summary": "An alert was triggered for address 0xefed95cc2837d9a2a84597d333cf1a7d9497669f due to a sanctioned counterparty and high machine learning risk score. The flagged address is explicitly listed on the OFAC SDN list as a sanctioned mixer deposit. Additionally, a transaction involving 42.5 ETH from the counterparty was recorded.",
+    "claims": [
+      {
+        "text": "The flagged address is on the OFAC SDN list as a sanctioned mixer deposit.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A transaction of 42.5 ETH occurred between the counterparty and the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The machine learning risk score for the flagged address is 0.94, placing it in the high band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

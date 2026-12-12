@@ -1,0 +1,32 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1252,
+  "output": {
+    "summary": "The alert involves a sanctioned counterparty match where funds were transferred involving an address on the OFAC SDN list. According to applicable policy, U.S. persons must block property of persons on the SDN List and follow reporting rules, while teams must verify exact address matches and note transaction details.",
+    "claims": [
+      {
+        "text": "The alert reason is a sanctioned counterparty matching an address on the OFAC SDN list snapshot from 2026-11-28.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ]
+      },
+      {
+        "text": "Sanctions obligations apply equally to digital currency transactions, requiring institutions to block property of persons on the SDN list and report to OFAC.",
+        "evidence_ids": [
+          "E5",
+          "E6",
+          "E7"
+        ]
+      },
+      {
+        "text": "Playbook guidance indicates analysts should confirm exact Ethereum address matches character by character and note the direction, value, and snapshot date.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

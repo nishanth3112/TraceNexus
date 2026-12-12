@@ -1,0 +1,29 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1301,
+  "output": {
+    "summary": "The alert involves a sanctioned counterparty match on the OFAC SDN list. According to official OFAC guidelines and internal playbook procedures, U.S. persons must block property associated with persons on the SDN list, report it within 10 business days, and apply risk-based controls.",
+    "claims": [
+      {
+        "text": "The flagged address is listed on the OFAC SDN list as a sanctioned exchange based on the 2026-11-28 snapshot.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "U.S. persons must block virtual currency of blocked persons, deny access, and report the blocked property to OFAC within 10 business days.",
+        "evidence_ids": [
+          "E5"
+        ]
+      },
+      {
+        "text": "Sanctions obligations apply equally to digital currency, requiring firms to run risk-based compliance programs and screen against sanctions lists.",
+        "evidence_ids": [
+          "E8"
+        ]
+      }
+    ]
+  }
+}

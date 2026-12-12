@@ -1,0 +1,32 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 26325,
+  "output": {
+    "summary": "The alert is triggered by a high ML risk score of 0.86 for the address 0x43e1cb8aef72570143c656fc5b1202f15bf1307c, with factors including large USD volumes and fixed outflows. The ML model is not definitive proof, and the recommendation must be based on further evidence and analysis.",
+    "claims": [
+      {
+        "text": "The high ML risk score is based on historical patterns and should not be considered definitive proof of wrongdoing. The model's top factors include USD 48M moved in 30 days and a fixed outflow schedule, which could indicate suspicious activity but are not conclusive.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "A high ML score is a signal to investigate further, but it should not be the sole basis for escalation. Additional evidence or signals are required to justify an `escalate` recommendation.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ]
+      },
+      {
+        "text": "The recommendation should be `monitor` if the only signal is a high ML score and no other independent evidence is present. This is consistent with the team-written playbook guidance on handling single weak signals.",
+        "evidence_ids": [
+          "E4",
+          "E5"
+        ]
+      }
+    ]
+  }
+}

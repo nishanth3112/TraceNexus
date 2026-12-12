@@ -1,0 +1,30 @@
+{
+  "setup": "agents_routed",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1115,
+  "output": {
+    "risk_band": "high",
+    "summary": "An Ethereum address 0xd33dfca845748106671d7eacc9772f9cf1a84693 was flagged for having a scam counterparty. The address is listed on ScamSniffer as a fake airdrop site. It received 150 USDC from 0xccd892ebc1a9fd6392f8799b5a79f65e7d75f883.",
+    "claims": [
+      {
+        "text": "The address 0xd33dfca845748106671d7eacc9772f9cf1a84693 is on the ScamSniffer list as a fake airdrop site",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The address 0xd33dfca845748106671d7eacc9772f9cf1a84693 received 150 USDC from a counterparty",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "A low ML risk score of 0.20 was assigned to the address 0xd33dfca845748106671d7eacc9772f9cf1a84693 by the model lgbm-eval-frozen",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

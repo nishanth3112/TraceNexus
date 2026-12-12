@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 2142,
+  "output": {
+    "text": "Thought: I now know the final answer\nFinal Answer: The flagged address 0xc2d1f79a01c43bead36e32f2c870df8c09cacdcf received 4,200 USDT from counterparty 0x558dd13f37cc1517b4948a32d5f0e0743e370a30 [E1]. The address has a high ML risk score of 0.81 due to receiving funds from 184 distinct addresses in 7 days, being first seen 2 days ago, and funds leaving within 3 minutes [E2]. Furthermore, it is listed on the ScamSniffer list as Fake_Phishing [E3]."
+  }
+}
