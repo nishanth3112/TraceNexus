@@ -52,8 +52,8 @@ def agents(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
         seen["chats"].append((question, [m.content for m in history]))
         return ChatAnswer(answer=f"About: {question}", evidence_ids=["E1", "E99"])
 
-    monkeypatch.setattr(investigations, "_run_workflow", run)
-    monkeypatch.setattr(investigations, "_answer_chat", chat)
+    monkeypatch.setattr(investigations, "run_investigation", run)
+    monkeypatch.setattr(investigations, "answer_chat", chat)
     return seen
 
 
@@ -112,8 +112,8 @@ def test_a_failed_run_records_why_and_can_be_rerun(
     def broken(alert: AlertContext, emit: Callable) -> InvestigationReport:
         raise RuntimeError("model said no")
 
-    working = investigations._run_workflow  # the agents fixture's fake
-    monkeypatch.setattr(investigations, "_run_workflow", broken)
+    working = investigations.run_investigation  # the agents fixture's fake
+    monkeypatch.setattr(investigations, "run_investigation", broken)
     created = start(client, alert)
     body = client.get(f"/api/investigations/{created['id']}").json()
     assert body["status"] == "failed" and body["report"] is None
@@ -123,7 +123,7 @@ def test_a_failed_run_records_why_and_can_be_rerun(
     assert [(a["action"], a["actor"], a["role"]) for a in audit] == [
         ("investigation_created", "analyst", "analyst"), ("investigation_failed", "system", None),
     ]  # fmt: skip
-    monkeypatch.setattr(investigations, "_run_workflow", working)
+    monkeypatch.setattr(investigations, "run_investigation", working)
     assert client.post("/api/investigations", json={"alert_id": str(alert.id)}).status_code == 202
 
 
@@ -254,3 +254,14 @@ def test_alerts_and_dashboard_follow_the_latest_investigation(
         "queued": 0, "running": 0, "awaiting_review": 0, "approved": 1, "rejected": 0,
         "failed": 1,
     }  # fmt: skip
+
+
+def test_the_real_workflow_runs_end_to_end_in_mock_mode(client: TestClient, alert: Alert) -> None:
+    created = start(client, alert)  # no agents fixture: PR-05's workflow with LLM_MODE=mock
+    body = client.get(f"/api/investigations/{created['id']}").json()
+    assert body["status"] == "awaiting_review", body["error"]
+    evidence = {e["id"] for e in body["report"]["evidence"]}
+    assert all(set(c["evidence_ids"]) <= evidence for c in body["report"]["claims"])
+    events = client.get(f"/api/investigations/{created['id']}/events").json()["items"]
+    assert [e["seq"] for e in events] == list(range(1, len(events) + 1))
+    assert {"agent_started", "agent_finished", "model_call"} <= {e["type"] for e in events}

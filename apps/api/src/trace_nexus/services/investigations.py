@@ -16,6 +16,8 @@ from sqlalchemy import func, select, tuple_, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload
 
+from trace_nexus.agents.chat import answer_chat
+from trace_nexus.agents.workflow import run_investigation
 from trace_nexus.api.errors import InvalidStateError, NotFoundError
 from trace_nexus.db import models
 from trace_nexus.db.session import SessionLocal
@@ -27,7 +29,6 @@ from trace_nexus.schemas.shared import (
     AlertContext,
     ChatAnswer,
     ChatMessage,
-    Evidence,
     InvestigationReport,
 )
 from trace_nexus.services.auth import User
@@ -39,22 +40,6 @@ logger = logging.getLogger(__name__)
 _session: Callable[[], AbstractContextManager[Session]] = SessionLocal
 SYSTEM = "system"
 HAS_REPORT = {Status.AWAITING_REVIEW, Status.APPROVED, Status.REJECTED}
-
-
-# shortcut: PR-05 isn't merged, so its functions are imported when called. Until it is, every run
-# fails with agent_error. Import them at the top once PR-05 is on main.
-def _run_workflow(alert: AlertContext, emit: Callable[[AgentEvent], None]) -> InvestigationReport:
-    from trace_nexus.agents.workflow import run_investigation
-
-    return run_investigation(alert, emit)
-
-
-def _answer_chat(
-    question: str, report: InvestigationReport, evidence: list[Evidence], history: list[ChatMessage]
-) -> ChatAnswer:
-    from trace_nexus.agents.chat import answer_chat
-
-    return answer_chat(question, report, evidence, history)
 
 
 def _utc(value: datetime) -> datetime:
@@ -184,7 +169,7 @@ def run(investigation_id: UUID) -> None:
         context = _claim(investigation_id)
         if context is None:
             return
-        report = _run_workflow(context, emit)
+        report = run_investigation(context, emit)
     except Exception as exc:
         logger.exception("Investigation %s failed", investigation_id)
         with _session() as db:
@@ -290,7 +275,7 @@ def chat(db: Session, investigation_id: UUID, user: User, message: str) -> ChatA
     if investigation.status not in HAS_REPORT or investigation.report is None:
         raise InvalidStateError("Chat opens once the report is ready")
     report = InvestigationReport.model_validate(investigation.report)
-    answer = _answer_chat(message, report, report.evidence, _chat(db, investigation_id))
+    answer = answer_chat(message, report, report.evidence, _chat(db, investigation_id))
     known = {e.id for e in report.evidence}
     answer.evidence_ids = [i for i in answer.evidence_ids if i in known]
     for role, content, cited in [
