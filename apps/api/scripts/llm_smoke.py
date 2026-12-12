@@ -56,7 +56,8 @@ def main() -> None:
             print(f"{model.id:36} failed: {exc.code} ({exc})")
             continue
         ms = int((time.monotonic() - start) * 1000)
-        cost = cost_usd(model, result.input_tokens, result.output_tokens)
+        list_cost = cost_usd(model, result.input_tokens, result.output_tokens)
+        cost = result.cost_usd if result.cost_usd is not None else list_cost
         try:
             SmokeAnswer.model_validate_json(result.text)
             verdict = "valid"

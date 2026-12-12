@@ -1,4 +1,5 @@
 import json
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -52,6 +53,7 @@ def test_gemini_request_and_result(serve: Any) -> None:
 
     # Thinking tokens are billed as output.
     assert result == ProviderResult('{"summary": "ok", "score": 3}', 120, 214)
+    assert result.cost_usd is None  # Gemini doesn't report a cost
     request = seen[0]
     assert request.url.path.endswith("/models/gemini-2.5-flash:generateContent")
     assert request.headers["x-goog-api-key"] == "g-key"
@@ -77,7 +79,8 @@ def test_openrouter_request_and_result(serve: Any) -> None:
     seen = serve(httpx.Response(200, json=fixture("openrouter_ok.json")))
     result = call_model(LLAMA, MESSAGES, SCHEMA)
 
-    assert result == ProviderResult('{"summary": "ok", "score": 3}', 150, 12)
+    # OpenRouter reports what the routed provider charged, which can exceed the list price.
+    assert result == ProviderResult('{"summary": "ok", "score": 3}', 150, 12, Decimal("0.00009798"))
     request = seen[0]
     assert str(request.url) == "https://openrouter.ai/api/v1/chat/completions"
     assert request.headers["authorization"] == "Bearer or-key"

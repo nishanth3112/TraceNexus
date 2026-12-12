@@ -104,6 +104,12 @@ def test_live_call_is_priced_from_the_catalog(db: Session, fake: Callable) -> No
     assert row.cost_usd == Decimal("0.00080000")  # 1000 * 0.30/1M + 200 * 2.50/1M
 
 
+def test_a_reported_cost_beats_the_list_price(db: Session, fake: Callable) -> None:
+    fake(llama_3_3_70b_instruct=[ProviderResult(GOOD, 182, 40, Decimal("0.00013898"))])
+    complete(Task.TRIAGE, MESSAGES, Verdict, ctx())
+    assert rows(db)[0].cost_usd == Decimal("0.00013898")
+
+
 def test_rate_limits_and_server_errors_retry_with_backoff(
     db: Session, fake: Callable, gateway_env: list[float]
 ) -> None:

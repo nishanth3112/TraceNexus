@@ -138,7 +138,7 @@ def _attempt(
     except ValidationError as exc:
         _save(row, start, result.input_tokens, result.output_tokens, "invalid_output")
         raise _InvalidOutput(result.text, str(exc)) from exc
-    _save(row, start, result.input_tokens, result.output_tokens, None)
+    _save(row, start, result.input_tokens, result.output_tokens, None, result.cost_usd)
     return instance
 
 
@@ -156,12 +156,20 @@ def _call_with_retries(call: _Call, model: Model, messages: list[dict[str, str]]
 
 
 def _save(
-    row: AgentExecution, start: float, input_tokens: int, output_tokens: int, error: str | None
+    row: AgentExecution,
+    start: float,
+    input_tokens: int,
+    output_tokens: int,
+    error: str | None,
+    reported_cost: Decimal | None = None,
 ) -> None:
     model_cost = cost_usd(MODELS[row.model], input_tokens, output_tokens)
     row.input_tokens, row.output_tokens = input_tokens, output_tokens
     row.latency_ms = int((_clock() - start) * 1000)
-    row.cost_usd = Decimal(0) if settings.llm_mode == "mock" else model_cost
+    if settings.llm_mode == "mock":
+        row.cost_usd = Decimal(0)
+    else:  # what the provider reported it charged, else the catalog's list price
+        row.cost_usd = reported_cost if reported_cost is not None else model_cost
     row.success, row.error_code = error is None, error
     with _session() as session:
         session.add(row)

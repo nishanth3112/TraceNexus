@@ -6,6 +6,7 @@ the response body, which could echo a key.
 
 import json
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import Any
 
 import httpx
@@ -25,6 +26,7 @@ class ProviderResult:
     text: str
     input_tokens: int
     output_tokens: int
+    cost_usd: Decimal | None = None  # what the provider says it charged, when it says
 
 
 class ProviderError(Exception):
@@ -123,7 +125,10 @@ def _call_openrouter(model: Model, messages: list[dict[str, str]], schema: dict)
     text = ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
     if not text:
         raise ProviderError("invalid_output", f"{model.id}: empty", input_tokens, output_tokens)
-    return ProviderResult(text, input_tokens, output_tokens)
+    # OpenRouter routes to whichever upstream is available, at that upstream's price.
+    cost = usage.get("cost")
+    reported = Decimal(str(cost)) if cost is not None else None
+    return ProviderResult(text, input_tokens, output_tokens, reported)
 
 
 def call_model(model: Model, messages: list[dict[str, str]], schema: dict) -> ProviderResult:
