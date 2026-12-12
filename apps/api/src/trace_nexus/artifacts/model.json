@@ -1,0 +1,23 @@
+{
+  "model_version": "lgbm-2026-12-12",
+  "features": [
+    "n_txs",
+    "n_token_transfers",
+    "active_days",
+    "txs_per_active_day",
+    "median_gap_hours",
+    "unique_counterparties",
+    "incoming_share",
+    "failed_share",
+    "contract_call_share",
+    "distinct_tokens",
+    "eth_received",
+    "eth_sent",
+    "zero_value_token_share",
+    "pass_through_share"
+  ],
+  "thresholds": {
+    "medium": 0.5,
+    "high": 0.8
+  }
+}

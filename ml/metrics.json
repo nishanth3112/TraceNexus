@@ -1,0 +1,39 @@
+{
+  "model_version": "lgbm-2026-12-12",
+  "rows": {
+    "train": 1824,
+    "test": 782,
+    "test_bad": 222
+  },
+  "recall_at_100_ceiling": 0.45045045045045046,
+  "models": {
+    "lightgbm": {
+      "pr_auc": 0.8937973651256103,
+      "recall_at_100": 0.43243243243243246,
+      "precision_at_100": 0.96
+    },
+    "activity_only": {
+      "pr_auc": 0.5200245030036602,
+      "recall_at_100": 0.28378378378378377,
+      "precision_at_100": 0.63
+    },
+    "rules": {
+      "pr_auc": 0.2652238271657896,
+      "recall_at_100": 0.21621621621621623,
+      "precision_at_100": 0.48
+    }
+  },
+  "bands": {
+    "medium": {
+      "cutoff": 0.5,
+      "precision": 0.8333333333333334,
+      "recall": 0.7882882882882883
+    },
+    "high": {
+      "cutoff": 0.8,
+      "precision": 0.9202898550724637,
+      "recall": 0.5720720720720721
+    }
+  },
+  "note": "The full model beats activity-only by 0.374 PR-AUC."
+}
