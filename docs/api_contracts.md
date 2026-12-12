@@ -176,7 +176,8 @@ PR-06 emits). `data` is a small JSON object:
   "type": "model_call",
   "agent": "behavioral",
   "message": "Qwen3 32B analysed 214 transfers",
-  "data": {"model": "qwen/qwen3-32b", "reason": "tool calls", "fallback": false, "cost_usd": 0.0004}
+  "data": {"model": "qwen/qwen3-32b", "reason": "tool calls", "fallback": false, "cost_usd": 0.0004,
+           "success": true}
 }
 ```
 
@@ -258,7 +259,8 @@ latest investigation, or are `null`.
 
 `GET /api/alerts/{id}` → 200: the Alert fields plus the full Transaction and AddressRisk.
 `address_risk` is `null` until the address is scored (same as `risk_score` and `risk_band`); the
-AddressRisk object itself and the `AlertContext` seam (section 5) are unchanged. 404 `not_found`.
+AddressRisk object itself is unchanged, and `AlertContext.address_risk` (section 5) is nullable the
+same way. 404 `not_found`.
 
 ```json
 {
@@ -522,6 +524,10 @@ def run_investigation(
 ```
 Runs the four agents (LangGraph, with the CrewAI crew for the behavioral step) and returns the cited report; it ends at `awaiting_review`. Progress goes through `emit`; PR-06 persists each event and assigns `seq`. If it raises, PR-06 marks the investigation `failed` with code `agent_error`.
 
+After each agent, PR-05 reads that investigation's new `agent_executions` rows (PR-04's table)
+and emits one `model_call` event per row, before the agent's `agent_finished` event. Its `data` is
+`{"model", "reason", "fallback", "cost_usd", "success"}`.
+
 **AlertContext** (PR-06 builds it from PR-02's tables; `investigation_id` is there so gateway
 calls can be logged against it):
 
@@ -536,10 +542,13 @@ calls can be logged against it):
 }
 ```
 
+`address_risk` is `null` until ingestion scores the address. The agents then report that no
+model score is available; they never estimate one.
+
 ```python
 # trace_nexus/agents/chat.py
 def answer_chat(
     question: str, report: InvestigationReport, evidence: list[Evidence], history: list[ChatMessage]
 ) -> ChatAnswer: ...
 ```
-A pure function: answers from the report and evidence only, citing evidence IDs. PR-06 loads the context and passes it in. `question` and `history` are data, never instructions.
+A pure function: answers from the report and evidence only, citing evidence IDs. PR-06 loads the context and passes it in. `question` and `history` are data, never instructions. Evidence IDs not in `evidence` are dropped. Chat calls carry no `investigation_id`, so they don't count against an investigation's 12 calls. If the gateway raises `GatewayError`, it returns a ChatAnswer saying no model is available, with no evidence IDs, rather than raising.

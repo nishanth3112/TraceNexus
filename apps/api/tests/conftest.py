@@ -12,6 +12,11 @@ os.environ["INGESTION_ENABLED"] = "false"
 os.environ["INGESTION_MODE"] = "live"
 os.environ["ETHERSCAN_API_KEY"] = "test-key"
 os.environ["CORS_ORIGINS"] = "http://localhost:5173"
+# CrewAI sends telemetry by default; tests never touch the network.
+os.environ["CREWAI_DISABLE_TELEMETRY"] = "true"
+os.environ["OTEL_SDK_DISABLED"] = "true"
+# CrewAI stores task outputs under app data; an absolute path keeps them in a temp folder.
+os.environ["CREWAI_STORAGE_DIR"] = tempfile.mkdtemp(prefix="tracenexus-crewai-")
 # Keep anything a test writes out of the repo's data/raw.
 os.environ["RAW_DATA_DIR"] = tempfile.mkdtemp(prefix="tracenexus-raw-")
 

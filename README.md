@@ -42,6 +42,24 @@ one real call per model (about $0.001), from the repo root:
 uv run python apps/api/scripts/llm_smoke.py            # add --model gemini-3.5-flash-lite for one model
 ```
 
+Investigations run as a LangGraph workflow (`trace_nexus/agents/workflow.py`): risk triage,
+a small CrewAI behavioral crew, evidence & policy (RAG over `data/knowledge/`), then decision &
+review, ending at `awaiting_review`. Agents never change a case's status. Evidence IDs (`E1`, ...)
+are assigned in code, and claims citing unknown IDs are dropped. An investigation uses about 5-7
+of its 12 gateway calls; in mock mode it runs end to end with no keys.
+
+The knowledge base is a team paraphrase of OFAC's virtual-currency FAQs plus ten team-written
+playbooks, all labelled as ours. Embed and store it (gemini-embedding-001, called directly, not
+through the gateway; mock mode uses local hashed vectors) after migrating; reruns skip unchanged
+files:
+
+```bash
+uv run python -m trace_nexus.rag.knowledge ingest   # LLM_MODE=live for real embeddings
+```
+
+CrewAI's telemetry is turned off, and tests point `CREWAI_STORAGE_DIR` at a temp folder;
+otherwise CrewAI keeps a small local store under your user app-data folder.
+
 Deploying on Supabase: use the session pooler or the direct connection. On the transaction pooler,
 psycopg needs `prepare_threshold=None`, because that pooler doesn't support prepared statements
 (PR-08 sets this).
