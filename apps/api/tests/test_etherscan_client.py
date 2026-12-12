@@ -1,4 +1,7 @@
 import json
+import os
+import time
+from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
@@ -169,3 +172,37 @@ def test_rate_limit_twice_raises(monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 def test_limiter_leaves_margin_under_etherscans_three_per_second() -> None:
     # Live, 3 calls per 1.0 s by our clock still drew "Max calls per sec rate limit reached".
     assert etherscan._limiter._per > 1.0
+
+
+def test_prune_cache_deletes_only_files_older_than_the_cutoff(
+    calls: list[dict[str, str]], tmp_path: Path
+) -> None:
+    etherscan.get({"module": "stats", "action": "ethprice"}, cached=False)
+    etherscan.get_block()
+    old, new = sorted((tmp_path / "etherscan").glob("*.json"))
+    os.utime(old, (time.time() - 3600, time.time() - 3600))
+    assert etherscan.prune_cache(older_than=time.time() - 60) == 1
+    assert list((tmp_path / "etherscan").glob("*.json")) == [new]
+
+
+def test_a_failed_cache_write_leaves_no_partial_file(
+    calls: list[dict[str, str]], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def disk_full(src: str, dst: str) -> None:
+        raise OSError(28, "No space left on device")
+
+    monkeypatch.setattr(etherscan.os, "replace", disk_full)
+    with pytest.raises(OSError, match="No space"):
+        etherscan.get({"module": "stats", "action": "ethprice"}, cached=False)
+    assert list((tmp_path / "etherscan").iterdir()) == []
+
+
+def test_cached_records_streams_oldest_first(calls: list[dict[str, str]], tmp_path: Path) -> None:
+    etherscan.get({"module": "stats", "action": "ethprice"}, cached=False)
+    etherscan.get_block()
+    first = next(iter(sorted((tmp_path / "etherscan").glob("*.json"))))
+    os.utime(first, (1.0, 1.0))
+    records = etherscan.cached_records()
+    assert isinstance(records, Iterator)  # read one file at a time, not the whole folder
+    mtimes = [mtime for mtime, _ in records]
+    assert mtimes[0] == 1.0 and mtimes == sorted(mtimes)

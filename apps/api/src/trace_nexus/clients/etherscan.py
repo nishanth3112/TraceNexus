@@ -1,15 +1,18 @@
 """Etherscan API V2 on Ethereum mainnet (docs/api_contracts.md section 5).
 
 Every successful raw response is saved under raw_data_dir/etherscan/. With cached=True the
-saved copy is returned when present; in replay mode nothing is fetched at all.
+saved copy is returned when present; in replay mode nothing is fetched at all. Live ingestion
+prunes files older than its window with prune_cache, so the folder stays bounded.
 """
 
 import hashlib
 import json
+import os
+import tempfile
 import threading
 import time
 from collections import deque
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -69,9 +72,17 @@ def _cache_path(params: dict[str, str]) -> Path:
 
 
 def _save(path: Path, params: dict[str, str], body: Any) -> None:
+    """Write atomically (temp file, then rename), so a reader never sees half a file."""
     path.parent.mkdir(parents=True, exist_ok=True)
     record = {"params": params, "fetched_at": datetime.now(UTC).isoformat(), "response": body}
-    path.write_text(json.dumps(record))
+    fd, tmp = tempfile.mkstemp(dir=path.parent, suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w") as file:
+            file.write(json.dumps(record))
+        os.replace(tmp, path)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
 
 
 def _result(body: Any) -> Any:
@@ -116,17 +127,27 @@ def get(params: dict[str, str], cached: bool = True) -> Any:
     return result
 
 
-def cached_records(newer_than: float = 0.0) -> list[tuple[float, dict]]:
-    """Saved responses written after `newer_than` (a file mtime), oldest first, for replay.
-
-    Each record is {"params", "fetched_at", "response"}; the mtime is returned next to it.
-    """
+def _cached_files() -> list[tuple[float, Path]]:
     folder = settings.raw_data_dir / "etherscan"
-    if not folder.exists():
-        return []
-    paths = [(p.stat().st_mtime, p) for p in folder.glob("*.json")]
-    fresh = sorted((mtime, p) for mtime, p in paths if mtime > newer_than)
-    return [(mtime, json.loads(p.read_text())) for mtime, p in fresh]
+    return [(p.stat().st_mtime, p) for p in folder.glob("*.json")] if folder.exists() else []
+
+
+def cached_records(newer_than: float = 0.0) -> Iterator[tuple[float, dict]]:
+    """Saved responses written after `newer_than` (a file mtime), oldest first, for replay.
+    Files are read one at a time as the caller iterates.
+
+    Each record is {"params", "fetched_at", "response"}; the mtime is yielded next to it.
+    """
+    for mtime, path in sorted(f for f in _cached_files() if f[0] > newer_than):
+        yield mtime, json.loads(path.read_text())
+
+
+def prune_cache(older_than: float) -> int:
+    """Delete saved responses last written before `older_than` (a Unix time). Returns how many."""
+    old = [path for mtime, path in _cached_files() if mtime < older_than]
+    for path in old:
+        path.unlink(missing_ok=True)
+    return len(old)
 
 
 def get_address_txs(address: str) -> list[dict]:

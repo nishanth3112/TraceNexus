@@ -292,3 +292,28 @@ def test_token_logs_behind_the_eth_head_are_not_skipped(
     state = IngestionState(source="usdt", last_block=newest - 3)
     ingestion._fetch_token(state, "USDT", head=newest + 2)  # the log index lags the proxy head
     assert state.last_block == newest  # next tick starts at newest + 1, not head + 1
+
+
+@pytest.mark.usefixtures("listed")
+def test_a_disk_error_fails_only_its_source(
+    db: Session, fake_etherscan: dict[str, list[Any]], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def disk_full(contract: str, start: int) -> list[dict]:
+        raise OSError(28, "No space left on device")
+
+    monkeypatch.setattr(etherscan, "get_token_transfers", disk_full)
+    result = ingestion.run_tick(db, rng=random.Random(1))
+    assert result.fetched == 2  # the ETH transfers still land
+    usdt = db.get(IngestionState, "usdt")
+    assert usdt is not None and "OSError" in (usdt.last_error or "")
+
+
+@pytest.mark.usefixtures("listed")
+def test_live_tick_prunes_cache_files_older_than_the_window(
+    db: Session, fake_etherscan: dict[str, list[Any]], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cutoffs: list[float] = []
+    monkeypatch.setattr(etherscan, "prune_cache", lambda older_than: cutoffs.append(older_than))
+    ingestion.run_tick(db, rng=random.Random(1))
+    expected = datetime.now(UTC).timestamp() - ingestion.WINDOW.total_seconds()
+    assert cutoffs == [pytest.approx(expected, abs=60)]

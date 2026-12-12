@@ -262,7 +262,8 @@ def _run_source(db: Session, source: str, fetch: Callable[[IngestionState], Any]
     state = _state(db, source)
     try:
         result = fetch(state)
-    except (EtherscanError, KeyError, TypeError, ValueError) as exc:  # API or response shape
+    # API errors, an unexpected response shape, or the disk (e.g. full) while caching it.
+    except (EtherscanError, KeyError, TypeError, ValueError, OSError) as exc:
         state.last_error = f"{exc.__class__.__name__}: {exc}"[:500]
         logger.warning("Ingestion of %s failed: %s", source, exc)
         return None
@@ -271,7 +272,16 @@ def _run_source(db: Session, source: str, fetch: Callable[[IngestionState], Any]
     return result
 
 
+def _prune_cache() -> None:
+    """Drop cached responses older than the window; replay never needs more than that."""
+    try:
+        etherscan.prune_cache(older_than=(datetime.now(UTC) - WINDOW).timestamp())
+    except OSError as exc:
+        logger.warning("Pruning the Etherscan cache failed: %s", exc)
+
+
 def _live_batches(db: Session) -> Iterable[list[Row]]:
+    _prune_cache()
     eth_usd = _eth_price()
     eth = _run_source(db, "eth", lambda state: _fetch_eth(state, eth_usd))
     rows, head = eth if eth else ([], None)
