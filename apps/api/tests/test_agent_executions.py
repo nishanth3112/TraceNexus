@@ -13,7 +13,7 @@ def make_execution(**overrides: object) -> AgentExecution:
     fields: dict[str, object] = {
         "investigation_id": uuid.uuid4(),
         "task": "decision",
-        "model": "gemini-2.5-flash",
+        "model": "gemini-3.5-flash-lite",
         "provider": "google",
         "reason": "task=decision: strongest reasoning",
         "fallback": False,

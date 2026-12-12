@@ -86,7 +86,7 @@ def test_mock_mode_returns_an_instance_and_logs_a_free_row(db: Session, case_id:
     assert (row.investigation_id, row.task, row.model, row.provider) == (
         case_id,
         "decision",
-        "gemini-2.5-flash",
+        "gemini-3.5-flash-lite",
         "google",
     )
     assert row.reason == "task=decision: strongest reasoning"
@@ -95,7 +95,7 @@ def test_mock_mode_returns_an_instance_and_logs_a_free_row(db: Session, case_id:
 
 
 def test_live_call_is_priced_from_the_catalog(db: Session, fake: Callable) -> None:
-    fake(gemini_2_5_flash=[OK])
+    fake(gemini_3_5_flash_lite=[OK])
     assert complete(Task.DECISION, MESSAGES, Verdict, ctx()) == Verdict(
         verdict="escalate", confidence=0.9
     )
@@ -113,7 +113,7 @@ def test_a_reported_cost_beats_the_list_price(db: Session, fake: Callable) -> No
 def test_rate_limits_and_server_errors_retry_with_backoff(
     db: Session, fake: Callable, gateway_env: list[float]
 ) -> None:
-    calls = fake(gemini_2_5_flash=[err("rate_limited"), err("server_error"), OK])
+    calls = fake(gemini_3_5_flash_lite=[err("rate_limited"), err("server_error"), OK])
     complete(Task.DECISION, MESSAGES, Verdict, ctx())
     assert len(calls) == 3
     assert gateway_env == [1.0, 2.0]
@@ -122,7 +122,7 @@ def test_rate_limits_and_server_errors_retry_with_backoff(
 
 
 def test_exhausted_retries_fall_back(db: Session, fake: Callable) -> None:
-    fake(gemini_2_5_flash=[err("rate_limited")] * 3, llama_3_3_70b_instruct=[OK])
+    fake(gemini_3_5_flash_lite=[err("rate_limited")] * 3, llama_3_3_70b_instruct=[OK])
     complete(Task.DECISION, MESSAGES, Verdict, ctx())
     first, second = rows(db)
     assert (first.model, first.success, first.error_code, first.fallback) == (
@@ -139,7 +139,7 @@ def test_exhausted_retries_fall_back(db: Session, fake: Callable) -> None:
 def test_timeouts_auth_and_request_errors_fall_back_without_retry(
     db: Session, fake: Callable, gateway_env: list[float], code: str
 ) -> None:
-    calls = fake(gemini_2_5_flash=[err(code)], llama_3_3_70b_instruct=[OK])
+    calls = fake(gemini_3_5_flash_lite=[err(code)], llama_3_3_70b_instruct=[OK])
     complete(Task.DECISION, MESSAGES, Verdict, ctx())
     assert [model for model, _ in calls] == [GEMINI.id, LLAMA.id]
     assert gateway_env == []
@@ -147,7 +147,7 @@ def test_timeouts_auth_and_request_errors_fall_back_without_retry(
 
 
 def test_invalid_output_gets_one_repair_on_the_same_model(db: Session, fake: Callable) -> None:
-    calls = fake(gemini_2_5_flash=[ProviderResult('{"verdict": 1}', 900, 50), OK])
+    calls = fake(gemini_3_5_flash_lite=[ProviderResult('{"verdict": 1}', 900, 50), OK])
     complete(Task.DECISION, MESSAGES, Verdict, ctx())
 
     repair_messages = calls[1][1]
@@ -169,7 +169,7 @@ def test_invalid_output_gets_one_repair_on_the_same_model(db: Session, fake: Cal
 
 def test_failed_repair_moves_to_the_fallback(db: Session, fake: Callable) -> None:
     bad = ProviderResult("not json", 10, 5)
-    fake(gemini_2_5_flash=[bad, bad], llama_3_3_70b_instruct=[OK])
+    fake(gemini_3_5_flash_lite=[bad, bad], llama_3_3_70b_instruct=[OK])
     complete(Task.DECISION, MESSAGES, Verdict, ctx())
     assert [(r.model, r.success) for r in rows(db)] == [
         (GEMINI.id, False),
@@ -180,7 +180,7 @@ def test_failed_repair_moves_to_the_fallback(db: Session, fake: Callable) -> Non
 
 
 def test_every_model_failing_raises_with_the_last_code(db: Session, fake: Callable) -> None:
-    fake(gemini_2_5_flash=[err("auth_error")], llama_3_3_70b_instruct=[err("timeout")])
+    fake(gemini_3_5_flash_lite=[err("auth_error")], llama_3_3_70b_instruct=[err("timeout")])
     with pytest.raises(GatewayError) as raised:
         complete(Task.DECISION, MESSAGES, Verdict, ctx())
     assert raised.value.code == "timeout"
@@ -228,7 +228,7 @@ def test_last_two_calls_are_kept_for_the_decision(db: Session, case_id: uuid.UUI
 
 def test_budget_runs_out_between_attempts(db: Session, fake: Callable, case_id: uuid.UUID) -> None:
     add_rows(db, case_id, 11)
-    fake(gemini_2_5_flash=[err("timeout")])
+    fake(gemini_3_5_flash_lite=[err("timeout")])
     with pytest.raises(GatewayError) as raised:
         complete(Task.DECISION, MESSAGES, Verdict, ctx(case_id))
     assert raised.value.code == "budget_exceeded"
@@ -247,7 +247,7 @@ def test_medium_risk_routes_to_gemini(db: Session) -> None:
 
 def test_a_repeatedly_failing_model_is_skipped_for_a_while(db: Session, fake: Callable) -> None:
     fake(
-        gemini_2_5_flash=[err("server_error")] * 9,
+        gemini_3_5_flash_lite=[err("server_error")] * 9,
         llama_3_3_70b_instruct=[OK] * 4,
     )
     for _ in range(3):
@@ -264,7 +264,7 @@ def test_a_repeatedly_failing_model_is_skipped_for_a_while(db: Session, fake: Ca
 def test_unhealthy_marks_expire(monkeypatch: pytest.MonkeyPatch, fake: Callable) -> None:
     now = [1000.0]
     monkeypatch.setattr(gateway, "_clock", lambda: now[0])
-    fake(gemini_2_5_flash=[err("timeout")] * 3 + [OK], llama_3_3_70b_instruct=[OK] * 3)
+    fake(gemini_3_5_flash_lite=[err("timeout")] * 3 + [OK], llama_3_3_70b_instruct=[OK] * 3)
     for _ in range(3):
         complete(Task.DECISION, MESSAGES, Verdict, ctx())
     now[0] += 301

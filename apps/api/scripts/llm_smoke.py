@@ -1,15 +1,15 @@
 """One real call per model, to check the providers outside the tests. Costs about $0.001.
 
 Run from the repo root (keys come from .env; nothing here prints them):
-    uv run python apps/api/scripts/llm_smoke.py [raw_responses.json]
+    uv run python apps/api/scripts/llm_smoke.py [--model MODEL_ID] [raw_responses.json]
 
 Prints model, latency, tokens, cost and whether the reply validated; for Qwen, whether it
 stayed in non-thinking mode. The optional path saves the raw response bodies, to compare with
 the fixtures in apps/api/tests/fixtures/llm/.
 """
 
+import argparse
 import json
-import sys
 import time
 from pathlib import Path
 from typing import Literal
@@ -38,6 +38,10 @@ MESSAGES = [
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", choices=list(MODELS), help="call only this model")
+    parser.add_argument("raw_path", nargs="?", type=Path, help="save raw response bodies here")
+    args = parser.parse_args()
     raw: dict[str, object] = {}
 
     def keep(response: httpx.Response) -> None:
@@ -48,6 +52,8 @@ def main() -> None:
     schema = SmokeAnswer.model_json_schema()
     print(f"{'model':36} {'ms':>6} {'in':>5} {'out':>5} {'cost_usd':>10}  result")
     for model in MODELS.values():
+        if args.model and model.id != args.model:
+            continue
         raw.clear()
         start = time.monotonic()
         try:
@@ -72,8 +78,8 @@ def main() -> None:
             message = (body.get("choices") or [{}])[0].get("message", {})  # type: ignore[union-attr]
             thinking = bool(message.get("reasoning")) or "<think>" in (message.get("content") or "")
             print(f"{'':36} qwen thinking: {'YES' if thinking else 'no'}")
-        if len(sys.argv) > 1:
-            path = Path(sys.argv[1])
+        if args.raw_path:
+            path = args.raw_path
             saved = json.loads(path.read_text()) if path.exists() else {}
             path.write_text(json.dumps(saved | {model.id: body}, indent=2))
 

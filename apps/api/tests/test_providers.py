@@ -55,16 +55,23 @@ def test_gemini_request_and_result(serve: Any) -> None:
     assert result == ProviderResult('{"summary": "ok", "score": 3}', 120, 214)
     assert result.cost_usd is None  # Gemini doesn't report a cost
     request = seen[0]
-    assert request.url.path.endswith("/models/gemini-2.5-flash:generateContent")
+    assert request.url.path.endswith("/models/gemini-3.5-flash-lite:generateContent")
     assert request.headers["x-goog-api-key"] == "g-key"
     body = json.loads(request.content)
     assert body["systemInstruction"] == {"parts": [{"text": "You are an analyst."}]}
     assert [c["role"] for c in body["contents"]] == ["user", "model", "user"]
     config = body["generationConfig"]
     assert config["maxOutputTokens"] == 1712
-    assert config["thinkingConfig"] == {"thinkingBudget": 512}
+    assert config["thinkingConfig"] == {"thinkingLevel": "low"}
     assert config["responseMimeType"] == "application/json"
     assert config["responseJsonSchema"] == SCHEMA
+
+
+def test_gemini_reply_without_thinking_counts_only_answer_tokens(serve: Any) -> None:
+    serve(httpx.Response(200, json=fixture("gemini_no_thinking.json")))
+    assert call_model(GEMINI, MESSAGES, SCHEMA) == ProviderResult(
+        '{"summary": "ok", "score": 3}', 51, 45
+    )
 
 
 def test_gemini_cut_off_by_max_tokens_is_invalid_output(serve: Any) -> None:

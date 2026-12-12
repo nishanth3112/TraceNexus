@@ -1,7 +1,15 @@
 {
   "candidates": [
     {
-      "content": {"parts": [{"text": "{\"summary\": \"ok\", \"score\": 3}"}], "role": "model"},
+      "content": {
+        "parts": [
+          {
+            "text": "{\"summary\": \"ok\", \"score\": 3}",
+            "thoughtSignature": "c2lnbmF0dXJl"
+          }
+        ],
+        "role": "model"
+      },
       "finishReason": "STOP",
       "index": 0
     }
@@ -10,8 +18,15 @@
     "promptTokenCount": 120,
     "candidatesTokenCount": 14,
     "totalTokenCount": 334,
-    "thoughtsTokenCount": 200
+    "thoughtsTokenCount": 200,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 120
+      }
+    ],
+    "serviceTier": "standard"
   },
-  "modelVersion": "gemini-2.5-flash",
+  "modelVersion": "gemini-3.5-flash-lite",
   "responseId": "abc123"
 }

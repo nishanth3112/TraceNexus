@@ -16,7 +16,7 @@ from trace_nexus.llm.catalog import QWEN, Model
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
-GEMINI_THINKING_BUDGET = 512
+GEMINI_THINKING_LEVEL = "low"  # Gemini 3 sets thinking by level, not by token budget
 
 _http = httpx.Client(timeout=30.0)
 
@@ -69,7 +69,7 @@ def _call_gemini(model: Model, messages: list[dict[str, str]], schema: dict) -> 
         "contents": contents,
         "generationConfig": {
             "maxOutputTokens": model.max_output_tokens,
-            "thinkingConfig": {"thinkingBudget": GEMINI_THINKING_BUDGET},
+            "thinkingConfig": {"thinkingLevel": GEMINI_THINKING_LEVEL},
             "responseMimeType": "application/json",
             "responseJsonSchema": schema,
         },

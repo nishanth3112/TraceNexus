@@ -407,7 +407,7 @@ until PR-09 saves a run; `accuracy` is the share of scenarios with the expected 
   "total_cost_usd": 1.84,
   "fallback_rate": 0.03,
   "models": [
-    {"model": "gemini-2.5-flash", "provider": "google", "calls": 120, "input_tokens": 610000,
+    {"model": "gemini-3.5-flash-lite", "provider": "google", "calls": 120, "input_tokens": 610000,
      "output_tokens": 118000, "cost_usd": 1.48, "avg_latency_ms": 4100, "errors": 2},
     {"model": "qwen/qwen3-32b", "provider": "openrouter", "calls": 180, "input_tokens": 540000,
      "output_tokens": 104000, "cost_usd": 0.29, "avg_latency_ms": 2600, "errors": 5},

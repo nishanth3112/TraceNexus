@@ -5,7 +5,7 @@ from trace_nexus.llm.catalog import GEMINI, LLAMA, MODELS, QWEN, cost_usd
 
 def test_catalog_uses_the_contract_model_ids() -> None:
     assert set(MODELS) == {
-        "gemini-2.5-flash",
+        "gemini-3.5-flash-lite",
         "meta-llama/llama-3.3-70b-instruct",
         "qwen/qwen3-32b",
     }
@@ -14,7 +14,7 @@ def test_catalog_uses_the_contract_model_ids() -> None:
 
 
 def test_gemini_output_cap_leaves_room_for_thinking() -> None:
-    assert GEMINI.max_output_tokens == 1712  # 1200 answer + 512 thinking
+    assert GEMINI.max_output_tokens == 1712  # about 1200 answer + 512 thinking
     assert LLAMA.max_output_tokens == QWEN.max_output_tokens == 800
 
 

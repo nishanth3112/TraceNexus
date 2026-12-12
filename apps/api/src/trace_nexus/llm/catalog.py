@@ -18,8 +18,10 @@ class Model:
     context_tokens: int
 
 
-# Gemini counts thinking against maxOutputTokens: 1,200 for the answer plus 512 for thinking.
-GEMINI = Model("gemini-2.5-flash", "google", Decimal("0.30"), Decimal("2.50"), 1712, 1_048_576)
+# Gemini 2.5 Flash is closed to new API users; 3.5 Flash-Lite replaces it at the same price.
+# Gemini counts thinking against maxOutputTokens: 1,712 leaves about 1,200 for the answer after
+# low-level thinking.
+GEMINI = Model("gemini-3.5-flash-lite", "google", Decimal("0.30"), Decimal("2.50"), 1712, 1_048_576)
 LLAMA = Model(
     "meta-llama/llama-3.3-70b-instruct",
     "openrouter",
