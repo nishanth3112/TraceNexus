@@ -502,7 +502,11 @@ Picks a model for `task` (using `ctx.risk_band`), calls it with retries and fall
 **`agent_executions`** (PR-04's table): `id`, `investigation_id` (a plain UUID column, nullable, no
 foreign key, because `investigations` only arrives in PR-06), `task`, `model`, `provider`,
 `reason`, `fallback`, `input_tokens`, `output_tokens`, `latency_ms`, `cost_usd`, `success`,
-`error_code`, `created_at`. PR-02 and PR-04 both add Alembic migrations, so the later one rebases
+`error_code`, `created_at`. One row per model attempt (retries are folded into it; a schema
+repair call is its own row). `error_code` is `null` on success, otherwise one of `rate_limited`,
+`server_error`, `timeout`, `auth_error` or `invalid_output`. `GatewayError.code` is one of those
+or `budget_exceeded` (the investigation's 12 calls are used up, or only the 2 kept for the decision
+remain; no model is called and no row is written). PR-02 and PR-04 both add Alembic migrations, so the later one rebases
 its `down_revision` onto the earlier one to keep a single head.
 
 ### Agents (PR-05; run by PR-06)
