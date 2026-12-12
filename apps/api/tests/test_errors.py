@@ -1,5 +1,6 @@
 from fastapi import FastAPI, Query
 from fastapi.testclient import TestClient
+
 from trace_nexus.api.errors import NotFoundError, install_error_handlers
 
 
