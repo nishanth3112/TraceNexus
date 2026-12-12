@@ -495,7 +495,7 @@ def complete(
     task: Task, messages: list[dict[str, str]], schema: type[T], ctx: CallContext
 ) -> T: ...
 ```
-Picks a model for `task` (using `ctx.risk_band`), calls it with retries and fallback, validates the output as `schema` with one repair attempt, and logs the call to `agent_executions` (using `ctx.investigation_id`). `messages` are `{"role": "system" | "user" | "assistant", "content": str}`. Raises `GatewayError` when every model fails; the agent then reports `insufficient_evidence`.
+Picks a model for `task` (using `ctx.risk_band`), calls it with retries and fallback, validates the output as `schema` with one repair attempt, and logs the call to `agent_executions` (using `ctx.investigation_id`). `messages` are `{"role": "system" | "user" | "assistant", "content": str}`. Raises `GatewayError` when every model fails; the agent then reports `insufficient_evidence`. `complete()` is blocking, including its retry sleeps, so callers must use plain `def` routes or a worker thread, never call it from `async def` code.
 
 If the environment variable `LLM_FORCE_MODEL` is set to a catalog model id (for example `qwen/qwen3-32b`), read on each call, every task uses that model with no routing and no fallback. The reason is `forced: <model>`, and the repair and budget rules still apply. Any other value raises `ValueError`. It comes from the process environment, not `.env`, so evals can set it per setup.
 

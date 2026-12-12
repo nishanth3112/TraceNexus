@@ -45,7 +45,7 @@ def _status_code(status: int) -> str:
     return "request_error" if 400 <= status < 500 else "server_error"
 
 
-def _post(model: Model, url: str, headers: dict[str, str], body: dict[str, Any]) -> Any:
+def _post(model: Model, url: str, headers: dict[str, str], body: dict[str, Any]) -> dict[str, Any]:
     try:
         response = _http.post(url, headers=headers, json=body)
     except httpx.TimeoutException as exc:
@@ -55,7 +55,13 @@ def _post(model: Model, url: str, headers: dict[str, str], body: dict[str, Any])
     if response.status_code != 200:
         code = _status_code(response.status_code)
         raise ProviderError(code, f"{model.id}: HTTP {response.status_code}")
-    return response.json()
+    try:  # a proxy's HTML error page or a cut-off body can still arrive as a 200
+        data = response.json()
+    except ValueError as exc:
+        raise ProviderError("server_error", f"{model.id}: body is not JSON") from exc
+    if not isinstance(data, dict):
+        raise ProviderError("server_error", f"{model.id}: body is not JSON")
+    return data
 
 
 def _call_gemini(model: Model, messages: list[dict[str, str]], schema: dict) -> ProviderResult:

@@ -118,6 +118,23 @@ def test_openrouter_error_in_a_200_body_is_a_server_error(serve: Any) -> None:
     assert raised.value.code == "server_error"
 
 
+def test_a_200_body_that_is_not_json_is_a_server_error(serve: Any) -> None:
+    serve(httpx.Response(200, text="<html>"))
+    for model in (GEMINI, QWEN):
+        with pytest.raises(ProviderError) as raised:
+            call_model(model, MESSAGES, SCHEMA)
+        assert raised.value.code == "server_error"
+        assert str(raised.value) == f"{model.id}: body is not JSON"
+
+
+def test_a_200_json_body_that_is_not_an_object_is_a_server_error(serve: Any) -> None:
+    serve(httpx.Response(200, json=["not", "an", "object"]))
+    for model in (GEMINI, QWEN):
+        with pytest.raises(ProviderError) as raised:
+            call_model(model, MESSAGES, SCHEMA)
+        assert raised.value.code == "server_error"
+
+
 @pytest.mark.parametrize(
     ("status", "code"),
     [
