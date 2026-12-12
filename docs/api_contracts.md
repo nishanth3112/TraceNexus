@@ -523,6 +523,10 @@ def run_investigation(
 ```
 Runs the four agents (LangGraph, with the CrewAI crew for the behavioral step) and returns the cited report; it ends at `awaiting_review`. Progress goes through `emit`; PR-06 persists each event and assigns `seq`. If it raises, PR-06 marks the investigation `failed` with code `agent_error`.
 
+After each agent, PR-05 reads that investigation's new `agent_executions` rows (PR-04's table)
+and emits one `model_call` event per row, before the agent's `agent_finished` event. Its `data` is
+`{"model", "reason", "fallback", "cost_usd", "success"}`.
+
 **AlertContext** (PR-06 builds it from PR-02's tables; `investigation_id` is there so gateway
 calls can be logged against it):
 
