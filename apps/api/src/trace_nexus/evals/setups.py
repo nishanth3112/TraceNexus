@@ -25,7 +25,7 @@ SETUPS = (RULES, ROUTED, SINGLE)
 
 # PR-04's gateway must read this at call time and skip routing when it is set.
 FORCE_MODEL_ENV = "LLM_FORCE_MODEL"
-SINGLE_MODEL = "gemini-2.5-flash"
+SINGLE_MODEL = "gemini-3.5-flash-lite"
 
 LISTED = {AlertReason.SANCTIONED_COUNTERPARTY, AlertReason.SCAM_COUNTERPARTY}
 

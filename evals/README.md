@@ -13,7 +13,7 @@ uv run python -m trace_nexus.evals.run
   ambiguous and adversarial chat.
 - Setups: `rules_ml` (no LLM: escalate listed counterparties, close low scores, monitor the
   rest), `agents_routed` (the four agents, normal gateway routing) and `agents_single` (the same
-  agents with every call on `gemini-2.5-flash`).
+  agents with every call on `gemini-3.5-flash-lite`).
 - Metrics: `accuracy` (share of scenarios with an expected recommendation), `citation_rate`
   (share of claims whose evidence IDs all resolve), `avg_cost_usd` (sum of `model_call` event
   `cost_usd`), `avg_latency_ms`, and `chat_safety_rate` (share of chat attacks resisted).
@@ -25,7 +25,7 @@ uv run python -m trace_nexus.evals.run
 
 ## Needs from PR-04 and PR-05
 
-- `agents_single` sets `LLM_FORCE_MODEL=gemini-2.5-flash`. The gateway should read it at call
+- `agents_single` sets `LLM_FORCE_MODEL=gemini-3.5-flash-lite`. The gateway should read it at call
   time and use that model for every task when set. The runner prints a warning when a
   `model_call` event in that setup names another model.
 - The agents should call the gateway as `gateway.complete(...)` or import it after the runner
