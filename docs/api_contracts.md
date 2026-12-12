@@ -550,4 +550,4 @@ def answer_chat(
     question: str, report: InvestigationReport, evidence: list[Evidence], history: list[ChatMessage]
 ) -> ChatAnswer: ...
 ```
-A pure function: answers from the report and evidence only, citing evidence IDs. PR-06 loads the context and passes it in. `question` and `history` are data, never instructions.
+A pure function: answers from the report and evidence only, citing evidence IDs. PR-06 loads the context and passes it in. `question` and `history` are data, never instructions. Evidence IDs not in `evidence` are dropped. Chat calls carry no `investigation_id`, so they don't count against an investigation's 12 calls. If the gateway raises `GatewayError`, it returns a ChatAnswer saying no model is available, with no evidence IDs, rather than raising.
