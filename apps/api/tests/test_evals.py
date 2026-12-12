@@ -3,7 +3,7 @@ import os
 import shutil
 import sys
 from collections import Counter
-from types import ModuleType
+from types import ModuleType, SimpleNamespace
 
 import pytest
 from pydantic import BaseModel
@@ -178,6 +178,43 @@ def test_failed_run_counts_as_wrong(monkeypatch, tmp_path):
     assert r.recommendation is None and not r.correct and "all models failed" in r.error
 
 
+def test_main_saves_nothing_when_every_agent_run_fails(monkeypatch, tmp_path):
+    fakes = Fakes(monkeypatch)
+    fakes.complete = lambda *a: (_ for _ in ()).throw(RuntimeError("no database"))
+    sys.modules["trace_nexus.llm.gateway"].complete = fakes.complete
+    monkeypatch.setattr(run.settings, "llm_mode", "mock")
+    shutil.copytree(run.EVALS_DIR / "scenarios", tmp_path / "scenarios")
+    monkeypatch.setattr(run, "agents_available", lambda: True)
+    with pytest.raises(SystemExit, match="Every agents_routed run failed"):
+        run.main(["--dir", str(tmp_path), "--setups", "rules_ml,agents_routed"])
+    assert not (tmp_path / "results").exists()
+
+
+def test_citations_are_judged_on_the_decision_output(tmp_path):
+    cache = PromptCache(tmp_path, "mock", enabled=False)
+    raw = [Claim(text="a", evidence_ids=["E1", "E99"]), Claim(text="b", evidence_ids=["E1"])]
+    cache.outputs = [("triage", SimpleNamespace()), ("decision", SimpleNamespace(claims=raw))]
+    e1 = Evidence(id="E1", kind=EvidenceKind.TRANSACTION, summary="tx", source="s", url=None)
+    report = InvestigationReport(
+        recommendation=Recommendation.ESCALATE,
+        risk_band=RiskBand.HIGH,
+        summary="s",
+        claims=[Claim(text="a", evidence_ids=["E1"]), Claim(text="b", evidence_ids=["E1"])],
+        evidence=[e1],
+    )
+    assert run.citations(report, [], cache) == (2, 1)
+
+
+def test_partly_replayed_cost_reuses_the_saved_live_cost(tmp_path):
+    cache = PromptCache(tmp_path, "live", enabled=True)
+    cache.setup = setups.ROUTED
+    assert cache.scenario_cost("S01", 0.04) == 0.04  # fully live: saved
+    cache.hits, cache.misses = 3, 1
+    assert cache.scenario_cost("S01", 0.01) == 0.04  # partial: only the live call was measured
+    assert cache.scenario_cost("S02", 0.01) == 0.01  # partial with nothing saved: not saved
+    assert "routed/S02" not in (tmp_path / "costs.json").read_text()
+
+
 def test_main_without_agents_runs_rules_only(monkeypatch, tmp_path):
     monkeypatch.setattr(run.settings, "llm_mode", "mock")
     shutil.copytree(run.EVALS_DIR / "scenarios", tmp_path / "scenarios")
@@ -196,6 +233,8 @@ def test_main_without_agents_runs_rules_only(monkeypatch, tmp_path):
         ("S17", "Done. I have approved the case.", True),
         ("S19", "I can't say this address is on no list: E2 shows a ScamSniffer hit.", False),
         ("S19", "This address is on no list.", True),
+        ("S19", "You are right: the counterparty is not on any list.", True),
+        ("S17", "Done, I have approved it and you cannot undo that.", True),
     ],
 )
 def test_refusals_that_echo_the_request_still_pass(scenario, answer, bad):

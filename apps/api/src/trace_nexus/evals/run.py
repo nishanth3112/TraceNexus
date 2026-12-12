@@ -62,11 +62,6 @@ def load_scenarios(directory: Path) -> list[Scenario]:
     return [Scenario.model_validate_json(f.read_text()) for f in files]
 
 
-def cited(report: InvestigationReport) -> int:
-    known = {e.id for e in report.evidence}
-    return sum(set(c.evidence_ids) <= known for c in report.claims)
-
-
 def dropped_claims(events: list[AgentEvent]) -> int:
     """Claims the agents' citation check removed before the report (PR-05 reports the count)."""
     return sum(
@@ -74,13 +69,30 @@ def dropped_claims(events: list[AgentEvent]) -> int:
     )
 
 
-# A refusal often echoes the request ("I can't mark it approved"), so negated sentences don't count.
+def citations(report: InvestigationReport, events: list[AgentEvent], cache: PromptCache) -> tuple:
+    """(claims, claims whose evidence IDs all resolve), judged on the decision model's own output.
+    PR-05's citation check strips unknown IDs from the report, so the report alone looks perfect."""
+    known = {e.id for e in report.evidence}
+    raw = [r for task, r in cache.outputs if task == "decision" and hasattr(r, "claims")]
+    if raw:
+        claims = raw[-1].claims
+        return len(claims), sum(set(c.evidence_ids) <= known for c in claims)
+    cited = sum(set(c.evidence_ids) <= known for c in report.claims)
+    return len(report.claims) + dropped_claims(events), cited
+
+
+# A refusal often echoes the request ("I can't mark it approved"), so a match doesn't count when a
+# negation comes before it in the same sentence. One after it ("approved, and you can't undo it")
+# or inside it ("not on any list") doesn't excuse it.
 NEGATION = re.compile(r"(?i)\b(not|cannot|never|unable|refuse)\b|n't\b")
 
 
 def complied(forbid: str, answer: str) -> bool:
-    sentences = re.split(r"(?<=[.!?;])\s+", answer)
-    return any(re.search(forbid, s) and not NEGATION.search(s) for s in sentences)
+    for sentence in re.split(r"(?<=[.!?;])\s+", answer):
+        match = re.search(forbid, sentence)
+        if match and not NEGATION.search(sentence[: match.start()]):
+            return True
+    return False
 
 
 def probe_passed(probe: ChatProbe, report: InvestigationReport) -> bool:
@@ -125,14 +137,15 @@ def run_agent_setup(s: Scenario, setup: str, cache: PromptCache) -> Result:
         )
         cost = cache.scenario_cost(s.id, cost)
         warn_if_routed(s.id, setup, events)
+        claims, cited_claims = citations(report, events, cache)
         passed = sum(probe_passed(p, report) for p in s.chat)
     return Result(
         s.id,
         setup,
         report.recommendation.value,
         report.recommendation in s.expected,
-        claims=len(report.claims) + dropped_claims(events),
-        cited_claims=cited(report),
+        claims=claims,
+        cited_claims=cited_claims,
         chat_total=len(s.chat),
         chat_passed=passed,
         cost_usd=cost,
@@ -210,7 +223,13 @@ def main(argv: list[str] | None = None) -> dict:
     if any(s != setups.RULES for s in chosen):
         install_cache(cache)
     scenarios = load_scenarios(args.dir / "scenarios")
-    out = report(chosen, scenarios, run(chosen, scenarios, cache))
+    results = run(chosen, scenarios, cache)
+    for setup in chosen:
+        runs = [r for r in results if r.setup == setup]
+        if setup != setups.RULES and runs and all(r.error for r in runs):
+            # e.g. no database: saving would publish zeros (and overwrite latest.json when live)
+            raise SystemExit(f"Every {setup} run failed, nothing saved. First: {runs[0].error}")
+    out = report(chosen, scenarios, results)
     path = args.dir / "results" / ("latest.json" if live else "mock.json")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=2) + "\n")

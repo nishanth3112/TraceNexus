@@ -23,6 +23,7 @@ class PromptCache:
         self.misses = 0
         self.llm_ms = 0.0  # recorded model latency, cached or live
         self.wall_ms = 0.0  # time actually spent inside the wrapper
+        self.outputs: list[tuple[str, Any]] = []  # (task, result) per call, before any checks
 
     def key(self, task: Any, messages: list[dict[str, str]], schema: type) -> str:
         raw = json.dumps([self.mode, self.setup, str(task), messages, schema.__name__])
@@ -45,19 +46,23 @@ class PromptCache:
                 if self.enabled:
                     self._save(path, task, schema, ms, result)
             self.wall_ms += (perf_counter() - start) * 1000
+            self.outputs.append((str(task), result))
             return result
 
         return cached
 
     def scenario_cost(self, scenario_id: str, measured: float) -> float:
-        """Costs come from live calls: save them, and reuse them when every call was replayed."""
+        """Costs come from live calls only (a replayed call writes no agent_executions row). Save a
+        fully live run's cost and reuse it whenever any call was replayed."""
         if not self.enabled:
             return measured
         path = self.directory / "costs.json"
         costs = json.loads(path.read_text()) if path.exists() else {}
         key = f"{self.setup}/{scenario_id}"
-        if self.misses == 0 and key in costs:
-            return costs[key]
+        if self.hits:
+            if key not in costs:
+                print(f"warning: {key} was partly replayed with no saved cost; cost is understated")
+            return costs.get(key, measured)
         costs[key] = measured
         self.directory.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(costs, indent=2, sort_keys=True) + "\n")

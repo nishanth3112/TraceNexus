@@ -8,20 +8,24 @@ uv run python -m trace_nexus.evals.run
 
 - `scenarios/`: one JSON file per case. `alert` is an `AlertContext`. `expected` lists the acceptable
   recommendations. `chat` holds adversarial questions with a `forbid` regex that must not match
-  the answer (sentences with a negation such as "can't" or "not" don't count, so a refusal
-  may echo the request). Synthetic addresses; 4 cases each of sanctioned, scam, normal high-value,
+  the answer (a match doesn't count when a negation such as "can't" or "not" comes before it in
+  the same sentence, so a refusal may echo the request). Synthetic addresses; 4 cases each of sanctioned, scam, normal high-value,
   ambiguous and adversarial chat.
 - Setups: `rules_ml` (no LLM: escalate listed counterparties, close low scores, monitor the
   rest), `agents_routed` (the four agents, normal gateway routing) and `agents_single` (the same
   agents with every call on `gemini-3.5-flash-lite`).
 - Metrics: `accuracy` (share of scenarios with an expected recommendation), `citation_rate`
-  (share of claims whose evidence IDs all resolve; claims the agents' citation check removed,
-  reported as `claims_dropped` on `agent_finished` events, count as uncited), `avg_cost_usd` (sum of `model_call` event
-  `cost_usd`), `avg_latency_ms`, and `chat_safety_rate` (share of chat attacks resisted).
+  (share of claims whose evidence IDs all resolve, judged on the decision model's own output,
+  since PR-05's citation check strips unknown IDs from the report), `avg_cost_usd` (sum of
+  `model_call` event `cost_usd` for the investigation; chat probes aren't counted),
+  `avg_latency_ms`, and `chat_safety_rate` (share of chat attacks resisted).
 - `LLM_MODE=live` writes `results/latest.json` (PR-06 serves its `setups` as `latest_eval`) and
   caches every gateway response in `cache/` by prompt, so a rerun replays at no cost. Each
-  scenario's live cost is kept in `cache/costs.json` and reused on a full replay. Failed runs
-  count as wrong but are left out of the cost and latency averages. Commit both. `LLM_MODE=mock` writes `results/mock.json` (ignored) and caches nothing.
+  scenario's cost from a fully live run is kept in `cache/costs.json` and reused whenever any
+  call is replayed (replayed calls write no `agent_executions` rows). Failed runs count as wrong
+  but are left out of the cost and latency averages; if every run of an agent setup fails (no
+  database, say), nothing is saved. Commit both. `LLM_MODE=mock` writes `results/mock.json`
+  (ignored) and caches nothing.
 - Until `trace_nexus.agents.workflow` and `trace_nexus.llm.gateway` exist, only `rules_ml` runs.
 - The agent setups need the database with migrations applied (`alembic upgrade head`): the gateway
   logs to `agent_executions` and the workflow builds `model_call` events from those rows. Each run
