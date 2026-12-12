@@ -34,6 +34,11 @@ class NotFoundError(AppError):
     code = "not_found"
 
 
+class InvalidInputError(AppError):
+    status_code = 422
+    code = "validation_error"
+
+
 def error_response(status_code: int, code: str, message: str) -> JSONResponse:
     return JSONResponse({"error": {"code": code, "message": message}}, status_code=status_code)
 

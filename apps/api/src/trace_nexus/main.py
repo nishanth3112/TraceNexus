@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from trace_nexus.api.errors import install_error_handlers
-from trace_nexus.api.routes import health
+from trace_nexus.api.routes import health, transactions
 from trace_nexus.config import settings
 from trace_nexus.services import ingestion
 
@@ -24,3 +24,4 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(title="Trace Nexus", lifespan=lifespan)
 install_error_handlers(app)
 app.include_router(health.router)
+app.include_router(transactions.router)
