@@ -3,7 +3,7 @@ import type { IntelligenceSummary, ModelUsage } from '@/api/types'
 // Same models and routing reasons as the agent timeline mock (report.ts).
 const models: ModelUsage[] = [
   {
-    model: 'gemini-2.5-flash',
+    model: 'gemini-3.5-flash-lite',
     provider: 'google',
     calls: 46,
     input_tokens: 231_000,
