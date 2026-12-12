@@ -105,6 +105,19 @@ def get(params: dict[str, str], cached: bool = True) -> Any:
     return result
 
 
+def cached_records(newer_than: float = 0.0) -> list[tuple[float, dict]]:
+    """Saved responses written after `newer_than` (a file mtime), oldest first, for replay.
+
+    Each record is {"params", "fetched_at", "response"}; the mtime is returned next to it.
+    """
+    folder = settings.raw_data_dir / "etherscan"
+    if not folder.exists():
+        return []
+    paths = [(p.stat().st_mtime, p) for p in folder.glob("*.json")]
+    fresh = sorted((mtime, p) for mtime, p in paths if mtime > newer_than)
+    return [(mtime, json.loads(p.read_text())) for mtime, p in fresh]
+
+
 def get_address_txs(address: str) -> list[dict]:
     """The address's latest 1,000 normal transactions (cached)."""
     params = {"module": "account", "action": "txlist", "address": address}
