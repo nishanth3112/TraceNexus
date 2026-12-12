@@ -54,10 +54,14 @@ def make_tool(
     )
 
 
-def run_tool(tool: StructuredTool, **args: object) -> list[Finding]:
-    """Validate `args`, call the tool and return its Findings."""
+def call_tool(tool: StructuredTool, **args: object) -> tuple[str, list[Finding]]:
+    """Validate `args`, call the tool and return its text and its Findings."""
     message = tool.invoke({"type": "tool_call", "name": tool.name, "args": args, "id": tool.name})
-    return list(message.artifact)
+    return str(message.content), list(message.artifact)
+
+
+def run_tool(tool: StructuredTool, **args: object) -> list[Finding]:
+    return call_tool(tool, **args)[1]
 
 
 def amount(value: str | int, decimals: int, symbol: str) -> str:

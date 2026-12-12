@@ -10,7 +10,7 @@ from trace_nexus.agents.evidence import EvidenceBook, check_citations
 from trace_nexus.agents.prompts import RULES, data_block
 from trace_nexus.schemas.enums import AgentName, EventType
 from trace_nexus.schemas.shared import AgentEvent, AlertContext, CallContext, Evidence
-from trace_nexus.tools.findings import run_tool
+from trace_nexus.tools.findings import call_tool
 
 Emit = Callable[[AgentEvent], None]
 
@@ -26,19 +26,18 @@ def finished(emit: Emit, agent: AgentName, message: str, error_code: str | None 
 
 def use_tool(
     book: EvidenceBook, emit: Emit, agent: AgentName, tool: StructuredTool, **args: Any
-) -> list[Evidence]:
-    """Run a tool, add what it found to the evidence book and report it as a tool_call event."""
-    evidence = book.add(run_tool(tool, **args))
+) -> tuple[list[Evidence], str]:
+    """Run a tool, add its findings to the evidence book and report a tool_call event.
+
+    Returns the evidence and the text to show a model: the evidence with IDs, or the tool's own
+    message when it found nothing.
+    """
+    text, findings = call_tool(tool, **args)
+    evidence = book.add(findings)
     ids = [e.id for e in evidence]
-    event(
-        emit,
-        EventType.TOOL_CALL,
-        agent,
-        f"{tool.name}: {len(ids)} finding(s)",
-        tool=tool.name,
-        evidence_ids=ids,
-    )
-    return evidence
+    message = f"{tool.name}: {len(ids)} finding(s)"
+    event(emit, EventType.TOOL_CALL, agent, message, tool=tool.name, evidence_ids=ids)
+    return evidence, (book.render(evidence) if evidence else text)
 
 
 def call_context(alert: AlertContext) -> CallContext:

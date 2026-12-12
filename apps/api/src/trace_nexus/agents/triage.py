@@ -39,9 +39,10 @@ def gather(alert: AlertContext, book: EvidenceBook, emit: Emit) -> None:
     use_tool(book, emit, AGENT, list_hits.TOOL, address=alert.address)
     use_tool(book, emit, AGENT, list_hits.TOOL, address=counterparty(alert))
     use_tool(book, emit, AGENT, address_history.TOOL, address=alert.address)
-    if not alert.address_risk and not use_tool(
-        book, emit, AGENT, risk_score.TOOL, address=alert.address
-    ):
+    if alert.address_risk:
+        return
+    scored, _ = use_tool(book, emit, AGENT, risk_score.TOOL, address=alert.address)
+    if not scored:
         summary = f"No ML risk score is available for {alert.address}; none is estimated."
         book.add([Finding(kind="model_score", summary=summary, source="model:unavailable")])
 
