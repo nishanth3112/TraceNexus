@@ -1,4 +1,5 @@
 import { X } from 'lucide-react'
+import { ApiError } from '@/api/errors'
 import { useAddressRisk } from '@/api/queries'
 import type { AddressRisk } from '@/api/types'
 import { RiskBadge } from '@/components/badges'
@@ -55,6 +56,9 @@ function RiskDetails({ risk }: { risk: AddressRisk }) {
   )
 }
 
+// The risk endpoint lands with ML scoring (PR-01); until then, and for unscored addresses, it 404s.
+const isNotFound = (error: Error) => error instanceof ApiError && error.status === 404
+
 export function AddressRiskPanel({ address, onClose }: { address: string; onClose: () => void }) {
   const { data, error, isPending } = useAddressRisk(address)
   return (
@@ -70,7 +74,12 @@ export function AddressRiskPanel({ address, onClose }: { address: string; onClos
         </CardAction>
       </CardHeader>
       <CardContent>
-        {error && <ErrorState error={error} />}
+        {error && isNotFound(error) && (
+          <p className="text-sm text-muted-foreground">
+            ML scoring isn't available for this address yet.
+          </p>
+        )}
+        {error && !isNotFound(error) && <ErrorState error={error} />}
         {isPending && <Skeleton className="h-48 w-full" />}
         {data && <RiskDetails risk={data} />}
       </CardContent>
