@@ -407,7 +407,7 @@ until PR-09 saves a run; `accuracy` is the share of scenarios with the expected 
   "total_cost_usd": 1.84,
   "fallback_rate": 0.03,
   "models": [
-    {"model": "gemini-2.5-flash", "provider": "google", "calls": 120, "input_tokens": 610000,
+    {"model": "gemini-3.5-flash-lite", "provider": "google", "calls": 120, "input_tokens": 610000,
      "output_tokens": 118000, "cost_usd": 1.48, "avg_latency_ms": 4100, "errors": 2},
     {"model": "qwen/qwen3-32b", "provider": "openrouter", "calls": 180, "input_tokens": 540000,
      "output_tokens": 104000, "cost_usd": 0.29, "avg_latency_ms": 2600, "errors": 5},
@@ -495,15 +495,22 @@ def complete(
     task: Task, messages: list[dict[str, str]], schema: type[T], ctx: CallContext
 ) -> T: ...
 ```
-Picks a model for `task` (using `ctx.risk_band`), calls it with retries and fallback, validates the output as `schema` with one repair attempt, and logs the call to `agent_executions` (using `ctx.investigation_id`). `messages` are `{"role": "system" | "user" | "assistant", "content": str}`. Raises `GatewayError` when every model fails; the agent then reports `insufficient_evidence`.
+Picks a model for `task` (using `ctx.risk_band`), calls it with retries and fallback, validates the output as `schema` with one repair attempt, and logs the call to `agent_executions` (using `ctx.investigation_id`). `messages` are `{"role": "system" | "user" | "assistant", "content": str}`. Raises `GatewayError` when every model fails; the agent then reports `insufficient_evidence`. `complete()` is blocking, including its retry sleeps, so callers must use plain `def` routes or a worker thread, never call it from `async def` code.
+
+If the environment variable `LLM_FORCE_MODEL` is set to a catalog model id (for example `qwen/qwen3-32b`), read on each call, every task uses that model with no routing and no fallback. The reason is `forced: <model>`, and the repair and budget rules still apply. Any other value raises `ValueError`. It comes from the process environment, not `.env`, so evals can set it per setup.
 
 **CallContext**: `{"investigation_id": UUID | null, "risk_band": RiskBand | null}`.
 
 **`agent_executions`** (PR-04's table): `id`, `investigation_id` (a plain UUID column, nullable, no
-foreign key, because `investigations` only arrives in PR-06), `task`, `model`, `provider`,
-`reason`, `fallback`, `input_tokens`, `output_tokens`, `latency_ms`, `cost_usd`, `success`,
-`error_code`, `created_at`. PR-02 and PR-04 both add Alembic migrations, so the later one rebases
-its `down_revision` onto the earlier one to keep a single head.
+foreign key, because `investigations` only arrives in PR-06), `task`, `model`, `provider`, `reason`,
+`fallback`, `input_tokens`, `output_tokens`, `latency_ms`, `cost_usd`, `success`, `error_code`,
+`created_at`. One row per model attempt (retries are folded into it; a schema repair call is its own
+row). Repair rows use the reason `repair: <original reason>`. `error_code` is `null` on success,
+otherwise one of `rate_limited`, `server_error`, `timeout`, `auth_error`, `request_error` (any other
+4xx, such as a retired model's 404) or `invalid_output`. `GatewayError.code` is one of those or
+`budget_exceeded` (the investigation's 12 calls are used up, or only the 2 kept for the decision
+remain; no model is called and no row is written). PR-02 and PR-04 both add Alembic migrations, so
+the later one rebases its `down_revision` onto the earlier one to keep a single head.
 
 ### Agents (PR-05; run by PR-06)
 

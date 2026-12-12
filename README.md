@@ -31,6 +31,16 @@ ScamSniffer lists, and unalerted transfers older than 48 hours pruned. Settings 
   instead of calling Etherscan, for when it's slow or down. Live ingestion keeps only the
   last 48 hours of cached responses.
 
+Every model call goes through the LLM gateway (`trace_nexus/llm/gateway.py`), which logs each
+attempt to `agent_executions`. `LLM_MODE=mock` (the default, and always in tests) returns canned
+schema instances with no network calls or keys. `LLM_MODE=live` calls Gemini 3.5 Flash-Lite, Llama
+3.3 70B and Qwen3 32B with `GEMINI_API_KEY` and `OPENROUTER_API_KEY`. To check both providers with
+one real call per model (about $0.001), from the repo root:
+
+```bash
+uv run python apps/api/scripts/llm_smoke.py            # add --model gemini-3.5-flash-lite for one model
+```
+
 Deploying on Supabase: use the session pooler or the direct connection. On the transaction pooler,
 psycopg needs `prepare_threshold=None`, because that pooler doesn't support prepared statements
 (PR-08 sets this).

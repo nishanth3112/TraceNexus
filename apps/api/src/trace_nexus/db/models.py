@@ -5,11 +5,13 @@ from typing import Any
 
 from sqlalchemy import (
     BigInteger,
+    Boolean,
     CheckConstraint,
     DateTime,
     Double,
     ForeignKey,
     Index,
+    Integer,
     Numeric,
     SmallInteger,
     String,
@@ -96,3 +98,36 @@ class IngestionState(Base):
     last_block: Mapped[int | None] = mapped_column(BigInteger)
     last_run_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     last_error: Mapped[str | None] = mapped_column(Text)
+
+
+class AgentExecution(Base):
+    """One model attempt through the LLM gateway (a repair call is its own row). Kept forever."""
+
+    __tablename__ = "agent_executions"
+    __table_args__ = (
+        Index("ix_agent_executions_investigation_id", "investigation_id"),
+        Index("ix_agent_executions_created_at", "created_at"),
+        CheckConstraint(
+            "task IN ('chat', 'triage', 'behavioral', 'policy', 'decision')",
+            name="ck_agent_executions_task",
+        ),
+        CheckConstraint(
+            "provider IN ('google', 'openrouter')", name="ck_agent_executions_provider"
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    # No foreign key: investigations arrive in PR-06. Null for chat calls.
+    investigation_id: Mapped[uuid.UUID | None]
+    task: Mapped[str] = mapped_column(String(16))
+    model: Mapped[str] = mapped_column(String(64))
+    provider: Mapped[str] = mapped_column(String(16))
+    reason: Mapped[str] = mapped_column(String(120))
+    fallback: Mapped[bool] = mapped_column(Boolean)
+    input_tokens: Mapped[int] = mapped_column(Integer)
+    output_tokens: Mapped[int] = mapped_column(Integer)
+    latency_ms: Mapped[int] = mapped_column(Integer)
+    cost_usd: Mapped[Decimal] = mapped_column(Numeric(14, 8))
+    success: Mapped[bool] = mapped_column(Boolean)
+    error_code: Mapped[str | None] = mapped_column(String(32))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
