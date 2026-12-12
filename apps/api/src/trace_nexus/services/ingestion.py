@@ -5,7 +5,7 @@ alert on listed addresses, and prune unalerted transfers older than the 48-hour 
 import asyncio
 import logging
 import random
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -296,8 +296,8 @@ def _live_batches(db: Session) -> Iterable[list[Row]]:
 
 def _replay_rows(record: dict[str, Any], eth_usd: float | None) -> list[Row]:
     params, result = record["params"], record["response"].get("result")
-    if not isinstance(result, dict | list):
-        return []
+    if not isinstance(result, dict | list) or params.get("tag") == "latest":
+        return []  # "latest" is a copy of a block also saved under its own number
     if params.get("action") == "eth_getBlockByNumber":
         return normalize_block(result, eth_usd)
     if params.get("action") == "getLogs":
@@ -306,19 +306,25 @@ def _replay_rows(record: dict[str, Any], eth_usd: float | None) -> list[Row]:
     return []
 
 
-def _replay_batches(db: Session) -> Iterable[list[Row]]:
-    """Cached responses this process hasn't replayed yet, one batch per recorded minute."""
-    global _replayed_until
+def _replay_batches(db: Session, progress: list[float]) -> Iterator[list[Row]]:
+    """Cached responses this process hasn't replayed yet, one batch per recorded minute,
+    read as they're needed. progress[0] ends at the newest file's mtime; run_tick stores it
+    in _replayed_until only once the tick is committed."""
     try:
         eth_usd = float(etherscan.get(PRICE_PARAMS)["ethusd"])
     except (EtherscanError, KeyError, ValueError):
         eth_usd = None
-    batches: dict[str, list[Row]] = {}
-    for mtime, record in etherscan.cached_records(newer_than=_replayed_until):
-        batches.setdefault(record["fetched_at"][:16], []).extend(_replay_rows(record, eth_usd))
-        _replayed_until = max(_replayed_until, mtime)
     _state(db, "replay").last_run_at = datetime.now(UTC)
-    return batches.values()
+    minute, batch = None, []
+    for mtime, record in etherscan.cached_records(newer_than=_replayed_until):
+        if record["fetched_at"][:16] != minute and batch:
+            yield batch
+            batch = []
+        minute = record["fetched_at"][:16]
+        batch += _replay_rows(record, eth_usd)
+        progress[0] = max(progress[0], mtime)
+    if batch:
+        yield batch
 
 
 # --- One tick ---------------------------------------------------------------------------------
@@ -326,9 +332,11 @@ def _replay_batches(db: Session) -> Iterable[list[Row]]:
 
 def run_tick(db: Session, rng: random.Random | None = None) -> TickResult:
     """One ingestion pass (live or replay, per INGESTION_MODE), committed as one unit."""
+    global _replayed_until
     result = TickResult()
     replay = settings.ingestion_mode == "replay"
-    batches = _replay_batches(db) if replay else _live_batches(db)
+    progress = [_replayed_until]
+    batches = _replay_batches(db, progress) if replay else _live_batches(db)
     for rows in batches:
         result.fetched += len({_key(r) for r in rows})
         inserted, alerts = process_batch(db, rows, rng or random.Random())
@@ -336,6 +344,7 @@ def run_tick(db: Session, rng: random.Random | None = None) -> TickResult:
         result.alerts += alerts
     result.pruned = prune(db, prune_anchor(db))
     db.commit()
+    _replayed_until = progress[0]
     return result
 
 

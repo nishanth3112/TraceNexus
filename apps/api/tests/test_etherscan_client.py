@@ -178,7 +178,7 @@ def test_prune_cache_deletes_only_files_older_than_the_cutoff(
     calls: list[dict[str, str]], tmp_path: Path
 ) -> None:
     etherscan.get({"module": "stats", "action": "ethprice"}, cached=False)
-    etherscan.get_block()
+    etherscan.get({"module": "stats", "action": "ethsupply"}, cached=False)
     old, new = sorted((tmp_path / "etherscan").glob("*.json"))
     os.utime(old, (time.time() - 3600, time.time() - 3600))
     assert etherscan.prune_cache(older_than=time.time() - 60) == 1
@@ -206,3 +206,12 @@ def test_cached_records_streams_oldest_first(calls: list[dict[str, str]], tmp_pa
     assert isinstance(records, Iterator)  # read one file at a time, not the whole folder
     mtimes = [mtime for mtime, _ in records]
     assert mtimes[0] == 1.0 and mtimes == sorted(mtimes)
+
+
+def test_the_head_block_is_also_saved_under_its_number(
+    calls: list[dict[str, str]], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    head = etherscan.get_block()
+    monkeypatch.setattr(etherscan.settings, "ingestion_mode", "replay")
+    assert etherscan.get_block(int(head["number"], 16)) == head  # replayable without "latest"
+    assert len(calls) == 1

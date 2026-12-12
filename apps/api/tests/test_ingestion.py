@@ -317,3 +317,21 @@ def test_live_tick_prunes_cache_files_older_than_the_window(
     ingestion.run_tick(db, rng=random.Random(1))
     expected = datetime.now(UTC).timestamp() - ingestion.WINDOW.total_seconds()
     assert cutoffs == [pytest.approx(expected, abs=60)]
+
+
+def test_replay_progress_moves_only_after_the_commit(
+    db: Session, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, listed: None
+) -> None:
+    monkeypatch.setattr(etherscan.settings, "raw_data_dir", tmp_path)
+    params = {"module": "proxy", "action": "eth_getBlockByNumber", "tag": "0x1", "boolean": "true"}
+    etherscan._save(etherscan._cache_path(params), params, fixture("block_latest.json"))
+    monkeypatch.setattr(etherscan.settings, "ingestion_mode", "replay")
+    monkeypatch.setattr(ingestion, "_replayed_until", 0.0)
+
+    def failed_commit() -> None:
+        raise RuntimeError("database went away")
+
+    monkeypatch.setattr(db, "commit", failed_commit)
+    with pytest.raises(RuntimeError):
+        ingestion.run_tick(db, rng=random.Random(1))
+    assert ingestion._replayed_until == 0.0  # the next tick replays these files again

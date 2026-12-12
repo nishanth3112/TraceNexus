@@ -178,7 +178,13 @@ def get_token_transfers(contract: str, start_block: int) -> list[dict]:
 
 
 def get_block(number: int | None = None) -> dict:
-    """A block with its full transactions; the latest when number is None (not cached)."""
+    """A block with its full transactions; the latest when number is None (not cached).
+    The latest is also saved under its own number, so replay has every block, not just the
+    one `tag=latest` file that each call overwrites."""
     tag = "latest" if number is None else hex(number)
     params = {"module": "proxy", "action": "eth_getBlockByNumber", "tag": tag, "boolean": "true"}
-    return get(params, cached=False)
+    block = get(params, cached=False)
+    if number is None and settings.ingestion_mode == "live":
+        numbered = params | {"tag": block["number"]}
+        _save(_cache_path(numbered), numbered, {"jsonrpc": "2.0", "id": 1, "result": block})
+    return block
