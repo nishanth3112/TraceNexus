@@ -1,4 +1,5 @@
 import os
+import tempfile
 
 # Set before any trace_nexus import: Settings reads the environment at import time,
 # and environment variables take precedence over the developer's .env file.
@@ -8,6 +9,8 @@ os.environ["DATABASE_URL"] = os.environ.get(
 )
 os.environ["LLM_MODE"] = "mock"
 os.environ["ETHERSCAN_API_KEY"] = "test-key"
+# Keep anything a test writes out of the repo's data/raw.
+os.environ["RAW_DATA_DIR"] = tempfile.mkdtemp(prefix="tracenexus-raw-")
 
 from collections.abc import Iterator  # noqa: E402
 from pathlib import Path  # noqa: E402

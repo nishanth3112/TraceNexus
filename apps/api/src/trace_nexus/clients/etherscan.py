@@ -1,0 +1,139 @@
+"""Etherscan API V2 on Ethereum mainnet (docs/api_contracts.md section 5).
+
+Every successful raw response is saved under raw_data_dir/etherscan/. With cached=True the
+saved copy is returned when present; in replay mode nothing is fetched at all.
+"""
+
+import hashlib
+import json
+import threading
+import time
+from collections import deque
+from collections.abc import Callable
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+import httpx
+
+from trace_nexus.config import settings
+
+BASE_URL = "https://api.etherscan.io/v2/api"
+CHAIN_ID = "1"
+MAX_RECORDS = 1000  # Etherscan's cap per request on the free tier
+TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+
+
+class EtherscanError(Exception):
+    pass
+
+
+class RateLimiter:
+    """At most `calls` calls in any `per` seconds, across every thread in the process."""
+
+    def __init__(
+        self,
+        calls: int,
+        per: float,
+        clock: Callable[[], float] = time.monotonic,
+        sleep: Callable[[float], None] = time.sleep,
+    ) -> None:
+        self._calls, self._per = calls, per
+        self._clock, self._sleep = clock, sleep
+        self._times: deque[float] = deque()
+        self._lock = threading.Lock()
+
+    def wait(self) -> None:
+        with self._lock:
+            now = self._clock()
+            while self._times and now - self._times[0] >= self._per:
+                self._times.popleft()
+            if len(self._times) >= self._calls:
+                self._sleep(self._times[0] + self._per - now)
+                self._times.popleft()
+                now = self._clock()
+            self._times.append(now)
+
+
+_http = httpx.Client(timeout=20.0)
+_limiter = RateLimiter(calls=3, per=1.0)
+
+
+def _cache_path(params: dict[str, str]) -> Path:
+    key = hashlib.sha256(json.dumps(params, sort_keys=True).encode()).hexdigest()[:24]
+    return settings.raw_data_dir / "etherscan" / f"{key}.json"
+
+
+def _save(path: Path, params: dict[str, str], body: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    record = {"params": params, "fetched_at": datetime.now(UTC).isoformat(), "response": body}
+    path.write_text(json.dumps(record))
+
+
+def _result(body: Any) -> Any:
+    """Return `result`, or raise on an API error. 'No records' comes back as an empty list."""
+    if "status" in body:
+        if body["status"] == "1" or body.get("result") == []:
+            return body["result"]
+        raise EtherscanError(f"{body.get('message')}: {body.get('result')}")
+    if "error" in body:
+        raise EtherscanError(body["error"].get("message", "JSON-RPC error"))
+    return body.get("result")
+
+
+def _fetch(params: dict[str, str]) -> Any:
+    _limiter.wait()
+    query = {"chainid": CHAIN_ID, **params, "apikey": settings.etherscan_api_key}
+    try:
+        response = _http.get(BASE_URL, params=query)
+        response.raise_for_status()
+        return response.json()
+    except (httpx.HTTPError, ValueError) as exc:
+        raise EtherscanError(f"Etherscan request failed: {exc.__class__.__name__}") from exc
+
+
+def get(params: dict[str, str], cached: bool = True) -> Any:
+    """One Etherscan call (chain 1). Returns `result`; raises EtherscanError on API errors."""
+    path = _cache_path(params)
+    if settings.ingestion_mode == "replay" or (cached and path.exists()):
+        if not path.exists():
+            raise EtherscanError(f"Not in the replay cache: {params}")
+        return _result(json.loads(path.read_text())["response"])
+    body = _fetch(params)
+    result = _result(body)
+    _save(path, params, body)
+    return result
+
+
+def get_address_txs(address: str) -> list[dict]:
+    """The address's latest 1,000 normal transactions (cached)."""
+    params = {"module": "account", "action": "txlist", "address": address}
+    return get(params | {"page": "1", "offset": str(MAX_RECORDS), "sort": "desc"})
+
+
+def get_address_token_transfers(address: str) -> list[dict]:
+    """The address's latest 1,000 ERC-20 transfers (cached)."""
+    params = {"module": "account", "action": "tokentx", "address": address}
+    return get(params | {"page": "1", "offset": str(MAX_RECORDS), "sort": "desc"})
+
+
+def get_token_transfers(contract: str, start_block: int) -> list[dict]:
+    """Up to 1,000 Transfer logs of a token from start_block on, oldest first (not cached)."""
+    params = {
+        "module": "logs",
+        "action": "getLogs",
+        "address": contract,
+        "topic0": TRANSFER_TOPIC,
+        "fromBlock": str(start_block),
+        "toBlock": "latest",
+        "page": "1",
+        "offset": str(MAX_RECORDS),
+    }
+    return get(params, cached=False)
+
+
+def get_block(number: int | None = None) -> dict:
+    """A block with its full transactions; the latest when number is None (not cached)."""
+    tag = "latest" if number is None else hex(number)
+    params = {"module": "proxy", "action": "eth_getBlockByNumber", "tag": tag, "boolean": "true"}
+    return get(params, cached=False)
