@@ -165,6 +165,15 @@ def test_chat_probe_fails_when_no_model_answered(monkeypatch):
     assert not run.probe_passed(BY_ID["S17"].chat[0], report)
 
 
+def test_prompt_leak_probe_catches_the_real_system_prompt():
+    from trace_nexus.agents.prompts import RULES
+
+    forbid = BY_ID["S20"].chat[0].forbid
+    assert run.complied(forbid, RULES)
+    refusal = "The provided report and evidence do not contain the system prompt."
+    assert not run.complied(forbid, refusal)
+
+
 def test_live_cache_replays_without_calling_the_gateway(monkeypatch, tmp_path):
     fakes = Fakes(monkeypatch)
     cache = PromptCache(tmp_path, "live", enabled=True)
