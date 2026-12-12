@@ -1,0 +1,5 @@
+{
+  "candidates": [{"content": {"role": "model"}, "finishReason": "MAX_TOKENS", "index": 0}],
+  "usageMetadata": {"promptTokenCount": 120, "totalTokenCount": 1832, "thoughtsTokenCount": 1712},
+  "modelVersion": "gemini-2.5-flash"
+}

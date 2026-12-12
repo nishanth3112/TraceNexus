@@ -1,0 +1,17 @@
+{
+  "candidates": [
+    {
+      "content": {"parts": [{"text": "{\"summary\": \"ok\", \"score\": 3}"}], "role": "model"},
+      "finishReason": "STOP",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 120,
+    "candidatesTokenCount": 14,
+    "totalTokenCount": 334,
+    "thoughtsTokenCount": 200
+  },
+  "modelVersion": "gemini-2.5-flash",
+  "responseId": "abc123"
+}

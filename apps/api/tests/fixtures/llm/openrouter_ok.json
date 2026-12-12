@@ -1,0 +1,22 @@
+{
+  "id": "gen-123",
+  "provider": "DeepInfra",
+  "model": "qwen/qwen3-32b",
+  "object": "chat.completion",
+  "created": 1765540000,
+  "choices": [
+    {
+      "logprobs": null,
+      "finish_reason": "stop",
+      "native_finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "{\"summary\": \"ok\", \"score\": 3}",
+        "refusal": null,
+        "reasoning": null
+      }
+    }
+  ],
+  "usage": {"prompt_tokens": 150, "completion_tokens": 12, "total_tokens": 162}
+}
