@@ -49,6 +49,20 @@ class PromptCache:
 
         return cached
 
+    def scenario_cost(self, scenario_id: str, measured: float) -> float:
+        """Costs come from live calls: save them, and reuse them when every call was replayed."""
+        if not self.enabled:
+            return measured
+        path = self.directory / "costs.json"
+        costs = json.loads(path.read_text()) if path.exists() else {}
+        key = f"{self.setup}/{scenario_id}"
+        if self.misses == 0 and key in costs:
+            return costs[key]
+        costs[key] = measured
+        self.directory.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(costs, indent=2, sort_keys=True) + "\n")
+        return measured
+
     def _save(self, path: Path, task: Any, schema: type, ms: float, result: Any) -> None:
         self.directory.mkdir(parents=True, exist_ok=True)
         entry = {
