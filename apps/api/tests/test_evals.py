@@ -40,6 +40,13 @@ def test_rules_ml_baseline():
     assert summary["citation_rate"] is None
 
 
+def test_rules_ml_without_an_ml_score():
+    unscored = BY_ID["S09"].alert.model_copy(update={"address_risk": None})
+    assert setups.rules_ml(unscored) == Recommendation.MONITOR
+    listed = BY_ID["S01"].alert.model_copy(update={"address_risk": None})
+    assert setups.rules_ml(listed) == Recommendation.ESCALATE
+
+
 class Fakes:
     """Stand-ins for PR-04's gateway and PR-05's agents, installed in sys.modules."""
 

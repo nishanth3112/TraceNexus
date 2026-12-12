@@ -23,6 +23,17 @@ uv run python -m trace_nexus.evals.run
   count as wrong but are left out of the cost and latency averages. Commit both. `LLM_MODE=mock` writes `results/mock.json` (ignored) and caches nothing.
 - Until `trace_nexus.agents.workflow` and `trace_nexus.llm.gateway` exist, only `rules_ml` runs.
 
+## Limitations
+
+- Scenarios are synthetic, not snapshots of real chain data: each alert's risk factors are written
+  by hand, so they don't match PR-01's 14 features. The report states this.
+- The prompt cache freezes gateway calls only, not Etherscan or embedding calls. Run live evals with
+  `INGESTION_MODE=replay` so Etherscan reads come from the disk cache; a synthetic address has no
+  cached history, so the client raises `EtherscanError` and the agents' history tool should treat
+  that as no history (PR-05).
+- `rules_ml` treats an unscored address (`address_risk` null) as not low-risk: escalate if listed,
+  otherwise monitor.
+
 ## Needs from PR-04 and PR-05
 
 - `agents_single` sets `LLM_FORCE_MODEL=gemini-3.5-flash-lite`. The gateway should read it at call

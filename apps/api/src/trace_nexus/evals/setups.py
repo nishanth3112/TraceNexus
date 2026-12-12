@@ -31,9 +31,10 @@ LISTED = {AlertReason.SANCTIONED_COUNTERPARTY, AlertReason.SCAM_COUNTERPARTY}
 
 
 def rules_ml(alert: AlertContext) -> Recommendation:
-    if LISTED & set(alert.reasons) or alert.address_risk.list_hits:
+    risk = alert.address_risk  # None when the ML model hasn't scored the address
+    if LISTED & set(alert.reasons) or (risk and risk.list_hits):
         return Recommendation.ESCALATE
-    if alert.address_risk.band == RiskBand.LOW:
+    if risk and risk.band == RiskBand.LOW:
         return Recommendation.CLOSE
     return Recommendation.MONITOR
 
