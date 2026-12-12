@@ -1,7 +1,19 @@
-import { Activity, BrainCircuit, LayoutDashboard, ListTree, SearchCheck } from 'lucide-react'
-import { NavLink, Outlet } from 'react-router'
+import { useQueryClient } from '@tanstack/react-query'
+import { Suspense } from 'react'
+import {
+  Activity,
+  BrainCircuit,
+  LayoutDashboard,
+  ListTree,
+  LogOut,
+  SearchCheck,
+} from 'lucide-react'
+import { Navigate, NavLink, Outlet, useLocation } from 'react-router'
 import { USE_MOCKS } from '@/api/client'
+import { clearSession, useSession } from '@/auth/session'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
 
 const NAV = [
@@ -59,18 +71,53 @@ function MobileNav() {
   )
 }
 
+function UserMenu() {
+  const session = useSession()
+  const qc = useQueryClient()
+  if (!session) return null
+  return (
+    <div className="flex items-center gap-2 text-sm">
+      <span>{session.username}</span>
+      <Badge variant={session.role === 'analyst' ? 'default' : 'secondary'}>{session.role}</Badge>
+      <Button
+        size="icon-sm"
+        variant="ghost"
+        aria-label="Sign out"
+        onClick={() => {
+          clearSession()
+          qc.clear()
+        }}
+      >
+        <LogOut />
+      </Button>
+    </div>
+  )
+}
+
 export function AppLayout() {
+  const session = useSession()
+  const location = useLocation()
+  // Every /api endpoint needs a token once PR-06 lands, so nothing renders signed out.
+  if (!session) {
+    const next = encodeURIComponent(location.pathname + location.search)
+    return <Navigate to={`/login?next=${next}`} replace />
+  }
   return (
     <div className="flex min-h-svh">
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-14 items-center justify-between border-b px-4 md:px-6">
           <span className="text-sm text-muted-foreground">Agents recommend. Analysts decide.</span>
-          {USE_MOCKS && <Badge variant="outline">Mock data</Badge>}
+          <div className="flex items-center gap-3">
+            {USE_MOCKS && <Badge variant="outline">Mock data</Badge>}
+            <UserMenu />
+          </div>
         </header>
         <MobileNav />
         <main className="flex-1 p-4 md:p-6">
-          <Outlet />
+          <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+            <Outlet />
+          </Suspense>
         </main>
         <footer className="border-t px-4 py-3 text-xs text-muted-foreground md:px-6">
           Powered by{' '}

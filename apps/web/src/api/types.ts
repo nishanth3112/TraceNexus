@@ -98,3 +98,111 @@ export interface AlertFilters {
 export interface ApiErrorBody {
   error: { code: string; message: string }
 }
+
+// --- Investigations, events, chat, decision, audit, auth (contract sections 2, 3, 4.3-4.8) ---
+
+export type Recommendation = 'escalate' | 'monitor' | 'close' | 'insufficient_evidence'
+export type AgentName = 'risk_triage' | 'behavioral' | 'evidence_policy' | 'decision_review'
+export type EvidenceKind = 'transaction' | 'address' | 'list_hit' | 'model_score' | 'policy_chunk'
+export type Role = 'analyst' | 'viewer'
+export type DecisionChoice = 'approve' | 'reject'
+export type EventType =
+  'status_changed' | 'agent_started' | 'agent_finished' | 'tool_call' | 'model_call'
+export type ChatRole = 'analyst' | 'assistant'
+export type AuditAction =
+  'investigation_created' | 'chat_message' | 'decision_recorded' | 'investigation_failed'
+
+export interface Evidence {
+  id: string
+  kind: EvidenceKind
+  summary: string
+  source: string
+  url: string | null
+}
+
+export interface Claim {
+  text: string
+  evidence_ids: string[]
+}
+
+export interface InvestigationReport {
+  recommendation: Recommendation
+  risk_band: RiskBand
+  summary: string
+  claims: Claim[]
+  evidence: Evidence[]
+}
+
+export interface InvestigationEvent {
+  seq: number
+  type: EventType
+  agent: AgentName | null
+  message: string
+  data: Record<string, unknown>
+  created_at: string
+}
+
+export interface EventsPage {
+  items: InvestigationEvent[]
+  status: InvestigationStatus
+}
+
+export interface ChatMessage {
+  role: ChatRole
+  content: string
+  evidence_ids: string[]
+}
+
+export interface ChatAnswer {
+  answer: string
+  evidence_ids: string[]
+}
+
+export interface Decision {
+  decision: DecisionChoice
+  note: string | null
+  decided_by: string
+  decided_at: string
+}
+
+export interface DecisionResult extends Decision {
+  investigation_id: string
+  status: InvestigationStatus
+}
+
+export interface Investigation {
+  id: string
+  alert_id: string
+  status: InvestigationStatus
+  created_by: string
+  created_at: string
+  updated_at: string
+  error: { code: string; message: string } | null
+  report: InvestigationReport | null
+  chat: ChatMessage[]
+  decision: Decision | null
+}
+
+export interface InvestigationCreated {
+  id: string
+  alert_id: string
+  status: InvestigationStatus
+  created_at: string
+}
+
+export interface AuditEntry {
+  id: string
+  action: AuditAction
+  actor: string
+  role: Role | null
+  detail: string
+  created_at: string
+}
+
+export interface Session {
+  access_token: string
+  token_type: 'bearer'
+  username: string
+  role: Role
+  expires_at: string
+}

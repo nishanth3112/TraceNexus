@@ -1,10 +1,22 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { lazy } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { ApiError } from '@/api/errors'
 import { ComingSoon, NotFound } from '@/components/common'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { CommandCenter } from '@/pages/command-center/CommandCenter'
+import { LoginPage } from '@/pages/login/LoginPage'
 import { TransactionExplorer } from '@/pages/transactions/TransactionExplorer'
+
+// The workspace is the heaviest page; load it on first visit.
+const InvestigationList = lazy(() =>
+  import('@/pages/workspace/InvestigationList').then((m) => ({ default: m.InvestigationList })),
+)
+const InvestigationWorkspace = lazy(() =>
+  import('@/pages/workspace/InvestigationWorkspace').then((m) => ({
+    default: m.InvestigationWorkspace,
+  })),
+)
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -21,17 +33,12 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <Routes>
+          <Route path="login" element={<LoginPage />} />
           <Route element={<AppLayout />}>
             <Route index element={<CommandCenter />} />
             <Route path="transactions" element={<TransactionExplorer />} />
-            <Route
-              path="investigations"
-              element={<ComingSoon title="Investigation Workspace" pr="PR-07" />}
-            />
-            <Route
-              path="alerts/:alertId"
-              element={<ComingSoon title="Investigation Workspace" pr="PR-07" />}
-            />
+            <Route path="investigations" element={<InvestigationList />} />
+            <Route path="alerts/:alertId" element={<InvestigationWorkspace />} />
             <Route
               path="intelligence"
               element={<ComingSoon title="Agent Intelligence" pr="PR-10" />}

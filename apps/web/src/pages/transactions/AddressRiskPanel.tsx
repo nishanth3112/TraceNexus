@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 
-function RiskDetails({ risk }: { risk: AddressRisk }) {
+export function RiskDetails({ risk }: { risk: AddressRisk }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-2">

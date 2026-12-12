@@ -1,4 +1,4 @@
-import type { AlertReason } from '@/api/types'
+import type { AgentName, AlertReason, Recommendation } from '@/api/types'
 
 // Display helpers. Token values are base-unit strings, so format them with BigInt, never Number.
 
@@ -27,8 +27,19 @@ export const formatCount = (value: number) => value.toLocaleString('en-US')
 export const shortHex = (value: string, head = 6, tail = 4) =>
   `${value.slice(0, head)}…${value.slice(-tail)}`
 
+// The contract sends UTC with a Z. A timestamp without an offset is still UTC, never local time.
+export const parseUtc = (isoTime: string) =>
+  Date.parse(/(Z|[+-]\d{2}:?\d{2})$/.test(isoTime) ? isoTime : `${isoTime}Z`)
+
+export const formatTime = (isoTime: string) => {
+  const ms = parseUtc(isoTime)
+  return Number.isNaN(ms)
+    ? '—'
+    : new Date(ms).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })
+}
+
 export function timeAgo(isoTime: string | null, now = Date.now()): string {
-  const then = isoTime ? Date.parse(isoTime) : NaN
+  const then = isoTime ? parseUtc(isoTime) : NaN
   if (Number.isNaN(then)) return '—'
   const seconds = Math.max(0, Math.floor((now - then) / 1000))
   if (seconds < 60) return `${seconds}s ago`
@@ -47,4 +58,18 @@ export const REASON_LABELS: Record<AlertReason, string> = {
   sanctioned_counterparty: 'Sanctioned',
   scam_counterparty: 'Scam',
   ml_high_risk: 'ML high risk',
+}
+
+export const AGENT_LABELS: Record<AgentName, string> = {
+  risk_triage: 'Risk Triage',
+  behavioral: 'Behavioral Investigation',
+  evidence_policy: 'Evidence & Policy',
+  decision_review: 'Decision & Review',
+}
+
+export const RECOMMENDATION_LABELS: Record<Recommendation, string> = {
+  escalate: 'Escalate',
+  monitor: 'Monitor',
+  close: 'Close',
+  insufficient_evidence: 'Insufficient evidence',
 }
