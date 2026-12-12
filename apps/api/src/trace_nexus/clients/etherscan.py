@@ -22,6 +22,7 @@ BASE_URL = "https://api.etherscan.io/v2/api"
 CHAIN_ID = "1"
 MAX_RECORDS = 1000  # Etherscan's cap per request on the free tier
 TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+RATE_LIMIT_RETRY_SECONDS = 1.0
 
 
 class EtherscanError(Exception):
@@ -56,7 +57,10 @@ class RateLimiter:
 
 
 _http = httpx.Client(timeout=20.0)
-_limiter = RateLimiter(calls=3, per=1.0)
+# Etherscan allows 3 calls/s, but live, 3 calls per 1.0 s by our clock still drew its rate-limit
+# error (its seconds don't line up with ours), so leave a margin.
+_limiter = RateLimiter(calls=3, per=1.25)
+_retry_sleep: Callable[[float], None] = time.sleep
 
 
 def _cache_path(params: dict[str, str]) -> Path:
@@ -100,7 +104,14 @@ def get(params: dict[str, str], cached: bool = True) -> Any:
             raise EtherscanError(f"Not in the replay cache: {params}")
         return _result(json.loads(path.read_text())["response"])
     body = _fetch(params)
-    result = _result(body)
+    try:
+        result = _result(body)
+    except EtherscanError as exc:
+        if "rate limit" not in str(exc).lower():
+            raise
+        _retry_sleep(RATE_LIMIT_RETRY_SECONDS)  # one retry; a second refusal is raised
+        body = _fetch(params)
+        result = _result(body)
     _save(path, params, body)
     return result
 

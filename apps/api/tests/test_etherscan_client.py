@@ -4,9 +4,9 @@ from typing import Any
 
 import httpx
 import pytest
-from trace_nexus.clients.etherscan import EtherscanError, RateLimiter
 
 from trace_nexus.clients import etherscan
+from trace_nexus.clients.etherscan import EtherscanError, RateLimiter
 
 FIXTURES = Path(__file__).parent / "fixtures" / "etherscan"
 
@@ -34,7 +34,7 @@ def calls(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> list[dict[str, str
 
 def test_get_sends_chain_id_and_key_and_returns_result(calls: list[dict[str, str]]) -> None:
     result = etherscan.get({"module": "stats", "action": "ethprice"})
-    assert result["ethusd"] == "3000.00"
+    assert result["ethusd"] == "1457.81"
     assert calls[0]["chainid"] == "1"
     assert calls[0]["apikey"] == "test-key"
 
@@ -61,7 +61,7 @@ def test_every_response_is_written_without_the_api_key(
     [saved] = (tmp_path / "etherscan").glob("*.json")
     record = json.loads(saved.read_text())
     assert record["params"] == {"module": "stats", "action": "ethprice"}
-    assert record["response"]["result"]["ethusd"] == "3000.00"
+    assert record["response"]["result"]["ethusd"] == "1457.81"
     assert "test-key" not in saved.read_text()
 
 
@@ -71,7 +71,7 @@ def test_replay_mode_never_calls_and_misses_raise(
     params = {"module": "stats", "action": "ethprice"}
     etherscan.get(params)
     monkeypatch.setattr(etherscan.settings, "ingestion_mode", "replay")
-    assert etherscan.get(params, cached=False)["ethusd"] == "3000.00"
+    assert etherscan.get(params, cached=False)["ethusd"] == "1457.81"
     with pytest.raises(EtherscanError, match="replay"):
         etherscan.get({"module": "stats", "action": "ethsupply"})
     assert len(calls) == 1
@@ -79,7 +79,7 @@ def test_replay_mode_never_calls_and_misses_raise(
 
 def test_get_block_latest_and_by_number(calls: list[dict[str, str]]) -> None:
     block = etherscan.get_block()
-    assert block["number"] == "0x16d7372"
+    assert block["number"] == "0x1960feb"
     assert calls[0]["action"] == "eth_getBlockByNumber"
     assert calls[0]["tag"] == "latest"
     assert calls[0]["boolean"] == "true"
@@ -89,7 +89,7 @@ def test_get_block_latest_and_by_number(calls: list[dict[str, str]]) -> None:
 
 def test_get_token_transfers_queries_transfer_logs(calls: list[dict[str, str]]) -> None:
     logs = etherscan.get_token_transfers("0xdac17f958d2ee523a2206206994597c13d831ec7", 23950193)
-    assert len(logs) == 2
+    assert len(logs) == 5
     assert calls[0]["module"] == "logs"
     assert calls[0]["fromBlock"] == "23950193"
     assert calls[0]["topic0"] == etherscan.TRANSFER_TOPIC
@@ -141,3 +141,31 @@ def test_rate_limiter_allows_three_calls_per_second() -> None:
     assert slept == []
     limiter.wait()
     assert slept == [pytest.approx(1.0)]
+
+
+def test_rate_limit_response_is_retried_once(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    replies = [fixture("rate_limited.json"), fixture("ethprice.json")]
+    slept: list[float] = []
+
+    def handler(_: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json=replies.pop(0))
+
+    make_client_returning(monkeypatch, tmp_path, "ethprice.json")
+    monkeypatch.setattr(etherscan, "_http", httpx.Client(transport=httpx.MockTransport(handler)))
+    monkeypatch.setattr(etherscan, "_retry_sleep", slept.append)
+    assert etherscan.get({"module": "stats", "action": "ethprice"}, cached=False)["ethusd"]
+    assert replies == [] and slept == [etherscan.RATE_LIMIT_RETRY_SECONDS]
+
+
+def test_rate_limit_twice_raises(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    make_client_returning(monkeypatch, tmp_path, "rate_limited.json")
+    monkeypatch.setattr(etherscan, "_retry_sleep", lambda _: None)
+    with pytest.raises(EtherscanError, match="rate limit"):
+        etherscan.get({"module": "stats", "action": "ethprice"}, cached=False)
+
+
+def test_limiter_leaves_margin_under_etherscans_three_per_second() -> None:
+    # Live, 3 calls per 1.0 s by our clock still drew "Max calls per sec rate limit reached".
+    assert etherscan._limiter._per > 1.0

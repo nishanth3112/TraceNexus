@@ -58,6 +58,11 @@ def _key(row: Row) -> Key:
     return row["tx_hash"], row["log_index"]
 
 
+def _hex(value: str) -> int:
+    """Etherscan hex quantity; it sends "0x" (no digits) for zero, e.g. logIndex 0."""
+    return int(value, 16) if value not in ("", "0x") else 0
+
+
 def _usd(value: int, decimals: int, price: float | None) -> float | None:
     return None if price is None else value / 10**decimals * price
 
@@ -67,11 +72,11 @@ def _usd(value: int, decimals: int, price: float | None) -> float | None:
 
 def normalize_block(block: dict[str, Any], eth_usd: float | None) -> list[Row]:
     """Native ETH transfers in a block: value > 0 and a recipient (no contract creations)."""
-    number = int(block["number"], 16)
-    block_time = datetime.fromtimestamp(int(block["timestamp"], 16), UTC)
+    number = _hex(block["number"])
+    block_time = datetime.fromtimestamp(_hex(block["timestamp"]), UTC)
     rows = []
     for tx in block["transactions"]:
-        value = int(tx["value"], 16)
+        value = _hex(tx["value"])
         if value == 0 or not tx["to"]:
             continue
         rows.append({
@@ -90,11 +95,11 @@ def normalize_logs(logs: list[dict[str, Any]], token: str) -> list[Row]:
     for log in logs:
         if len(log["topics"]) < 3:
             continue
-        value = int(log["data"], 16) if log["data"] not in ("", "0x") else 0
+        value = _hex(log["data"])
         rows.append({
-            "tx_hash": log["transactionHash"].lower(), "log_index": int(log["logIndex"], 16),
-            "block_number": int(log["blockNumber"], 16),
-            "block_time": datetime.fromtimestamp(int(log["timeStamp"], 16), UTC),
+            "tx_hash": log["transactionHash"].lower(), "log_index": _hex(log["logIndex"]),
+            "block_number": _hex(log["blockNumber"]),
+            "block_time": datetime.fromtimestamp(_hex(log["timeStamp"]), UTC),
             "from_address": "0x" + log["topics"][1][-40:].lower(),
             "to_address": "0x" + log["topics"][2][-40:].lower(),
             "token": token, "value": value, "decimals": decimals,
@@ -221,7 +226,7 @@ def _eth_price() -> float | None:
 
 def _fetch_eth(state: IngestionState, eth_usd: float | None) -> tuple[list[Row], int]:
     latest = etherscan.get_block()
-    head = int(latest["number"], 16)
+    head = _hex(latest["number"])
     start = head
     if state.last_block is not None:
         start = max(state.last_block + 1, head - MAX_BLOCKS_PER_TICK + 1)
@@ -255,8 +260,8 @@ def _run_source(db: Session, source: str, fetch: Callable[[IngestionState], Any]
     state = _state(db, source)
     try:
         result = fetch(state)
-    except EtherscanError as exc:
-        state.last_error = str(exc)[:500]
+    except (EtherscanError, KeyError, TypeError, ValueError) as exc:  # API or response shape
+        state.last_error = f"{exc.__class__.__name__}: {exc}"[:500]
         logger.warning("Ingestion of %s failed: %s", source, exc)
         return None
     state.last_error = None

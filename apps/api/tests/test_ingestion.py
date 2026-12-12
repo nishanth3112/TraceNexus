@@ -16,8 +16,8 @@ from trace_nexus.schemas.shared import ListHit
 from trace_nexus.services import ingestion, screening
 
 FIXTURES = Path(__file__).parent / "fixtures" / "etherscan"
-SANCTIONED = "0x7f367cc41522ce07553e823bf3be79a889debe1b"  # receiver of a 0.01 ETH tx in the block
-SCAM = "0x1212121212121212121212121212121212121212"  # sender of the 250,000 USDT log
+SANCTIONED = "0x5eaca2fb730db69793928007fd9d49cbc8a6bd75"  # receiver of an ETH tx in the block
+SCAM = "0x8f8d1206d1bce12ff892731f8a140ed18b93884e"  # sender of the first USDT log
 
 
 def fixture(name: str) -> dict[str, Any]:
@@ -61,15 +61,16 @@ def listed(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_normalize_block_keeps_native_transfers_only() -> None:
+    # Real block, trimmed to 4 txs: a zero-value call, two value transfers, a contract creation.
     rows = ingestion.normalize_block(fixture("block_latest.json")["result"], eth_usd=3000.0)
-    assert [r["tx_hash"][:4] for r in rows] == ["0x11", "0x44"]  # skips zero-value and creation
+    assert [r["tx_hash"][:10] for r in rows] == ["0xc14ad1c0", "0xaa8c238e"]
     first = rows[0]
-    assert first["from_address"] == "0x" + "aa" * 20  # lowercased
+    assert first["from_address"] == "0xf30ba13e4b04ce5dc4d254ae5fa95477800f0eb0"
     assert first["log_index"] is None
     assert first["token"] == "ETH"
-    assert first["value"] == 500 * 10**18
-    assert first["value_usd"] == pytest.approx(1_500_000.0)
-    assert first["block_number"] == 23950194
+    assert first["value"] == 126_436_308_800_000_000
+    assert first["value_usd"] == pytest.approx(379.3089264)
+    assert first["block_number"] == 26611691
     assert first["block_time"].tzinfo is not None
 
 
@@ -80,15 +81,17 @@ def test_normalize_block_without_price_has_no_usd() -> None:
 
 def test_normalize_logs_decodes_transfer_events() -> None:
     rows = ingestion.normalize_logs(fixture("logs_usdt.json")["result"], "USDT")
-    assert len(rows) == 2
-    big, poison = rows
-    assert big["from_address"] == SCAM
-    assert big["to_address"] == "0x" + "34" * 20
-    assert big["value"] == 250_000_000_000
-    assert big["decimals"] == 6
-    assert big["value_usd"] == pytest.approx(250_000.0)
-    assert big["log_index"] == 112
-    assert poison["value"] == 0  # zero-value transfers are kept: address-poisoning signal
+    assert len(rows) == 5
+    first = rows[0]
+    assert first["from_address"] == SCAM
+    assert first["to_address"] == "0xc22912c8131dc2f58057b21a29177436d8b50d34"
+    assert first["value"] == 19_320_000
+    assert first["decimals"] == 6
+    assert first["value_usd"] == pytest.approx(19.32)
+    assert first["log_index"] == 7
+    assert first["block_number"] == 26611676
+    assert rows[3]["log_index"] == 0  # Etherscan sends logIndex "0x" for zero
+    assert rows[4]["value"] == 0  # zero-value transfers are kept: address-poisoning signal
 
 
 def test_select_kept_keeps_listed_and_large_then_samples_the_rest() -> None:
@@ -197,11 +200,11 @@ def test_live_tick_ingests_records_state_and_isolates_failures(
     db: Session, fake_etherscan: dict[str, list[Any]]
 ) -> None:
     result = ingestion.run_tick(db, rng=random.Random(1))
-    assert result.fetched == 4  # 2 ETH transfers + 2 USDT transfers; USDC failed
+    assert result.fetched == 7  # 2 ETH transfers + 5 USDT transfers; USDC failed
     assert result.alerts == 2  # sanctioned ETH receiver and scam USDT sender
     eth = db.get(IngestionState, "eth")
     usdc = db.get(IngestionState, "usdc")
-    assert eth is not None and eth.last_block == 23950194 and eth.last_error is None
+    assert eth is not None and eth.last_block == 26611691 and eth.last_error is None
     assert usdc is not None and "rate limit" in (usdc.last_error or "")
     assert usdc.last_run_at is None
 
@@ -210,7 +213,7 @@ def test_live_tick_ingests_records_state_and_isolates_failures(
 def test_next_tick_resumes_after_the_last_block_and_caps_catch_up(
     db: Session, fake_etherscan: dict[str, list[Any]]
 ) -> None:
-    db.add(IngestionState(source="eth", last_block=23950194 - 100))
+    db.add(IngestionState(source="eth", last_block=26611691 - 100))
     db.add(IngestionState(source="usdt", last_block=23950190))
     db.flush()
     ingestion.run_tick(db, rng=random.Random(1))
@@ -237,3 +240,44 @@ def test_replay_tick_reads_the_cache_without_network(
     first = ingestion.run_tick(db, rng=random.Random(1))
     assert first.fetched == 2 and first.alerts == 1
     assert ingestion.run_tick(db, rng=random.Random(1)).fetched == 0  # nothing new to replay
+
+
+@pytest.mark.usefixtures("listed")
+def test_a_malformed_response_fails_only_its_source(
+    db: Session, fake_etherscan: dict[str, list[Any]], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    broken = fixture("logs_usdt.json")["result"][:1]
+    broken[0] = broken[0] | {"blockNumber": "not-hex"}
+    monkeypatch.setattr(etherscan, "get_token_transfers", lambda contract, start: broken)
+    result = ingestion.run_tick(db, rng=random.Random(1))
+    assert result.fetched == 2  # the ETH transfers still land
+    usdt = db.get(IngestionState, "usdt")
+    assert usdt is not None and "ValueError" in (usdt.last_error or "")
+
+
+def test_full_pages_are_followed_and_the_last_block_refetched(
+    db: Session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    template = fixture("logs_usdt.json")["result"][0]
+    start = 26611676
+
+    def page(first_block: int, count: int) -> list[dict]:
+        return [
+            template | {"transactionHash": f"0x{first_block:08x}{i:056x}", "logIndex": hex(i),
+                        "blockNumber": hex(first_block + i // 250)}
+            for i in range(count)
+        ]  # fmt: skip
+
+    pages = [page(start, 1000), page(start + 3, 10)]  # 4 blocks, then the rest of the last one
+    starts: list[int] = []
+
+    def get_token_transfers(contract: str, start_block: int) -> list[dict]:
+        starts.append(start_block)
+        return pages.pop(0)
+
+    monkeypatch.setattr(etherscan, "get_token_transfers", get_token_transfers)
+    state = IngestionState(source="usdt", last_block=start - 1)
+    rows = ingestion._fetch_token(state, "USDT", head=start + 3)
+    assert starts == [start, start + 3]  # the partial last block is fetched again
+    assert len(rows) == 1010
+    assert state.last_block == start + 3
