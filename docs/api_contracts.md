@@ -31,6 +31,7 @@ file must match field for field; change both in the same PR.
 | 401 | `invalid_credentials` | Login with a wrong username or password |
 | 403 | `forbidden` | A viewer calls an analyst-only endpoint |
 | 404 | `not_found` | Unknown id or address |
+| 405 | `method_not_allowed` | The path exists but not for this HTTP method |
 | 409 | `invalid_state` | The action isn't allowed in the investigation's current status |
 | 422 | `validation_error` | Bad body, query parameter or address format |
 | 500 | `internal_error` | Anything unexpected; the message never includes secrets or stack traces |
@@ -198,8 +199,10 @@ PR-02 adds a real database query: 200 `{"status": "ok", "database": "ok"}`, or 5
 
 ### 4.2 Dashboard, transactions, alerts, address risk (PR-02)
 
-`GET /api/dashboard/summary` → 200. Counts cover the rolling ingestion window. An alert is open
-until its investigation is approved or rejected. `ingestion_mode` is `live` or `replay`.
+`GET /api/dashboard/summary` → 200. `transactions_ingested` covers the rolling ingestion window.
+Alert counts cover every open alert, however old, because alerts are kept permanently. An alert is
+open until its investigation is approved or rejected. `alerts_by_band` counts scored alerts only, so
+an unscored alert counts in `alerts_open` but in no band. `ingestion_mode` is `live` or `replay`.
 
 ```json
 {
@@ -230,8 +233,9 @@ transfers that have an alert.
 `GET /api/transactions/{id}` → 200: one Transaction (section 3). 404 `not_found`.
 
 **Alert** object. `address` is the flagged side of the transfer; `risk_score` and `risk_band` are
-the ML score of that address. `investigation_id` and `investigation_status` belong to the latest
-investigation, or are `null`.
+the ML score of that address, or `null` while the address has no score (before PR-01's scoring is
+wired in, or when scoring fails). `investigation_id` and `investigation_status` belong to the
+latest investigation, or are `null`.
 
 ```json
 {
@@ -253,7 +257,8 @@ investigation, or are `null`.
 `{"items": [Alert, ...], "next_cursor": null}`. Newest first; filters optional.
 
 `GET /api/alerts/{id}` → 200: the Alert fields plus the full Transaction and AddressRisk.
-404 `not_found`.
+`address_risk` is `null` until the address is scored (same as `risk_score` and `risk_band`); the
+AddressRisk object itself and the `AlertContext` seam (section 5) are unchanged. 404 `not_found`.
 
 ```json
 {
