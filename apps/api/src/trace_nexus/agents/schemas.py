@@ -33,3 +33,11 @@ class AgentText(BaseModel):
     """The CrewAI wrapper's schema: free text (a ReAct step or the final answer)."""
 
     text: str
+
+
+class Analyses(BaseModel):
+    """What the first three agents produced; None where an agent was unavailable."""
+
+    triage: TriageResult | None = None
+    behavioral: BehavioralResult | None = None
+    policy: PolicyResult | None = None

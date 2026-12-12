@@ -19,9 +19,11 @@ def event(emit: Emit, type_: EventType, agent: AgentName, message: str, **data: 
     emit(AgentEvent(type=type_, agent=agent, message=message, data=data))
 
 
-def finished(emit: Emit, agent: AgentName, message: str, error_code: str | None = None) -> None:
+def finished(
+    emit: Emit, agent: AgentName, message: str, error_code: str | None = None, **data: Any
+) -> None:
     status = {"status": "unavailable", "error_code": error_code} if error_code else {"status": "ok"}
-    event(emit, EventType.AGENT_FINISHED, agent, message, **status)
+    event(emit, EventType.AGENT_FINISHED, agent, message, **status, **data)
 
 
 def use_tool(
