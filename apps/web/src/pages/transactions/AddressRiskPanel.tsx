@@ -1,0 +1,79 @@
+import { X } from 'lucide-react'
+import { useAddressRisk } from '@/api/queries'
+import type { AddressRisk } from '@/api/types'
+import { RiskBadge } from '@/components/badges'
+import { ErrorState, HexLink } from '@/components/common'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Skeleton } from '@/components/ui/skeleton'
+
+function RiskDetails({ risk }: { risk: AddressRisk }) {
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex items-center gap-2">
+        <RiskBadge band={risk.band} score={risk.score} />
+        <span className="text-xs text-muted-foreground">model {risk.model_version}</span>
+      </div>
+      <section>
+        <h3 className="mb-2 text-xs font-medium text-muted-foreground uppercase">List hits</h3>
+        {risk.list_hits.length === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            Not on OFAC SDN or ScamSniffer. Not being listed doesn't prove an address is clean.
+          </p>
+        ) : (
+          <ul className="flex flex-col gap-1">
+            {risk.list_hits.map((hit, i) => (
+              <li key={`${hit.list}-${i}`} className="flex items-center gap-2 text-sm">
+                <Badge variant="destructive">
+                  {hit.list === 'ofac_sdn' ? 'OFAC SDN' : 'ScamSniffer'}
+                </Badge>
+                {hit.label ?? 'Unlabelled entry'}
+                <span className="text-xs text-muted-foreground">list of {hit.list_date}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      <section>
+        <h3 className="mb-2 text-xs font-medium text-muted-foreground uppercase">Top factors</h3>
+        <ul className="flex flex-col gap-2">
+          {risk.top_factors.map((f) => (
+            <li key={f.feature} className="flex items-start justify-between gap-3 text-sm">
+              <span>{f.description}</span>
+              <span
+                className={`tabular-nums ${f.contribution > 0 ? 'text-red-600' : 'text-emerald-600'}`}
+              >
+                {f.contribution > 0 ? '+' : ''}
+                {f.contribution.toFixed(2)}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  )
+}
+
+export function AddressRiskPanel({ address, onClose }: { address: string; onClose: () => void }) {
+  const { data, error, isPending } = useAddressRisk(address)
+  return (
+    <Card className="lg:sticky lg:top-6">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          Address risk <HexLink value={address} kind="address" />
+        </CardTitle>
+        <CardAction>
+          <Button size="icon-sm" variant="ghost" onClick={onClose} aria-label="Close">
+            <X />
+          </Button>
+        </CardAction>
+      </CardHeader>
+      <CardContent>
+        {error && <ErrorState error={error} />}
+        {isPending && <Skeleton className="h-48 w-full" />}
+        {data && <RiskDetails risk={data} />}
+      </CardContent>
+    </Card>
+  )
+}

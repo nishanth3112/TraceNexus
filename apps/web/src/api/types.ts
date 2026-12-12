@@ -1,0 +1,100 @@
+// Types mirror docs/api_contracts.md (frozen). Keep field names snake_case to match the wire format.
+
+export type InvestigationStatus =
+  'queued' | 'running' | 'awaiting_review' | 'approved' | 'rejected' | 'failed'
+export type RiskBand = 'low' | 'medium' | 'high'
+export type AlertReason = 'sanctioned_counterparty' | 'scam_counterparty' | 'ml_high_risk'
+export type Token = 'ETH' | 'USDT' | 'USDC'
+export type ListName = 'ofac_sdn' | 'scamsniffer'
+export type IngestionMode = 'live' | 'replay'
+
+export interface Page<T> {
+  items: T[]
+  next_cursor: string | null
+}
+
+export interface Transaction {
+  id: string
+  tx_hash: string
+  log_index: number | null
+  block_number: number
+  block_time: string
+  from_address: string
+  to_address: string
+  token: Token
+  value: string
+  decimals: number
+  value_usd: number | null
+  alert_id: string | null
+}
+
+export interface ListHit {
+  address: string
+  list: ListName
+  label: string | null
+  list_date: string
+}
+
+export interface RiskFactor {
+  feature: string
+  value: number
+  contribution: number
+  description: string
+}
+
+export interface AddressRisk {
+  address: string
+  score: number
+  band: RiskBand
+  top_factors: RiskFactor[]
+  list_hits: ListHit[]
+  model_version: string
+  scored_at: string
+}
+
+export interface Alert {
+  id: string
+  created_at: string
+  transaction_id: string
+  tx_hash: string
+  address: string
+  reasons: AlertReason[]
+  risk_score: number
+  risk_band: RiskBand
+  value_usd: number | null
+  investigation_id: string | null
+  investigation_status: InvestigationStatus | null
+}
+
+export interface AlertDetail extends Alert {
+  transaction: Transaction
+  address_risk: AddressRisk
+}
+
+export interface DashboardSummary {
+  window_hours: number
+  transactions_ingested: number
+  alerts_open: number
+  alerts_by_reason: Record<AlertReason, number>
+  alerts_by_band: Record<RiskBand, number>
+  investigations_by_status: Record<InvestigationStatus, number>
+  last_ingested_at: string | null
+  ingestion_mode: IngestionMode
+}
+
+export interface TransactionFilters {
+  token?: Token
+  address?: string
+  flagged?: boolean
+  min_usd?: number
+}
+
+export interface AlertFilters {
+  reason?: AlertReason
+  band?: RiskBand
+  open?: boolean
+}
+
+export interface ApiErrorBody {
+  error: { code: string; message: string }
+}
