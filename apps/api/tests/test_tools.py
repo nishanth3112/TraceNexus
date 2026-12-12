@@ -88,6 +88,15 @@ def test_without_pr01_there_is_no_score_and_none_is_invented() -> None:
     assert "No ML risk score" in risk_score.TOOL.invoke({"address": A})
 
 
+def test_a_pr01_etherscan_failure_means_no_score(monkeypatch: pytest.MonkeyPatch) -> None:
+    def fails(address: str) -> AddressRisk:
+        raise EtherscanError("replay mode: no cached copy")
+
+    monkeypatch.setattr(risk_score, "_pr01", fails)
+    assert run_tool(risk_score.TOOL, address=A) == []
+    assert "No ML risk score" in risk_score.TOOL.invoke({"address": A})
+
+
 def test_risk_finding_reports_score_band_and_factors() -> None:
     risk = AddressRisk(
         address=A,

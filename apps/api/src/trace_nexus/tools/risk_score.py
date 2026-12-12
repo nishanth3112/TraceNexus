@@ -2,11 +2,13 @@
 
 score_address matches the contract (docs/api_contracts.md section 5). Without PR-01 it raises
 ScoringUnavailable, and the tool reports that there is no score: a score is never invented.
+PR-01 can raise EtherscanError (e.g. replay mode with no cached copy); that also means no score.
 """
 
 import logging
 from collections.abc import Callable
 
+from trace_nexus.clients.etherscan import EtherscanError
 from trace_nexus.schemas.shared import AddressRisk
 from trace_nexus.tools.findings import AddressArgs, Finding, make_tool
 
@@ -52,7 +54,7 @@ def risk_finding(risk: AddressRisk) -> Finding:
 def risk_score(address: str) -> list[Finding]:
     try:
         return [risk_finding(score_address(address))]
-    except ScoringUnavailable:
+    except (ScoringUnavailable, EtherscanError):
         return []
 
 
