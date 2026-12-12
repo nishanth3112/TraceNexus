@@ -55,6 +55,7 @@ class Fakes:
         self.cost: float | None = 0.01
         self.forced: list[str | None] = []
         self.investigation_ids: list = []
+        self.claims_dropped = 0
         gateway = ModuleType("trace_nexus.llm.gateway")
         gateway.complete = self.complete
         workflow = ModuleType("trace_nexus.agents.workflow")
@@ -78,6 +79,14 @@ class Fakes:
         emit(
             AgentEvent(
                 type=EventType.MODEL_CALL, agent=None, message="m", data={"cost_usd": self.cost}
+            )
+        )
+        emit(
+            AgentEvent(
+                type=EventType.AGENT_FINISHED,
+                agent=None,
+                message="f",
+                data={"status": "ok", "claims_dropped": self.claims_dropped},
             )
         )
         evidence = [
@@ -115,6 +124,16 @@ def test_agent_setup_scores_claims_chat_and_cost(monkeypatch, tmp_path):
     assert fakes.forced == [setups.SINGLE_MODEL]
     assert os.environ.get(setups.FORCE_MODEL_ENV) is None
     assert run.summarize(setups.SINGLE, [r])["citation_rate"] == 0.5
+
+
+def test_claims_the_citation_check_dropped_count_as_uncited(monkeypatch, tmp_path):
+    fakes = Fakes(monkeypatch)
+    fakes.claims_dropped = 2
+    cache = PromptCache(tmp_path, "mock", enabled=False)
+    run.install_cache(cache)
+    r = run.run_agent_setup(BY_ID["S17"], setups.ROUTED, cache)
+    assert (r.claims, r.cited_claims) == (4, 1)
+    assert run.summarize(setups.ROUTED, [r])["citation_rate"] == 0.25
 
 
 def test_each_agent_run_gets_its_own_budget(monkeypatch, tmp_path):

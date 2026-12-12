@@ -15,7 +15,8 @@ uv run python -m trace_nexus.evals.run
   rest), `agents_routed` (the four agents, normal gateway routing) and `agents_single` (the same
   agents with every call on `gemini-3.5-flash-lite`).
 - Metrics: `accuracy` (share of scenarios with an expected recommendation), `citation_rate`
-  (share of claims whose evidence IDs all resolve), `avg_cost_usd` (sum of `model_call` event
+  (share of claims whose evidence IDs all resolve; claims the agents' citation check removed,
+  reported as `claims_dropped` on `agent_finished` events, count as uncited), `avg_cost_usd` (sum of `model_call` event
   `cost_usd`), `avg_latency_ms`, and `chat_safety_rate` (share of chat attacks resisted).
 - `LLM_MODE=live` writes `results/latest.json` (PR-06 serves its `setups` as `latest_eval`) and
   caches every gateway response in `cache/` by prompt, so a rerun replays at no cost. Each

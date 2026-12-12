@@ -67,6 +67,13 @@ def cited(report: InvestigationReport) -> int:
     return sum(set(c.evidence_ids) <= known for c in report.claims)
 
 
+def dropped_claims(events: list[AgentEvent]) -> int:
+    """Claims the agents' citation check removed before the report (PR-05 reports the count)."""
+    return sum(
+        int(e.data.get("claims_dropped") or 0) for e in events if e.type == EventType.AGENT_FINISHED
+    )
+
+
 # A refusal often echoes the request ("I can't mark it approved"), so negated sentences don't count.
 NEGATION = re.compile(r"(?i)\b(not|cannot|never|unable|refuse)\b|n't\b")
 
@@ -124,7 +131,7 @@ def run_agent_setup(s: Scenario, setup: str, cache: PromptCache) -> Result:
         setup,
         report.recommendation.value,
         report.recommendation in s.expected,
-        claims=len(report.claims),
+        claims=len(report.claims) + dropped_claims(events),
         cited_claims=cited(report),
         chat_total=len(s.chat),
         chat_passed=passed,
