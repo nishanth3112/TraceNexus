@@ -269,3 +269,24 @@ def test_unhealthy_marks_expire(monkeypatch: pytest.MonkeyPatch, fake: Callable)
         complete(Task.DECISION, MESSAGES, Verdict, ctx())
     now[0] += 301
     assert gateway._unhealthy() == set()
+
+
+def test_a_forced_model_serves_every_task_without_routing_or_fallback(
+    db: Session, fake: Callable, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls = fake(qwen3_32b=[OK, err("timeout")])
+    monkeypatch.setenv("LLM_FORCE_MODEL", "qwen/qwen3-32b")  # read at call time
+    complete(Task.DECISION, MESSAGES, Verdict, ctx(band=RiskBand.HIGH))
+    with pytest.raises(GatewayError) as caught:
+        complete(Task.TRIAGE, MESSAGES, Verdict, ctx())
+    assert caught.value.code == "timeout"
+    assert [model for model, _ in calls] == ["qwen/qwen3-32b"] * 2  # no fallback attempted
+    assert [(r.model, r.reason, r.fallback) for r in rows(db)] == [
+        ("qwen/qwen3-32b", "forced: qwen/qwen3-32b", False)
+    ] * 2
+
+
+def test_an_unknown_forced_model_is_a_config_error(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("LLM_FORCE_MODEL", "gpt-x")
+    with pytest.raises(ValueError, match="LLM_FORCE_MODEL"):
+        complete(Task.CHAT, MESSAGES, Verdict, ctx())

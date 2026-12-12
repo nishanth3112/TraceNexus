@@ -4,8 +4,10 @@ complete() routes the call, retries rate limits and server errors, gives an inva
 repair on the same model, falls back to a second model, and writes one agent_executions row per
 model attempt in its own committed session. An investigation gets 12 attempts; the last 2 are
 kept for the decision. Chat (no investigation) is not capped.
+LLM_FORCE_MODEL, if set, pins every call to one model (no routing, no fallback), for evals.
 """
 
+import os
 import threading
 import time
 from collections import deque
@@ -55,7 +57,7 @@ _lock = threading.Lock()
 
 
 class GatewayError(Exception):
-    """`code`: an agent_executions error_code, or budget_exceeded (docs/api_contracts.md §5)."""
+    """`code`: an agent_executions error_code, or budget_exceeded (docs/api_contracts.md Ã‚Â§5)."""
 
     def __init__(self, code: str, message: str) -> None:
         super().__init__(message)
@@ -82,6 +84,11 @@ def complete[T: BaseModel](
 ) -> T:
     """A validated `schema` instance from the routed model, or GatewayError."""
     call = _Call(task, messages, schema, schema.model_json_schema(), ctx)
+    forced = os.environ.get("LLM_FORCE_MODEL")  # read per call, so evals can switch models
+    if forced:
+        if forced not in MODELS:
+            raise ValueError(f"LLM_FORCE_MODEL={forced!r} is not one of {sorted(MODELS)}")
+        return cast(T, _with_repair(call, MODELS[forced], f"forced: {forced}", False))
     est_tokens = sum(len(m["content"]) for m in messages) // 4
     picked = route(task, ctx.risk_band, est_tokens, _unhealthy())
     try:
