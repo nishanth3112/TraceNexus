@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -11,11 +12,13 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     openrouter_api_key: str = ""
     etherscan_api_key: str = ""
-    # Replay: every Etherscan call returns its disk copy when one exists, whatever its age.
-    etherscan_replay: bool = False
     app_secret: str = ""
     cors_origins: str = ""
     llm_mode: Literal["mock", "live"] = "mock"
+    ingestion_enabled: bool = True  # the every-minute background loop; off in tests
+    # replay: Etherscan responses come only from the disk cache in raw_data_dir/etherscan.
+    ingestion_mode: Literal["live", "replay"] = "live"
+    raw_data_dir: Path = Path("data/raw")
 
 
 settings = Settings()

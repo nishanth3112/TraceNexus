@@ -27,6 +27,9 @@ TOKENS = {  # USDT, USDC
     "0xdac17f958d2ee523a2206206994597c13d831ec7",
     "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
 }
+# The chain head when the committed dataset was built, so reruns sample the same blocks.
+LATEST_BLOCK = 26_613_008
+BLOCK = {"module": "proxy", "action": "eth_getBlockByNumber", "boolean": "true"}
 BUCKETS = [(0, 0), (1, 10), (11, 100), (101, 999), (1000, 10**9)]  # 1,000 = the fetch cap
 OUT = Path("ml/data/dataset.csv")
 
@@ -62,15 +65,13 @@ def bad_addresses(rng: random.Random) -> dict[str, str]:
 def clean_candidates(rng: random.Random) -> list[str]:
     """Unlisted ETH senders and USDT/USDC senders/recipients from random blocks, deduped. The two
     pools alternate, since token traders outnumber ETH senders 7 to 1 and would crowd them out."""
-    latest = int(etherscan.get_block(cached=True)["number"], 16)  # cached so reruns sample the same
     eth: set[str] = set()
     tokens: set[str] = set()
-    for number in sorted(rng.sample(range(latest - BLOCK_SPAN, latest), N_BLOCKS)):
-        eth |= {
-            tx["from"].lower() for tx in etherscan.get_block(number, cached=True)["transactions"]
-        }
+    for number in sorted(rng.sample(range(LATEST_BLOCK - BLOCK_SPAN, LATEST_BLOCK), N_BLOCKS)):
+        block = etherscan.get(BLOCK | {"tag": hex(number)})
+        eth |= {tx["from"].lower() for tx in block["transactions"]}
         for token in sorted(TOKENS):
-            for t in etherscan.get_token_transfers(token, number, cached=True):
+            for t in _token_transfers(token, number):
                 tokens |= {t["from"].lower(), t["to"].lower()}
     exclude = set(load_lists()) | TOKENS | {"0x" + "0" * 40}
     pools = [sorted(pool - exclude) for pool in (eth, tokens)]
@@ -78,6 +79,14 @@ def clean_candidates(rng: random.Random) -> list[str]:
         rng.shuffle(pool)
     interleaved = (a for a in chain.from_iterable(zip_longest(*pools)) if a)
     return list(dict.fromkeys(interleaved))[:MAX_CANDIDATES]
+
+
+def _token_transfers(contract: str, start_block: int) -> list[dict]:
+    """Up to 1,000 transfers of a token from start_block on, with sender and recipient (cached)."""
+    params = {"module": "account", "action": "tokentx", "contractaddress": contract}
+    return etherscan.get(
+        params | {"startblock": str(start_block), "page": "1", "offset": "1000", "sort": "asc"}
+    )
 
 
 def row(address: str, label: int, source: str, txs: list, transfers: list) -> dict:
