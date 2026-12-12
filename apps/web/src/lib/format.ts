@@ -80,7 +80,7 @@ export const AGENT_LABELS: Record<AgentName, string> = {
 export const SETUP_LABELS: Record<string, string> = {
   rules_ml: 'Rules + ML score (no LLM)',
   agents_routed: 'Agents, routed models',
-  agents_single: 'Agents, one model (Gemini 2.5 Flash)',
+  agents_single: 'Agents, one model (Gemini 3.5 Flash-Lite)',
 }
 
 export const RECOMMENDATION_LABELS: Record<Recommendation, string> = {
