@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     openrouter_api_key: str = ""
     etherscan_api_key: str = ""
+    # Replay: every Etherscan call returns its disk copy when one exists, whatever its age.
+    etherscan_replay: bool = False
     app_secret: str = ""
     cors_origins: str = ""
     llm_mode: Literal["mock", "live"] = "mock"
