@@ -7,6 +7,14 @@
 set -euo pipefail
 
 ACTION=${1:?usage: scripts/deploy_api.sh create|update}
+# The image is tagged with the commit, so everything that goes into it must be committed:
+# otherwise uncommitted or untracked files ship under a tag that doesn't contain them.
+IMAGE_PATHS=(Dockerfile .dockerignore pyproject.toml uv.lock .python-version apps/api data/knowledge)
+if [ -n "$(git status --porcelain -- "${IMAGE_PATHS[@]}")" ]; then
+  echo "Commit or stash these first; they would ship as $(git rev-parse --short HEAD):" >&2
+  git status --short -- "${IMAGE_PATHS[@]}" >&2
+  exit 1
+fi
 : "${SECRET_ARN:?set SECRET_ARN to the trace-nexus/api secret ARN}"
 : "${CORS_ORIGINS:?set CORS_ORIGINS to the web app URL}"
 REGION=${AWS_REGION:-us-east-1}
