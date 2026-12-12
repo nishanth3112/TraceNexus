@@ -12,7 +12,7 @@ from trace_nexus.schemas.shared import AddressRisk, ListHit, RiskFactor
 from trace_nexus.services import screening
 from trace_nexus.tools import ALL_TOOLS, address_history, list_hits, risk_score, transfer_lookup
 from trace_nexus.tools.findings import run_tool
-from trace_nexus.tools.risk_score import ScoringUnavailable, risk_finding, score_address
+from trace_nexus.tools.risk_score import risk_finding
 
 FIXTURES = Path(__file__).parent / "fixtures" / "agents"
 A = "0x7a1b2c3d4e5f60718293a4b5c6d7e8f901234567"
@@ -82,21 +82,13 @@ def test_list_hits_cite_the_list_and_snapshot(monkeypatch: pytest.MonkeyPatch) -
     assert "No list hits" in list_hits.TOOL.invoke({"address": A})
 
 
-def test_without_pr01_there_is_no_score_and_none_is_invented(
+def test_an_etherscan_failure_gives_no_score_and_none_is_invented(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr(risk_score, "_pr01", None)
-    with pytest.raises(ScoringUnavailable):
-        score_address(A)
-    assert run_tool(risk_score.TOOL, address=A) == []
-    assert "No ML risk score" in risk_score.TOOL.invoke({"address": A})
-
-
-def test_a_pr01_etherscan_failure_means_no_score(monkeypatch: pytest.MonkeyPatch) -> None:
-    def fails(address: str) -> AddressRisk:
+    def fail(address: str, **_: object) -> list[dict]:
         raise EtherscanError("replay mode: no cached copy")
 
-    monkeypatch.setattr(risk_score, "_pr01", fails)
+    monkeypatch.setattr(etherscan, "get_address_txs", fail)  # PR-01's scorer fetches history
     assert run_tool(risk_score.TOOL, address=A) == []
     assert "No ML risk score" in risk_score.TOOL.invoke({"address": A})
 

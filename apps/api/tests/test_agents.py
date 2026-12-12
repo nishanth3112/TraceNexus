@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from trace_nexus.agents import policy, triage
 from trace_nexus.agents.evidence import EvidenceBook
 from trace_nexus.agents.schemas import PolicyResult, TriageResult
+from trace_nexus.clients.etherscan import EtherscanError
 from trace_nexus.llm.embeddings import EmbeddingError
 from trace_nexus.rag import knowledge
 from trace_nexus.schemas.enums import RiskBand, Task
@@ -62,7 +63,10 @@ def test_triage_gathers_evidence_then_asks_the_triage_model(
 def test_triage_without_a_model_score_says_so_and_routes_without_a_band(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    monkeypatch.setattr(risk_score, "_pr01", None)  # PR-01 scoring unavailable
+    def fail(address: str) -> None:
+        raise EtherscanError("replay mode: no cached copy")
+
+    monkeypatch.setattr(risk_score, "score_address", fail)  # an Etherscan failure: no score
     fake = FakeComplete(triage_reply)
     monkeypatch.setattr(triage, "complete", fake)
     book = EvidenceBook()
