@@ -82,7 +82,7 @@ function detail(alert: Alert): AlertDetail {
 
 const findByInvestigation = (invId: string) => {
   const alert = alerts.find((a) => a.investigation_id === invId)
-  return alert && detail(alert)
+  return alert && { alert, detail: detail(alert) }
 }
 
 const caseFor = (invId: string) => mockCases.get(invId, findByInvestigation)

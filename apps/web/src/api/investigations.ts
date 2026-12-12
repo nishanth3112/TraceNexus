@@ -52,6 +52,7 @@ function useRefreshCase() {
     if (investigationId) {
       qc.invalidateQueries({ queryKey: ['investigation', investigationId] })
       qc.invalidateQueries({ queryKey: ['audit', investigationId] })
+      qc.invalidateQueries({ queryKey: ['events', investigationId] })
     }
   }
 }

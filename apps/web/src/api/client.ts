@@ -21,7 +21,10 @@ import type {
   TransactionFilters,
 } from './types'
 
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
+// Dev goes through the Vite proxy (vite.config.ts); production builds call the API directly.
+const BASE_URL = import.meta.env.DEV
+  ? ''
+  : (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
 
 // Mocks are on in dev and off in production builds unless VITE_USE_MOCKS says otherwise,
 // so a deploy never serves fake data by accident.

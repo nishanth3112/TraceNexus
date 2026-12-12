@@ -38,7 +38,9 @@ export function requireSession(analystOnly = false): Session {
 }
 
 function logAudit(c: MockCase, action: AuditAction, actor: string, detail: string) {
-  const role = actor === 'system' ? null : (getSession()?.role ?? null)
+  // Seeded cases are created on first read, possibly by a viewer, but were started by an analyst.
+  const session = getSession()
+  const role = actor === session?.username ? session.role : actor === 'system' ? null : 'analyst'
   c.audit.push({ id: id(), action, actor, role, detail, created_at: iso() })
 }
 
@@ -96,6 +98,8 @@ function newCase(alert: Alert, createdBy: string, startedAt: number): MockCase {
 }
 
 // Alerts seeded with a status get a case on first read: finished ones jump to the end.
+type Found = { alert: Alert; detail: AlertDetail }
+
 function seededCase(alert: Alert, detail: AlertDetail): MockCase {
   const seededStatus = alert.investigation_status
   const done = seededStatus !== 'running' && seededStatus !== 'queued'
@@ -121,13 +125,14 @@ export const mockCases = {
     return newCase(alert, session.username, Date.now()).inv
   },
 
-  get(invId: string, findAlert: (invId: string) => AlertDetail | undefined): MockCase {
+  // `alert` is the stored row, so status changes reach the alert list and dashboard.
+  get(invId: string, findAlert: (invId: string) => Found | undefined): MockCase {
     requireSession()
     let c = cases.get(invId)
-    const detail = findAlert(invId)
-    if (!detail) throw new ApiError(404, 'not_found', 'Unknown investigation')
-    c ??= seededCase(detail, detail)
-    advance(c, detail)
+    const found = findAlert(invId)
+    if (!found) throw new ApiError(404, 'not_found', 'Unknown investigation')
+    c ??= seededCase(found.alert, found.detail)
+    advance(c, found.detail)
     return c
   },
 

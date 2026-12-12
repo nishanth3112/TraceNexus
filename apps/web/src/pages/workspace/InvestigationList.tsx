@@ -26,6 +26,7 @@ const ORDER: InvestigationStatus[] = [
 ]
 
 // The contract has no investigations list, so this reads the alerts that have one.
+// Limit: only the newest 200 alerts, so older investigated alerts drop off the list.
 export function InvestigationList() {
   const { data, error, isPending } = useAlerts({}, 200)
   const rows = (data?.items ?? [])
