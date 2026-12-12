@@ -11,9 +11,9 @@ from pathlib import Path
 
 import lightgbm as lgb
 import numpy as np
-from trace_nexus.services.scoring import ARTIFACTS, THRESHOLDS
 
 from trace_nexus.services.features import FEATURES
+from trace_nexus.services.scoring import ARTIFACTS, THRESHOLDS
 
 SEED = 42
 TEST_SHARE = 0.3
