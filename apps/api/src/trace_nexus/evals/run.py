@@ -12,6 +12,7 @@ import json
 import re
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
+from importlib import import_module
 from importlib.util import find_spec
 from pathlib import Path
 from time import perf_counter
@@ -170,7 +171,7 @@ def summarize(setup: str, results: list[Result]) -> dict:
 
 def install_cache(cache: PromptCache) -> None:
     """Patch the gateway before any agent module imports `complete`."""
-    from trace_nexus.llm import gateway  # PR-04
+    gateway = import_module("trace_nexus.llm.gateway")  # PR-04; the module in sys.modules
 
     gateway.complete = cache.wrap(gateway.complete)
 
