@@ -11,6 +11,7 @@ os.environ["LLM_MODE"] = "mock"
 os.environ["INGESTION_ENABLED"] = "false"
 os.environ["INGESTION_MODE"] = "live"
 os.environ["ETHERSCAN_API_KEY"] = "test-key"
+os.environ["CORS_ORIGINS"] = "http://localhost:5173"
 # Keep anything a test writes out of the repo's data/raw.
 os.environ["RAW_DATA_DIR"] = tempfile.mkdtemp(prefix="tracenexus-raw-")
 
