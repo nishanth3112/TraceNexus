@@ -1,7 +1,7 @@
 """One HTTP call to Gemini or OpenRouter. No retries here: the gateway owns those.
 
-Errors carry a code (rate_limited, server_error, timeout, auth_error, invalid_output) and never
-the response body, which could echo a key.
+Errors carry a code (rate_limited, server_error, timeout, auth_error, request_error,
+invalid_output) and never the response body, which could echo a key.
 """
 
 import json
@@ -41,7 +41,8 @@ def _status_code(status: int) -> str:
         return "rate_limited"
     if status in (401, 402, 403):
         return "auth_error"
-    return "server_error"
+    # Any other 4xx (a retired model's 404, a rejected body's 400): retrying can't help.
+    return "request_error" if 400 <= status < 500 else "server_error"
 
 
 def _post(model: Model, url: str, headers: dict[str, str], body: dict[str, Any]) -> Any:

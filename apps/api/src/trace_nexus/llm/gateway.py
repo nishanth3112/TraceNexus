@@ -31,7 +31,7 @@ from trace_nexus.schemas.enums import Task
 from trace_nexus.schemas.shared import CallContext
 
 RETRY_DELAYS = (1.0, 2.0)  # seconds before the 2nd and 3rd try
-RETRYABLE = {"rate_limited", "server_error"}  # timeouts and auth errors fall back at once
+RETRYABLE = {"rate_limited", "server_error"}  # anything else falls back at once
 HEALTH_WINDOW_SECONDS = 300.0
 UNHEALTHY_AFTER = 3  # failed attempts within the window
 FAILURE_LABELS = {
@@ -39,6 +39,7 @@ FAILURE_LABELS = {
     "server_error": "server error",
     "timeout": "timeout",
     "auth_error": "auth error",
+    "request_error": "request error",
     "invalid_output": "invalid output",
 }
 REPAIR_PROMPT = (
@@ -54,7 +55,7 @@ _lock = threading.Lock()
 
 
 class GatewayError(Exception):
-    """`code`: rate_limited, server_error, timeout, auth_error, invalid_output, budget_exceeded."""
+    """`code`: an agent_executions error_code, or budget_exceeded (docs/api_contracts.md §5)."""
 
     def __init__(self, code: str, message: str) -> None:
         super().__init__(message)

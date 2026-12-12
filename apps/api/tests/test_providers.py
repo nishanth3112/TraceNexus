@@ -120,7 +120,9 @@ def test_openrouter_error_in_a_200_body_is_a_server_error(serve: Any) -> None:
         (401, "auth_error"),
         (402, "auth_error"),
         (403, "auth_error"),
-        (400, "server_error"),
+        (400, "request_error"),
+        (404, "request_error"),
+        (422, "request_error"),
     ],
 )
 def test_http_errors_map_to_codes(serve: Any, status: int, code: str) -> None:

@@ -135,8 +135,8 @@ def test_exhausted_retries_fall_back(db: Session, fake: Callable) -> None:
     assert second.reason == "fallback: primary rate-limited"
 
 
-@pytest.mark.parametrize("code", ["timeout", "auth_error"])
-def test_timeouts_and_auth_errors_fall_back_without_retry(
+@pytest.mark.parametrize("code", ["timeout", "auth_error", "request_error"])
+def test_timeouts_auth_and_request_errors_fall_back_without_retry(
     db: Session, fake: Callable, gateway_env: list[float], code: str
 ) -> None:
     calls = fake(gemini_2_5_flash=[err(code)], llama_3_3_70b_instruct=[OK])
