@@ -12,6 +12,7 @@ from trace_nexus.llm.embeddings import EmbeddingError
 from trace_nexus.rag import knowledge
 from trace_nexus.schemas.enums import RiskBand, Task
 from trace_nexus.schemas.shared import Claim
+from trace_nexus.tools import risk_score
 
 KNOWLEDGE = Path(__file__).parents[3] / "data" / "knowledge"
 
@@ -61,6 +62,7 @@ def test_triage_gathers_evidence_then_asks_the_triage_model(
 def test_triage_without_a_model_score_says_so_and_routes_without_a_band(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    monkeypatch.setattr(risk_score, "_pr01", None)  # PR-01 scoring unavailable
     fake = FakeComplete(triage_reply)
     monkeypatch.setattr(triage, "complete", fake)
     book = EvidenceBook()

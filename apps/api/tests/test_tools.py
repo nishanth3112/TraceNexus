@@ -82,7 +82,10 @@ def test_list_hits_cite_the_list_and_snapshot(monkeypatch: pytest.MonkeyPatch) -
     assert "No list hits" in list_hits.TOOL.invoke({"address": A})
 
 
-def test_without_pr01_there_is_no_score_and_none_is_invented() -> None:
+def test_without_pr01_there_is_no_score_and_none_is_invented(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(risk_score, "_pr01", None)
     with pytest.raises(ScoringUnavailable):
         score_address(A)
     assert run_tool(risk_score.TOOL, address=A) == []
