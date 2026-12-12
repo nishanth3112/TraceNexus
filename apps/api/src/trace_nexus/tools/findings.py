@@ -1,7 +1,8 @@
 """What every tool returns: findings, which agents turn into evidence with IDs.
 
 Each tool is a LangChain StructuredTool with response_format="content_and_artifact": the content
-is text for a model to read, the artifact is the list of Findings. Agents call tools with
+is text for a model to read, the artifact is the list of Findings. A tool that raises
+ToolException fails: its message is the text and there are no Findings. Agents call tools with
 run_tool, which returns the Findings; the CrewAI crew calls them through an adapter.
 """
 
@@ -51,13 +52,14 @@ def make_tool(
         description=description,
         args_schema=args_schema,
         response_format="content_and_artifact",
+        handle_tool_error=True,
     )
 
 
-def call_tool(tool: StructuredTool, **args: object) -> tuple[str, list[Finding]]:
-    """Validate `args`, call the tool and return its text and its Findings."""
+def call_tool(tool: StructuredTool, **args: object) -> tuple[str, list[Finding], bool]:
+    """Validate `args`, call the tool and return its text, its Findings and whether it failed."""
     message = tool.invoke({"type": "tool_call", "name": tool.name, "args": args, "id": tool.name})
-    return str(message.content), list(message.artifact)
+    return str(message.content), list(message.artifact or []), message.status == "error"
 
 
 def run_tool(tool: StructuredTool, **args: object) -> list[Finding]:

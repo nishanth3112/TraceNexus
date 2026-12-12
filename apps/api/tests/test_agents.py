@@ -77,6 +77,24 @@ def test_triage_without_a_model_score_says_so_and_routes_without_a_band(
     assert fake.calls[0]["ctx"].risk_band is None
 
 
+def test_a_scoring_error_means_no_score_but_shows_in_the_timeline(
+    monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    def broken(address: str) -> None:
+        raise KeyError("input")
+
+    monkeypatch.setattr(risk_score, "score_address", broken)
+    monkeypatch.setattr(triage, "complete", FakeComplete(triage_reply))
+    book, events = EvidenceBook(), Events()
+    triage.run_triage(load_alert(address_risk=None), book, events.append)
+    [call] = [e for e in events if e.type.value == "tool_call" and e.data["tool"] == "risk_score"]
+    assert "scoring failed: KeyError" in call.message
+    assert call.data["evidence_ids"] == []
+    [score] = [e for e in book.items if e.kind.value == "model_score"]
+    assert score.source == "model:unavailable"
+    assert "KeyError" in caplog.text
+
+
 def test_triage_reports_unavailable_when_the_gateway_fails(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

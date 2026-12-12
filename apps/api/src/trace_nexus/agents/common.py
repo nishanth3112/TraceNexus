@@ -32,12 +32,13 @@ def use_tool(
     """Run a tool, add its findings to the evidence book and report a tool_call event.
 
     Returns the evidence and the text to show a model: the evidence with IDs, or the tool's own
-    message when it found nothing.
+    message when it found nothing. A failed tool's message also goes in the event, so the
+    timeline shows it.
     """
-    text, findings = call_tool(tool, **args)
+    text, findings, failed = call_tool(tool, **args)
     evidence = book.add(findings)
     ids = [e.id for e in evidence]
-    message = f"{tool.name}: {len(ids)} finding(s)"
+    message = f"{tool.name}: {text}" if failed else f"{tool.name}: {len(ids)} finding(s)"
     event(emit, EventType.TOOL_CALL, agent, message, tool=tool.name, evidence_ids=ids)
     return evidence, (book.render(evidence) if evidence else text)
 
