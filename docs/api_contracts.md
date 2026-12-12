@@ -230,8 +230,9 @@ transfers that have an alert.
 `GET /api/transactions/{id}` → 200: one Transaction (section 3). 404 `not_found`.
 
 **Alert** object. `address` is the flagged side of the transfer; `risk_score` and `risk_band` are
-the ML score of that address. `investigation_id` and `investigation_status` belong to the latest
-investigation, or are `null`.
+the ML score of that address, or `null` while the address has no score (before PR-01's scoring is
+wired in, or when scoring fails). `investigation_id` and `investigation_status` belong to the
+latest investigation, or are `null`.
 
 ```json
 {

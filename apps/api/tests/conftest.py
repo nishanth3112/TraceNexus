@@ -10,29 +10,34 @@ os.environ["LLM_MODE"] = "mock"
 os.environ["ETHERSCAN_API_KEY"] = "test-key"
 
 from collections.abc import Iterator  # noqa: E402
+from pathlib import Path  # noqa: E402
 
 import pytest  # noqa: E402
+from alembic import command  # noqa: E402
+from alembic.config import Config  # noqa: E402
 from sqlalchemy import create_engine, text  # noqa: E402
 from sqlalchemy.engine import make_url  # noqa: E402
 from sqlalchemy.orm import Session  # noqa: E402
+
 from trace_nexus.db.session import engine  # noqa: E402
 
+ALEMBIC_INI = Path(__file__).parents[1] / "alembic.ini"
 
-def _create_test_database() -> None:
+
+def _recreate_test_database() -> None:
     url = make_url(os.environ["DATABASE_URL"])
     admin = create_engine(url.set(database="postgres"), isolation_level="AUTOCOMMIT")
     with admin.connect() as conn:
-        exists = conn.scalar(
-            text("SELECT 1 FROM pg_database WHERE datname = :name"), {"name": url.database}
-        )
-        if not exists:
-            conn.execute(text(f'CREATE DATABASE "{url.database}"'))
+        conn.execute(text(f'DROP DATABASE IF EXISTS "{url.database}" WITH (FORCE)'))
+        conn.execute(text(f'CREATE DATABASE "{url.database}"'))
     admin.dispose()
 
 
 @pytest.fixture(scope="session", autouse=True)
 def _database() -> None:
-    _create_test_database()
+    """A fresh test database at the latest migration, once per test run."""
+    _recreate_test_database()
+    command.upgrade(Config(str(ALEMBIC_INI)), "head")
 
 
 @pytest.fixture
