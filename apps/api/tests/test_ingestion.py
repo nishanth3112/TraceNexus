@@ -11,13 +11,14 @@ from sqlalchemy.orm import Session
 from trace_nexus.clients import etherscan
 from trace_nexus.clients.etherscan import EtherscanError
 from trace_nexus.db.models import Alert, IngestionState, Transaction
-from trace_nexus.schemas.enums import ListName
-from trace_nexus.schemas.shared import ListHit
-from trace_nexus.services import ingestion, screening
+from trace_nexus.schemas.enums import ListName, RiskBand
+from trace_nexus.schemas.shared import AddressRisk, ListHit
+from trace_nexus.services import ingestion, scoring, screening
 
 FIXTURES = Path(__file__).parent / "fixtures" / "etherscan"
 SANCTIONED = "0x5eaca2fb730db69793928007fd9d49cbc8a6bd75"  # receiver of an ETH tx in the block
 SCAM = "0x8f8d1206d1bce12ff892731f8a140ed18b93884e"  # sender of the first USDT log
+RISKY = "0x" + "99" * 20  # unlisted, but the model scores it high
 
 
 def fixture(name: str) -> dict[str, Any]:
@@ -38,6 +39,37 @@ def row(**overrides: Any) -> dict[str, Any]:
         "value_usd": 3000.0,
     }
     return fields | overrides
+
+
+@pytest.fixture(autouse=True)
+def scoring_down(monkeypatch: pytest.MonkeyPatch) -> None:
+    """By default scoring fails like an Etherscan outage, so ingestion tests make no calls."""
+
+    def down(address: str) -> AddressRisk:
+        raise EtherscanError("Etherscan request failed: ConnectError")
+
+    monkeypatch.setattr(scoring, "score_address", down)
+
+
+def risk(address: str, score: float) -> AddressRisk:
+    band = RiskBand.HIGH if score >= 0.8 else RiskBand.LOW
+    return AddressRisk(
+        address=address, score=score, band=band, top_factors=[], list_hits=[],
+        model_version="lgbm-test", scored_at=datetime(2026, 12, 10, tzinfo=UTC),
+    )  # fmt: skip
+
+
+@pytest.fixture
+def scores(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    """Every address scores low except RISKY. Returns the addresses scored, in order."""
+    scored: list[str] = []
+
+    def score(address: str) -> AddressRisk:
+        scored.append(address)
+        return risk(address, 0.93 if address == RISKY else 0.1)
+
+    monkeypatch.setattr(scoring, "score_address", score)
+    return scored
 
 
 @pytest.fixture
@@ -134,6 +166,41 @@ def test_process_batch_screens_everything_and_alerts_listed_transfers(db: Sessio
     assert alert.list_hits[0]["list"] == "ofac_sdn"
     assert alert.risk_score is None and alert.risk_band is None
     assert alert.transaction.tx_hash == "0xhit"
+
+
+@pytest.mark.usefixtures("listed")
+def test_new_alerts_get_the_ml_score_of_their_address(db: Session, scores: list[str]) -> None:
+    ingestion.process_batch(db, [row(tx_hash="0xhit", to_address=SANCTIONED)], random.Random(1))
+    alert = db.scalars(select(Alert)).one()
+    assert (alert.risk_score, alert.risk_band) == (0.1, "low")
+    assert alert.address_risk is not None and alert.address_risk["address"] == SANCTIONED
+    assert scores == [SANCTIONED]  # the listed transfer isn't scored a second time
+
+
+@pytest.mark.usefixtures("listed")
+def test_the_largest_unlisted_transfers_are_scored_and_high_ones_alerted(
+    db: Session, scores: list[str]
+) -> None:
+    rows = [
+        row(tx_hash="0xrisky", to_address=RISKY, value_usd=50_000.0),
+        *[row(tx_hash=f"0xbig{i}", value_usd=20_000.0 - i) for i in range(15)],
+        row(tx_hash="0xtiny", to_address="0x" + "33" * 20, value_usd=1.0),
+    ]
+    inserted, alerts = ingestion.process_batch(db, rows, random.Random(1))
+    assert len(scores) == ingestion.ML_SCORED_PER_TICK and scores[0] == RISKY
+    assert "0x" + "33" * 20 not in scores  # only the largest are scored
+    assert alerts == 1
+    alert = db.scalars(select(Alert)).one()
+    assert (alert.address, alert.reasons, alert.list_hits) == (RISKY, ["ml_high_risk"], [])
+    assert (alert.risk_score, alert.risk_band) == (0.93, "high")
+    assert alert.transaction.tx_hash == "0xrisky"
+
+
+@pytest.mark.usefixtures("listed")
+def test_a_scoring_outage_leaves_alerts_unscored_but_kept(db: Session) -> None:
+    rows = [row(tx_hash="0xhit", to_address=SANCTIONED), row(tx_hash="0xbig", value_usd=20_000.0)]
+    assert ingestion.process_batch(db, rows, random.Random(1)) == (2, 1)
+    assert db.scalars(select(Alert)).one().risk_score is None
 
 
 @pytest.mark.usefixtures("listed")

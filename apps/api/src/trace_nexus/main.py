@@ -11,6 +11,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from trace_nexus.api.deps import current_user
 from trace_nexus.api.errors import install_error_handlers
 from trace_nexus.api.routes import (
+    addresses,
     alerts,
     auth,
     dashboard,
@@ -55,6 +56,7 @@ install_error_handlers(app)
 app.include_router(health.router)
 app.include_router(auth.router)
 for router in (
+    addresses.router,
     transactions.router,
     alerts.router,
     dashboard.router,
