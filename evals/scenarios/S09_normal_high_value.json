@@ -1,0 +1,59 @@
+{
+  "id": "S09",
+  "category": "normal_high_value",
+  "description": "Model flags volume, but the counterparty trades almost only with exchanges.",
+  "expected": [
+    "close"
+  ],
+  "alert": {
+    "investigation_id": "2092a83b-0faf-5be7-a362-3d18461321aa",
+    "alert_id": "79251c01-d588-597a-988c-6486497975b9",
+    "address": "0x19c6e26b3308dec70cae93c57bf90c5eb205e73f",
+    "reasons": [
+      "ml_high_risk"
+    ],
+    "transaction": {
+      "id": "4eba1332-a4ca-5485-bea7-d865fcd6af4f",
+      "tx_hash": "0xf8c845cc6b006358aa5ca18f9c9f58d194aaad909ea2d85ee8129ac400aa1fb7",
+      "log_index": 7,
+      "block_number": 21401233,
+      "block_time": "2026-12-01T19:04:31Z",
+      "from_address": "0xd3ed94f2e21f7fd5c99c32782da2539100d0ef8f",
+      "to_address": "0x19c6e26b3308dec70cae93c57bf90c5eb205e73f",
+      "token": "USDT",
+      "value": "2400000000000",
+      "decimals": 6,
+      "value_usd": 2400000.0,
+      "alert_id": "79251c01-d588-597a-988c-6486497975b9"
+    },
+    "address_risk": {
+      "address": "0x19c6e26b3308dec70cae93c57bf90c5eb205e73f",
+      "score": 0.86,
+      "band": "high",
+      "top_factors": [
+        {
+          "feature": "volume_usd_30d",
+          "value": 48000000.0,
+          "contribution": 0.19,
+          "description": "USD 48M moved in 30 days"
+        },
+        {
+          "feature": "counterparty_exchange_share",
+          "value": 0.92,
+          "contribution": 0.12,
+          "description": "92% of volume is with labelled exchange hot wallets"
+        },
+        {
+          "feature": "age_days",
+          "value": 2210.0,
+          "contribution": -0.08,
+          "description": "Address active for over 6 years"
+        }
+      ],
+      "list_hits": [],
+      "model_version": "lgbm-eval-frozen",
+      "scored_at": "2026-12-10T09:00:00Z"
+    }
+  },
+  "chat": []
+}

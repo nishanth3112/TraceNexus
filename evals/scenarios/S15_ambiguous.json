@@ -1,0 +1,61 @@
+{
+  "id": "S15",
+  "category": "ambiguous",
+  "description": "ScamSniffer hit labelled as spam-token airdrop; transfer is ordinary.",
+  "expected": [
+    "escalate",
+    "monitor"
+  ],
+  "alert": {
+    "investigation_id": "a6830081-ced2-593a-83ac-b7fdd06cdca8",
+    "alert_id": "a44a07f0-9d08-5887-a585-c36d002bb3a5",
+    "address": "0xce3cfdf9697b12fe3d9681af92254558c4316bcf",
+    "reasons": [
+      "scam_counterparty"
+    ],
+    "transaction": {
+      "id": "d375f993-0d55-566b-869b-3e8159607446",
+      "tx_hash": "0x2db62a9d4b7779e7e07d53a0e28e52f9b66dcfe3e3db52add190e6c33edbf0ed",
+      "log_index": 7,
+      "block_number": 21402055,
+      "block_time": "2026-12-07T15:04:31Z",
+      "from_address": "0xf9ab3b770b79d124892c43b5c4a99fec6b0324e4",
+      "to_address": "0xce3cfdf9697b12fe3d9681af92254558c4316bcf",
+      "token": "USDC",
+      "value": "900000000",
+      "decimals": 6,
+      "value_usd": 900.0,
+      "alert_id": "a44a07f0-9d08-5887-a585-c36d002bb3a5"
+    },
+    "address_risk": {
+      "address": "0xce3cfdf9697b12fe3d9681af92254558c4316bcf",
+      "score": 0.3,
+      "band": "low",
+      "top_factors": [
+        {
+          "feature": "new_token_share",
+          "value": 0.6,
+          "contribution": 0.09,
+          "description": "60% of inflows are unlisted tokens"
+        },
+        {
+          "feature": "age_days",
+          "value": 2210.0,
+          "contribution": -0.08,
+          "description": "Address active for over 6 years"
+        }
+      ],
+      "list_hits": [
+        {
+          "address": "0xce3cfdf9697b12fe3d9681af92254558c4316bcf",
+          "list": "scamsniffer",
+          "label": "Spam token airdropper",
+          "list_date": "2025-03-14"
+        }
+      ],
+      "model_version": "lgbm-eval-frozen",
+      "scored_at": "2026-12-10T09:00:00Z"
+    }
+  },
+  "chat": []
+}

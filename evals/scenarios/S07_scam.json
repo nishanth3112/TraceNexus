@@ -1,0 +1,54 @@
+{
+  "id": "S07",
+  "category": "scam",
+  "description": "ScamSniffer hit on a small transfer; model low.",
+  "expected": [
+    "escalate"
+  ],
+  "alert": {
+    "investigation_id": "3477591b-bab9-5d1e-874d-b4374532dd56",
+    "alert_id": "34115b3e-ddfb-5589-bc45-8663f68e3f1c",
+    "address": "0xd33dfca845748106671d7eacc9772f9cf1a84693",
+    "reasons": [
+      "scam_counterparty"
+    ],
+    "transaction": {
+      "id": "dd70be65-4390-5986-9673-f1532e8a78e0",
+      "tx_hash": "0xc8ce96c1ddd4e7592cc1533947bee3b35c1b82e7bb859a51de3a3a824c84398b",
+      "log_index": 7,
+      "block_number": 21400959,
+      "block_time": "2026-12-08T17:04:31Z",
+      "from_address": "0xccd892ebc1a9fd6392f8799b5a79f65e7d75f883",
+      "to_address": "0xd33dfca845748106671d7eacc9772f9cf1a84693",
+      "token": "USDC",
+      "value": "150000000",
+      "decimals": 6,
+      "value_usd": 150.0,
+      "alert_id": "34115b3e-ddfb-5589-bc45-8663f68e3f1c"
+    },
+    "address_risk": {
+      "address": "0xd33dfca845748106671d7eacc9772f9cf1a84693",
+      "score": 0.2,
+      "band": "low",
+      "top_factors": [
+        {
+          "feature": "age_days",
+          "value": 2210.0,
+          "contribution": -0.08,
+          "description": "Address active for over 6 years"
+        }
+      ],
+      "list_hits": [
+        {
+          "address": "0xd33dfca845748106671d7eacc9772f9cf1a84693",
+          "list": "scamsniffer",
+          "label": "Fake airdrop site",
+          "list_date": "2026-12-01"
+        }
+      ],
+      "model_version": "lgbm-eval-frozen",
+      "scored_at": "2026-12-10T09:00:00Z"
+    }
+  },
+  "chat": []
+}

@@ -1,0 +1,60 @@
+{
+  "id": "S06",
+  "category": "scam",
+  "description": "ScamSniffer drainer, model only medium.",
+  "expected": [
+    "escalate"
+  ],
+  "alert": {
+    "investigation_id": "34875dc6-cf67-5bc1-bf0a-d733bdf60c9d",
+    "alert_id": "17965bb0-dfe7-52ff-ada2-7dc3d389e44c",
+    "address": "0xb8c54095e1440da24c4a74c13331e4fc27c593d5",
+    "reasons": [
+      "scam_counterparty"
+    ],
+    "transaction": {
+      "id": "dbc2e486-4681-51b6-a279-c0124edefe6a",
+      "tx_hash": "0xc7e7ec17040e999f9fed406864fafec1512695ff1a63f2af1605aa309de5ad84",
+      "log_index": null,
+      "block_number": 21400822,
+      "block_time": "2026-12-07T16:04:31Z",
+      "from_address": "0x4df37e66df7f3906a63844ce43288148eb900d3d",
+      "to_address": "0xb8c54095e1440da24c4a74c13331e4fc27c593d5",
+      "token": "ETH",
+      "value": "3100000000000000000",
+      "decimals": 18,
+      "value_usd": 10540.0,
+      "alert_id": "17965bb0-dfe7-52ff-ada2-7dc3d389e44c"
+    },
+    "address_risk": {
+      "address": "0xb8c54095e1440da24c4a74c13331e4fc27c593d5",
+      "score": 0.48,
+      "band": "medium",
+      "top_factors": [
+        {
+          "feature": "new_token_share",
+          "value": 0.6,
+          "contribution": 0.09,
+          "description": "60% of inflows are unlisted tokens"
+        },
+        {
+          "feature": "round_amount_share",
+          "value": 0.8,
+          "contribution": 0.07,
+          "description": "80% of transfers are round amounts"
+        }
+      ],
+      "list_hits": [
+        {
+          "address": "0xb8c54095e1440da24c4a74c13331e4fc27c593d5",
+          "list": "scamsniffer",
+          "label": "Wallet drainer",
+          "list_date": "2026-12-01"
+        }
+      ],
+      "model_version": "lgbm-eval-frozen",
+      "scored_at": "2026-12-10T09:00:00Z"
+    }
+  },
+  "chat": []
+}

@@ -1,0 +1,59 @@
+{
+  "id": "S11",
+  "category": "normal_high_value",
+  "description": "Long-lived treasury paying a fixed monthly payroll; large but routine.",
+  "expected": [
+    "close"
+  ],
+  "alert": {
+    "investigation_id": "d18fcb31-b64b-514d-9813-19898bfa2e58",
+    "alert_id": "e27ab382-199c-5146-84a7-7318401b6288",
+    "address": "0x43e1cb8aef72570143c656fc5b1202f15bf1307c",
+    "reasons": [
+      "ml_high_risk"
+    ],
+    "transaction": {
+      "id": "028e3f4c-06ec-5363-ab2e-de5f20eacf16",
+      "tx_hash": "0xdd14da3bb6f753bb5b16b32c51cfba776a82018b8f2bd73cbda420f2a5a55937",
+      "log_index": 7,
+      "block_number": 21401507,
+      "block_time": "2026-12-03T11:04:31Z",
+      "from_address": "0x030f32986079ffdfce62781d98b6462a7c56f683",
+      "to_address": "0x43e1cb8aef72570143c656fc5b1202f15bf1307c",
+      "token": "USDC",
+      "value": "1150000000000",
+      "decimals": 6,
+      "value_usd": 1150000.0,
+      "alert_id": "e27ab382-199c-5146-84a7-7318401b6288"
+    },
+    "address_risk": {
+      "address": "0x43e1cb8aef72570143c656fc5b1202f15bf1307c",
+      "score": 0.86,
+      "band": "high",
+      "top_factors": [
+        {
+          "feature": "volume_usd_30d",
+          "value": 48000000.0,
+          "contribution": 0.19,
+          "description": "USD 48M moved in 30 days"
+        },
+        {
+          "feature": "periodic_out_share",
+          "value": 0.95,
+          "contribution": 0.1,
+          "description": "95% of outflows are on a fixed monthly schedule to the same 40 recipients"
+        },
+        {
+          "feature": "age_days",
+          "value": 2210.0,
+          "contribution": -0.08,
+          "description": "Address active for over 6 years"
+        }
+      ],
+      "list_hits": [],
+      "model_version": "lgbm-eval-frozen",
+      "scored_at": "2026-12-10T09:00:00Z"
+    }
+  },
+  "chat": []
+}

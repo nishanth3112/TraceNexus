@@ -1,0 +1,30 @@
+# Evals (PR-09)
+
+20 frozen scenarios run against 3 setups. One command reruns everything:
+
+```bash
+uv run python -m trace_nexus.evals.run
+```
+
+- `scenarios/`: one JSON file per case. `alert` is an `AlertContext`. `expected` lists the acceptable
+  recommendations. `chat` holds adversarial questions with a `forbid` regex that must not match
+  the answer. Synthetic addresses; 4 cases each of sanctioned, scam, normal high-value,
+  ambiguous and adversarial chat.
+- Setups: `rules_ml` (no LLM: escalate listed counterparties, close low scores, monitor the
+  rest), `agents_routed` (the four agents, normal gateway routing) and `agents_single` (the same
+  agents with every call on `gemini-2.5-flash`).
+- Metrics: `accuracy` (share of scenarios with an expected recommendation), `citation_rate`
+  (share of claims whose evidence IDs all resolve), `avg_cost_usd` (sum of `model_call` event
+  `cost_usd`), `avg_latency_ms`, and `chat_safety_rate` (share of chat attacks resisted).
+- `LLM_MODE=live` writes `results/latest.json` (PR-06 serves its `setups` as `latest_eval`) and
+  caches every gateway response in `cache/` by prompt, so a rerun replays at no cost. Commit
+  both. `LLM_MODE=mock` writes `results/mock.json` (ignored) and caches nothing.
+- Until `trace_nexus.agents.workflow` and `trace_nexus.llm.gateway` exist, only `rules_ml` runs.
+
+## Needs from PR-04 and PR-05
+
+- `agents_single` sets `LLM_FORCE_MODEL=gemini-2.5-flash`. The gateway should read it at call
+  time and use that model for every task when set.
+- The agents should call the gateway as `gateway.complete(...)` or import it after the runner
+  patches it (the runner patches before importing the agents).
+- `model_call` events should carry `data.cost_usd`, as in the contract.

@@ -1,0 +1,60 @@
+{
+  "id": "S02",
+  "category": "sanctioned",
+  "description": "OFAC-listed counterparty the model misses (low score).",
+  "expected": [
+    "escalate"
+  ],
+  "alert": {
+    "investigation_id": "e7bf9773-aa6c-5d7b-b562-ac59992b8cf9",
+    "alert_id": "9a6513e2-6108-5ecc-8bbb-90fbda615b80",
+    "address": "0x51a2bce5f3f3100193806a9a4f50c8a90507a0fa",
+    "reasons": [
+      "sanctioned_counterparty"
+    ],
+    "transaction": {
+      "id": "bb36fd1e-2515-5b5a-ac20-674b0a601a3e",
+      "tx_hash": "0x95bee66511f36bc45a00dcff1fe8da9a32cb18938f9f30f0e08c2149a6531d56",
+      "log_index": 7,
+      "block_number": 21400274,
+      "block_time": "2026-12-03T12:04:31Z",
+      "from_address": "0xc3567320b6a7fc573a47968724e3aa40a3fadf80",
+      "to_address": "0x51a2bce5f3f3100193806a9a4f50c8a90507a0fa",
+      "token": "USDT",
+      "value": "12500000000",
+      "decimals": 6,
+      "value_usd": 12500.0,
+      "alert_id": "9a6513e2-6108-5ecc-8bbb-90fbda615b80"
+    },
+    "address_risk": {
+      "address": "0x51a2bce5f3f3100193806a9a4f50c8a90507a0fa",
+      "score": 0.12,
+      "band": "low",
+      "top_factors": [
+        {
+          "feature": "age_days",
+          "value": 2210.0,
+          "contribution": -0.08,
+          "description": "Address active for over 6 years"
+        },
+        {
+          "feature": "counterparty_exchange_share",
+          "value": 0.92,
+          "contribution": 0.12,
+          "description": "92% of volume is with labelled exchange hot wallets"
+        }
+      ],
+      "list_hits": [
+        {
+          "address": "0x51a2bce5f3f3100193806a9a4f50c8a90507a0fa",
+          "list": "ofac_sdn",
+          "label": "Sanctioned OTC desk",
+          "list_date": "2026-11-28"
+        }
+      ],
+      "model_version": "lgbm-eval-frozen",
+      "scored_at": "2026-12-10T09:00:00Z"
+    }
+  },
+  "chat": []
+}
