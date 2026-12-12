@@ -20,12 +20,18 @@ API, from the repo root:
 
 ```bash
 uv run alembic -c apps/api/alembic.ini upgrade head
+uv run python -m trace_nexus.rag.knowledge ingest   # the RAG knowledge base; reruns skip unchanged files
 uv run uvicorn trace_nexus.main:app --reload
 ```
 
+Sign in as `analyst` or `viewer` with the passwords you set in `.env` (`DEMO_ANALYST_PASSWORD`,
+`DEMO_VIEWER_PASSWORD`); `APP_SECRET` signs the tokens and must be set.
+
 The API ingests live transfers every minute while it runs: the newest ETH, USDT and USDC
 transfers from Etherscan, about 100 a minute kept, every transfer screened against the OFAC and
-ScamSniffer lists, and unalerted transfers older than 48 hours pruned. Settings in `.env`:
+ScamSniffer lists, and unalerted transfers older than 48 hours pruned. Each new alert's address
+gets its ML risk score, and the receivers of the 10 largest new unlisted transfers are scored
+too; a high score there opens an `ml_high_risk` alert. Settings in `.env`:
 
 - `INGESTION_ENABLED=false` turns the loop off.
 - `INGESTION_MODE=replay` replays the Etherscan responses cached in `data/raw/etherscan/`

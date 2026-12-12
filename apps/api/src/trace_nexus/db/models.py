@@ -18,6 +18,7 @@ from sqlalchemy import (
     String,
     Text,
     func,
+    text,
 )
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
@@ -67,7 +68,8 @@ class Transaction(Base):
 
 
 class Alert(Base):
-    """A transfer that touched a listed address (later also a high ML score). Kept forever."""
+    """A transfer that touched a listed address, or whose receiver the model scores high.
+    Kept forever."""
 
     __tablename__ = "alerts"
     __table_args__ = (
@@ -162,3 +164,85 @@ class KnowledgeChunk(Base):
     token_count: Mapped[int] = mapped_column(Integer)
     embedding: Mapped[list[float]] = mapped_column(Vector(EMBEDDING_DIM))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class Investigation(Base):
+    """One agent run on an alert, its report, and the analyst's decision. Kept forever."""
+
+    __tablename__ = "investigations"
+    __table_args__ = (
+        # One live investigation per alert; a failed one can be re-run.
+        Index(
+            "uq_investigations_alert_id_live",
+            "alert_id",
+            unique=True,
+            postgresql_where=text("status <> 'failed'"),
+        ),
+        CheckConstraint(
+            "status IN ('queued', 'running', 'awaiting_review', 'approved', 'rejected', 'failed')",
+            name="ck_investigations_status",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    alert_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("alerts.id"))
+    status: Mapped[str] = mapped_column(String(16))
+    created_by: Mapped[str] = mapped_column(String(32))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    )
+    error_code: Mapped[str | None] = mapped_column(String(32))
+    error_message: Mapped[str | None] = mapped_column(Text)
+    report: Mapped[dict[str, Any] | None] = mapped_column(JSONB)  # InvestigationReport
+    decision: Mapped[str | None] = mapped_column(String(8))
+    note: Mapped[str | None] = mapped_column(Text)
+    decided_by: Mapped[str | None] = mapped_column(String(32))
+    decided_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class InvestigationEvent(Base):
+    """Progress of a run, as the UI polls it. `seq` counts up within one investigation."""
+
+    __tablename__ = "investigation_events"
+    __table_args__ = (Index("uq_investigation_events_seq", "investigation_id", "seq", unique=True),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    investigation_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("investigations.id"))
+    seq: Mapped[int] = mapped_column(Integer)
+    type: Mapped[str] = mapped_column(String(16))
+    agent: Mapped[str | None] = mapped_column(String(16))
+    message: Mapped[str] = mapped_column(Text)
+    data: Mapped[dict[str, Any]] = mapped_column(JSONB)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class ChatMessage(Base):
+    __tablename__ = "chat_messages"
+    __table_args__ = (Index("ix_chat_messages_investigation_id", "investigation_id"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    investigation_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("investigations.id"))
+    role: Mapped[str] = mapped_column(String(16))
+    content: Mapped[str] = mapped_column(Text)
+    evidence_ids: Mapped[list[str]] = mapped_column(ARRAY(String(16)))
+    # clock_timestamp, not now(): rows written in one transaction still sort in write order.
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.clock_timestamp()
+    )
+
+
+class AuditEntry(Base):
+    __tablename__ = "audit_log"
+    __table_args__ = (Index("ix_audit_log_investigation_id", "investigation_id", "created_at"),)
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    investigation_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("investigations.id"))
+    action: Mapped[str] = mapped_column(String(32))
+    actor: Mapped[str] = mapped_column(String(32))  # a username or "system"
+    role: Mapped[str | None] = mapped_column(String(16))  # null for "system"
+    detail: Mapped[str] = mapped_column(Text)
+    # clock_timestamp, not now(): rows written in one transaction still sort in write order.
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.clock_timestamp()
+    )

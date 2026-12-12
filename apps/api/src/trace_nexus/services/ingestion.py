@@ -19,9 +19,9 @@ from trace_nexus.clients.etherscan import EtherscanError
 from trace_nexus.config import settings
 from trace_nexus.db.models import Alert, IngestionState, Transaction
 from trace_nexus.db.session import SessionLocal
-from trace_nexus.schemas.enums import AlertReason, ListName
-from trace_nexus.schemas.shared import ListHit
-from trace_nexus.services import screening
+from trace_nexus.schemas.enums import AlertReason, ListName, RiskBand
+from trace_nexus.schemas.shared import AddressRisk, ListHit
+from trace_nexus.services import scoring, screening
 
 logger = logging.getLogger(__name__)
 
@@ -36,6 +36,7 @@ KEEP_ABOVE_WEI = 5 * 10**18  # 5 ETH: the large-transfer test when the ETH price
 WINDOW = timedelta(hours=48)
 MAX_BLOCKS_PER_TICK = 10  # about 5 new blocks a minute; the rest is catch-up after a restart
 MAX_LOG_PAGES_PER_TICK = 3
+ML_SCORED_PER_TICK = 10  # unlisted transfers scored per tick; a cache miss costs 2 Etherscan calls
 REASON_BY_LIST = {
     ListName.OFAC_SDN: AlertReason.SANCTIONED_COUNTERPARTY,
     ListName.SCAMSNIFFER: AlertReason.SCAM_COUNTERPARTY,
@@ -158,15 +159,48 @@ def _make_alert(transaction_id: Any, row: Row, hits: list[ListHit]) -> Alert:
     )
 
 
-def _ml_scoring_hook(db: Session, kept: list[Row], alerts: list[Alert]) -> None:
-    """>>> PR-01 SCORING HOOK: the one place score_address will be called. <<<
+def _risk(address: str) -> AddressRisk | None:
+    """The address's ML risk, or None when Etherscan fails: the alert then stays unscored."""
+    try:
+        return scoring.score_address(address)
+    except EtherscanError as exc:
+        logger.warning("Could not score %s: %s", address, exc)
+        return None
 
-    Not wired yet: risk_score, risk_band and address_risk stay null on every alert.
-    When PR-01 merges, from trace_nexus.services.scoring import score_address, then:
-      1. fill risk_score, risk_band and address_risk (model_dump) on each new alert;
-      2. score up to ~10 of the highest-value unlisted kept transfers per tick (each cache
-         miss costs ~2 Etherscan calls) and add an ml_high_risk alert when band is "high".
-    """
+
+def _set_risk(alert: Alert, risk: AddressRisk) -> None:
+    alert.risk_score, alert.risk_band = risk.score, risk.band
+    alert.address_risk = risk.model_dump(mode="json")
+
+
+def _score(db: Session, new: list[tuple[Any, Row]], alerts: list[Alert]) -> list[Alert]:
+    """Scores each new alert's address, then the receivers of the largest new unlisted transfers.
+    A high score there opens an ml_high_risk alert, which is returned."""
+    for alert in alerts:
+        if risk := _risk(alert.address):
+            _set_risk(alert, risk)
+    alerted = {alert.transaction_id for alert in alerts}
+    unlisted = sorted(
+        (item for item in new if item[0] not in alerted),
+        key=lambda item: item[1]["value_usd"] or 0.0,
+        reverse=True,
+    )
+    flagged = []
+    for transaction_id, row in unlisted[:ML_SCORED_PER_TICK]:
+        risk = _risk(row["to_address"])
+        if risk and risk.band == RiskBand.HIGH:
+            alert = Alert(
+                transaction_id=transaction_id,
+                address=row["to_address"],
+                reasons=[AlertReason.ML_HIGH_RISK.value],
+                value_usd=row["value_usd"],
+                list_hits=[],
+            )
+            _set_risk(alert, risk)
+            flagged.append(alert)
+    db.add_all(flagged)
+    db.flush()
+    return flagged
 
 
 def process_batch(db: Session, rows: list[Row], rng: random.Random) -> tuple[int, int]:
@@ -185,14 +219,11 @@ def process_batch(db: Session, rows: list[Row], rng: random.Random) -> tuple[int
     )
     inserted = db.execute(stmt).all()
     by_key = {_key(r): r for r in kept}
-    alerts = [
-        _make_alert(tx_id, by_key[(tx_hash, log_index)], hits[(tx_hash, log_index)])
-        for tx_id, tx_hash, log_index in inserted
-        if (tx_hash, log_index) in hits
-    ]
+    new = [(tx_id, by_key[(tx_hash, log_index)]) for tx_id, tx_hash, log_index in inserted]
+    alerts = [_make_alert(tx_id, r, hits[_key(r)]) for tx_id, r in new if _key(r) in hits]
     db.add_all(alerts)
     db.flush()
-    _ml_scoring_hook(db, kept, alerts)  # TODO(PR-01): no-op until score_address exists
+    alerts += _score(db, new, alerts)
     return len(inserted), len(alerts)
 
 
