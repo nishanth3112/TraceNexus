@@ -206,3 +206,32 @@ export interface Session {
   role: Role
   expires_at: string
 }
+
+// Section 4.9 (PR-06 serves it from PR-04's agent_executions and PR-09's saved eval run).
+export interface ModelUsage {
+  model: string
+  provider: string
+  calls: number
+  input_tokens: number
+  output_tokens: number
+  cost_usd: number
+  avg_latency_ms: number
+  errors: number
+}
+
+export interface EvalSetupResult {
+  setup: string // rules_ml | agents_routed | agents_single
+  accuracy: number
+  citation_rate: number | null // null for setups without citations
+  avg_cost_usd: number
+  avg_latency_ms: number
+}
+
+export interface IntelligenceSummary {
+  total_calls: number
+  total_cost_usd: number
+  fallback_rate: number
+  models: ModelUsage[]
+  routing_reasons: { reason: string; calls: number }[]
+  latest_eval: { run_at: string; scenario_count: number; setups: EvalSetupResult[] } | null
+}

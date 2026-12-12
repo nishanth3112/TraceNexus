@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { lazy } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { ApiError } from '@/api/errors'
-import { ComingSoon, NotFound } from '@/components/common'
+import { NotFound } from '@/components/common'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { CommandCenter } from '@/pages/command-center/CommandCenter'
 import { LoginPage } from '@/pages/login/LoginPage'
@@ -16,6 +16,10 @@ const InvestigationWorkspace = lazy(() =>
   import('@/pages/workspace/InvestigationWorkspace').then((m) => ({
     default: m.InvestigationWorkspace,
   })),
+)
+
+const AgentIntelligence = lazy(() =>
+  import('@/pages/intelligence/AgentIntelligence').then((m) => ({ default: m.AgentIntelligence })),
 )
 
 const queryClient = new QueryClient({
@@ -39,10 +43,7 @@ function App() {
             <Route path="transactions" element={<TransactionExplorer />} />
             <Route path="investigations" element={<InvestigationList />} />
             <Route path="alerts/:alertId" element={<InvestigationWorkspace />} />
-            <Route
-              path="intelligence"
-              element={<ComingSoon title="Agent Intelligence" pr="PR-10" />}
-            />
+            <Route path="intelligence" element={<AgentIntelligence />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

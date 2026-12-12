@@ -9,6 +9,7 @@ import type {
 } from '@/api/types'
 import type { Alert, AlertDetail, Session } from '@/api/types'
 import { addressRisk, alerts, lastIngestedAt, transactions } from './data'
+import { intelligenceSummary } from './intelligence'
 import { mockCases } from './investigations'
 
 const delay = <T>(value: T, ms = 250): Promise<T> =>
@@ -100,6 +101,7 @@ function login(username: string, password: string): Session {
 export const mockApi: Api = {
   login: async (username, password) => delay(login(username, password)),
   dashboardSummary: () => delay(summary()),
+  intelligenceSummary: () => delay(intelligenceSummary),
   listAlerts: (args = {}) => delay(paginate(filterAlerts(args), args)),
   getAlert: async (id) => delay(detail(alerts.find((a) => a.id === id) ?? notFound())),
   listTransactions: (args = {}) => delay(paginate(filterTransactions(args), args)),

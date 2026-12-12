@@ -24,6 +24,16 @@ export const formatUsd = (value: number | null) => (value === null ? '—' : usd
 
 export const formatCount = (value: number) => value.toLocaleString('en-US')
 
+// Model costs are fractions of a cent per call, so small amounts keep four decimals.
+export const formatCost = (value: number) =>
+  value === 0 ? '$0' : '$' + value.toFixed(value < 1 ? 4 : 2)
+
+export const formatPercent = (value: number | null) =>
+  value === null ? '—' : (value * 100).toFixed(value === 0 || value === 1 ? 0 : 1) + '%'
+
+export const formatLatency = (ms: number) =>
+  ms < 1000 ? Math.round(ms) + ' ms' : (ms / 1000).toFixed(1) + ' s'
+
 export const shortHex = (value: string, head = 6, tail = 4) =>
   `${value.slice(0, head)}…${value.slice(-tail)}`
 
@@ -65,6 +75,12 @@ export const AGENT_LABELS: Record<AgentName, string> = {
   behavioral: 'Behavioral Investigation',
   evidence_policy: 'Evidence & Policy',
   decision_review: 'Decision & Review',
+}
+
+export const SETUP_LABELS: Record<string, string> = {
+  rules_ml: 'Rules + ML score (no LLM)',
+  agents_routed: 'Agents, routed models',
+  agents_single: 'Agents, one model (Gemini 3.5 Flash-Lite)',
 }
 
 export const RECOMMENDATION_LABELS: Record<Recommendation, string> = {
