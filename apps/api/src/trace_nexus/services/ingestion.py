@@ -32,6 +32,7 @@ TOKENS = {  # symbol -> (contract, decimals)
 PRICE_PARAMS = {"module": "stats", "action": "ethprice"}
 KEEP_PER_TICK = 100
 KEEP_ABOVE_USD = 10_000.0
+KEEP_ABOVE_WEI = 5 * 10**18  # 5 ETH: the large-transfer test when the ETH price is missing
 WINDOW = timedelta(hours=48)
 MAX_BLOCKS_PER_TICK = 10  # about 5 new blocks a minute; the rest is catch-up after a restart
 MAX_LOG_PAGES_PER_TICK = 3
@@ -120,12 +121,18 @@ def _screen(rows: list[Row]) -> dict[Key, list[ListHit]]:
     return hits
 
 
+def _is_large(row: Row) -> bool:
+    if row["value_usd"] is None and row["token"] == "ETH":
+        return row["value"] >= KEEP_ABOVE_WEI
+    return (row["value_usd"] or 0) >= KEEP_ABOVE_USD
+
+
 def select_kept(rows: list[Row], listed: set[Key], rng: random.Random) -> list[Row]:
-    """Every listed transfer, every one at or above KEEP_ABOVE_USD, then a random sample
-    of the rest up to KEEP_PER_TICK in total."""
+    """Every listed transfer, every large one (KEEP_ABOVE_USD, or KEEP_ABOVE_WEI for ETH
+    without a price), then a random sample of the rest up to KEEP_PER_TICK in total."""
     rest = [r for r in rows if _key(r) not in listed]
-    large = [r for r in rest if (r["value_usd"] or 0) >= KEEP_ABOVE_USD]
-    small = [r for r in rest if (r["value_usd"] or 0) < KEEP_ABOVE_USD]
+    large = [r for r in rest if _is_large(r)]
+    small = [r for r in rest if not _is_large(r)]
     kept = [r for r in rows if _key(r) in listed] + large
     room = max(0, KEEP_PER_TICK - len(kept))
     return kept + rng.sample(small, min(room, len(small)))

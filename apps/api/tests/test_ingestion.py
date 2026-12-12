@@ -112,6 +112,13 @@ def test_select_kept_keeps_everything_large_even_past_the_target() -> None:
     assert len(ingestion.select_kept(large, set(), random.Random(1))) == 150
 
 
+def test_select_kept_keeps_large_eth_by_amount_when_the_price_is_missing() -> None:
+    big = row(tx_hash="0xbig", value=ingestion.KEEP_ABOVE_WEI, value_usd=None)
+    small = [row(tx_hash=f"0xsmall{i}", value_usd=None) for i in range(500)]
+    kept = ingestion.select_kept([big, *small], set(), random.Random(1))
+    assert "0xbig" in {r["tx_hash"] for r in kept}
+
+
 @pytest.mark.usefixtures("listed")
 def test_process_batch_screens_everything_and_alerts_listed_transfers(db: Session) -> None:
     rows = [
