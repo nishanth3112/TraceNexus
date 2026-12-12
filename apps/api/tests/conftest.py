@@ -12,6 +12,9 @@ os.environ["INGESTION_ENABLED"] = "false"
 os.environ["INGESTION_MODE"] = "live"
 os.environ["ETHERSCAN_API_KEY"] = "test-key"
 os.environ["CORS_ORIGINS"] = "http://localhost:5173"
+os.environ["APP_SECRET"] = "test-secret"
+os.environ["DEMO_ANALYST_PASSWORD"] = "analyst-pw"
+os.environ["DEMO_VIEWER_PASSWORD"] = "viewer-pw"
 # Keep anything a test writes out of the repo's data/raw.
 os.environ["RAW_DATA_DIR"] = tempfile.mkdtemp(prefix="tracenexus-raw-")
 
@@ -28,6 +31,8 @@ from sqlalchemy.orm import Session  # noqa: E402
 
 from trace_nexus.db.session import engine, get_db  # noqa: E402
 from trace_nexus.main import app  # noqa: E402
+from trace_nexus.schemas.enums import Role  # noqa: E402
+from trace_nexus.services import auth  # noqa: E402
 
 ALEMBIC_INI = Path(__file__).parents[1] / "alembic.ini"
 
@@ -63,9 +68,11 @@ def db() -> Iterator[Session]:
 
 @pytest.fixture
 def client(db: Session) -> Iterator[TestClient]:
-    """The app, with every request using the test's rolled-back session."""
+    """The app, signed in as the analyst, with every request using the test's rolled-back
+    session."""
     app.dependency_overrides[get_db] = lambda: db
     try:
-        yield TestClient(app)
+        token, _ = auth.issue_token("analyst", Role.ANALYST)
+        yield TestClient(app, headers={"Authorization": f"Bearer {token}"})
     finally:
         app.dependency_overrides.clear()

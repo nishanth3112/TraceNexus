@@ -35,6 +35,26 @@ class NotFoundError(AppError):
     code = "not_found"
 
 
+class UnauthorizedError(AppError):
+    status_code = 401
+    code = "unauthorized"
+
+
+class InvalidCredentialsError(AppError):
+    status_code = 401
+    code = "invalid_credentials"
+
+
+class ForbiddenError(AppError):
+    status_code = 403
+    code = "forbidden"
+
+
+class InvalidStateError(AppError):
+    status_code = 409
+    code = "invalid_state"
+
+
 class InvalidInputError(AppError):
     status_code = 422
     code = "validation_error"

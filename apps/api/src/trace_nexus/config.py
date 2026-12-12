@@ -12,7 +12,10 @@ class Settings(BaseSettings):
     gemini_api_key: str = ""
     openrouter_api_key: str = ""
     etherscan_api_key: str = ""
-    app_secret: str = ""
+    app_secret: str = ""  # signs login tokens
+    # Demo sign-in (contract 4.3); a user with an empty password can't sign in.
+    demo_analyst_password: str = ""
+    demo_viewer_password: str = ""
     cors_origins: str = ""
     llm_mode: Literal["mock", "live"] = "mock"
     ingestion_enabled: bool = True  # the every-minute background loop; off in tests
