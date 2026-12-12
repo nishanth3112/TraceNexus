@@ -25,9 +25,9 @@ def records(name: str) -> list[dict]:
 
 
 def use_fixture_history(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(etherscan, "get_address_txs", lambda address: records("txlist.json"))
+    monkeypatch.setattr(etherscan, "get_address_txs", lambda address, **_: records("txlist.json"))
     monkeypatch.setattr(
-        etherscan, "get_address_token_transfers", lambda address: records("tokentx.json")
+        etherscan, "get_address_token_transfers", lambda address, **_: records("tokentx.json")
     )
 
 

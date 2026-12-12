@@ -3,6 +3,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 
 import pytest
+from agent_helpers import use_fixture_history
 
 from trace_nexus.clients import etherscan
 from trace_nexus.clients.etherscan import EtherscanError
@@ -24,9 +25,9 @@ def records(name: str) -> list[dict]:
 
 @pytest.fixture(autouse=True)
 def chain(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(etherscan, "get_address_txs", lambda address: records("txlist.json"))
+    monkeypatch.setattr(etherscan, "get_address_txs", lambda address, **_: records("txlist.json"))
     monkeypatch.setattr(
-        etherscan, "get_address_token_transfers", lambda address: records("tokentx.json")
+        etherscan, "get_address_token_transfers", lambda address, **_: records("tokentx.json")
     )
 
 
@@ -53,14 +54,14 @@ def test_address_history_summarizes_counts_dust_and_fan_out() -> None:
 
 
 def test_an_address_with_no_history_says_so(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(etherscan, "get_address_txs", lambda address: [])
-    monkeypatch.setattr(etherscan, "get_address_token_transfers", lambda address: [])
+    monkeypatch.setattr(etherscan, "get_address_txs", lambda address, **_: [])
+    monkeypatch.setattr(etherscan, "get_address_token_transfers", lambda address, **_: [])
     [finding] = run_tool(address_history.TOOL, address=A)
     assert "no transactions" in finding.summary
 
 
 def test_etherscan_failures_become_a_message_not_a_crash(monkeypatch: pytest.MonkeyPatch) -> None:
-    def fail(address: str) -> list[dict]:
+    def fail(address: str, **_: object) -> list[dict]:
         raise EtherscanError("rate limit")
 
     monkeypatch.setattr(etherscan, "get_address_txs", fail)
@@ -137,3 +138,12 @@ def test_transfer_lookup_by_counterparty_and_by_hash() -> None:
 def test_tool_arguments_are_validated() -> None:
     with pytest.raises(ValueError):
         run_tool(address_history.TOOL, address="not-an-address")
+
+
+def test_history_fakes_accept_pr01s_max_age(monkeypatch: pytest.MonkeyPatch) -> None:
+    # PR-01's score_address calls the client with max_age=...; the fakes must take it too.
+    assert etherscan.get_address_txs(A, max_age=3600) == records("txlist.json")
+    assert etherscan.get_address_token_transfers(A, max_age=3600) == records("tokentx.json")
+    use_fixture_history(monkeypatch)
+    assert etherscan.get_address_txs(A, max_age=3600) == records("txlist.json")
+    assert etherscan.get_address_token_transfers(A, max_age=3600) == records("tokentx.json")
