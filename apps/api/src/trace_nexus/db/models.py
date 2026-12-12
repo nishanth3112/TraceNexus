@@ -1,0 +1,98 @@
+import uuid
+from datetime import datetime
+from decimal import Decimal
+from typing import Any
+
+from sqlalchemy import (
+    BigInteger,
+    CheckConstraint,
+    DateTime,
+    Double,
+    ForeignKey,
+    Index,
+    Numeric,
+    SmallInteger,
+    String,
+    Text,
+    func,
+)
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+class Transaction(Base):
+    """One ETH, USDT or USDC transfer. Rows without an alert are pruned after the window."""
+
+    __tablename__ = "transactions"
+    __table_args__ = (
+        # Native ETH transfers have no log_index; NULLS NOT DISTINCT keeps them unique too.
+        Index(
+            "uq_transactions_tx_hash_log_index",
+            "tx_hash",
+            "log_index",
+            unique=True,
+            postgresql_nulls_not_distinct=True,
+        ),
+        Index("ix_transactions_block_time_id", "block_time", "id"),
+        Index("ix_transactions_from_address", "from_address"),
+        Index("ix_transactions_to_address", "to_address"),
+        CheckConstraint("token IN ('ETH', 'USDT', 'USDC')", name="ck_transactions_token"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    tx_hash: Mapped[str] = mapped_column(String(66))
+    log_index: Mapped[int | None]
+    block_number: Mapped[int] = mapped_column(BigInteger)
+    block_time: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    from_address: Mapped[str] = mapped_column(String(42))
+    to_address: Mapped[str] = mapped_column(String(42))
+    token: Mapped[str] = mapped_column(String(4))
+    value: Mapped[Decimal] = mapped_column(Numeric(78, 0))  # base units; uint256 fits
+    decimals: Mapped[int] = mapped_column(SmallInteger)
+    value_usd: Mapped[float | None] = mapped_column(Double)
+    ingested_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
+
+    alert: Mapped["Alert | None"] = relationship(back_populates="transaction")
+
+
+class Alert(Base):
+    """A transfer that touched a listed address (later also a high ML score). Kept forever."""
+
+    __tablename__ = "alerts"
+    __table_args__ = (
+        Index("ix_alerts_created_at_id", "created_at", "id"),
+        CheckConstraint(
+            "risk_band IS NULL OR risk_band IN ('low', 'medium', 'high')",
+            name="ck_alerts_risk_band",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    transaction_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("transactions.id"), unique=True)
+    address: Mapped[str] = mapped_column(String(42))  # the flagged side of the transfer
+    reasons: Mapped[list[str]] = mapped_column(ARRAY(String(32)))
+    risk_score: Mapped[float | None] = mapped_column(Double)  # null until PR-01 scoring
+    risk_band: Mapped[str | None] = mapped_column(String(8))
+    value_usd: Mapped[float | None] = mapped_column(Double)
+    list_hits: Mapped[list[dict[str, Any]]] = mapped_column(JSONB)  # ListHit dicts at alert time
+    address_risk: Mapped[dict[str, Any] | None] = mapped_column(JSONB)  # AddressRisk at alert time
+
+    transaction: Mapped[Transaction] = relationship(back_populates="alert")
+
+
+class IngestionState(Base):
+    """Where each source's ingestion resumes, and when it last ran."""
+
+    __tablename__ = "ingestion_state"
+
+    source: Mapped[str] = mapped_column(String(8), primary_key=True)  # eth, usdt, usdc
+    last_block: Mapped[int | None] = mapped_column(BigInteger)
+    last_run_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    last_error: Mapped[str | None] = mapped_column(Text)
