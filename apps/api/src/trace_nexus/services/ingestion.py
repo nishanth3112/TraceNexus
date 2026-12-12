@@ -192,7 +192,7 @@ def process_batch(db: Session, rows: list[Row], rng: random.Random) -> tuple[int
     ]
     db.add_all(alerts)
     db.flush()
-    _ml_scoring_hook(db, kept, alerts)
+    _ml_scoring_hook(db, kept, alerts)  # TODO(PR-01): no-op until score_address exists
     return len(inserted), len(alerts)
 
 

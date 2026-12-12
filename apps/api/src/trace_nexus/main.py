@@ -1,5 +1,6 @@
 import asyncio
 import contextlib
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
@@ -10,6 +11,10 @@ from trace_nexus.api.errors import install_error_handlers
 from trace_nexus.api.routes import alerts, dashboard, health, transactions
 from trace_nexus.config import settings
 from trace_nexus.services import ingestion
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+logging.getLogger("trace_nexus").setLevel(logging.INFO)  # even if a handler exists
+logging.getLogger("httpx").setLevel(logging.WARNING)  # its INFO lines carry the Etherscan key
 
 
 @asynccontextmanager
