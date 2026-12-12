@@ -542,8 +542,8 @@ calls can be logged against it):
 }
 ```
 
-`address_risk` is `null` when the address hasn't been scored (as on every alert until PR-01
-merges). The agents then report that no model score is available; they never estimate one.
+`address_risk` is `null` until ingestion scores the address. The agents then report that no
+model score is available; they never estimate one.
 
 ```python
 # trace_nexus/agents/chat.py
