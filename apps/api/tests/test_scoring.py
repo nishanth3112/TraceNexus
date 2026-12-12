@@ -80,6 +80,18 @@ def test_list_hit_is_attached_but_never_changes_the_score(model, history, monkey
     assert listed.score == clean.score and listed.top_factors == clean.top_factors
 
 
+def test_no_history_is_low_risk_not_a_model_guess(monkeypatch):
+    # The model never saw an empty history (training drops them) and guesses high on one.
+    monkeypatch.setattr(scoring.etherscan, "get_address_txs", lambda a, max_age=None: [])
+    monkeypatch.setattr(
+        scoring.etherscan, "get_address_token_transfers", lambda a, max_age=None: []
+    )
+    monkeypatch.setattr(scoring.labels, "screen", lambda address: [hit()])
+    risk = scoring.score_address(A)
+    assert risk.score == 0.0 and risk.band == RiskBand.LOW and risk.top_factors == []
+    assert risk.list_hits == [hit()]
+
+
 @pytest.mark.parametrize(
     ("score", "band"), [(0.1, RiskBand.LOW), (0.5, RiskBand.MEDIUM), (0.8, RiskBand.HIGH)]
 )

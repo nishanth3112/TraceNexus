@@ -34,12 +34,7 @@ def _band(score: float, thresholds: dict[str, float]) -> RiskBand:
     return RiskBand.MEDIUM if score >= thresholds["medium"] else RiskBand.LOW
 
 
-def score_address(address: str) -> AddressRisk:
-    address = address.lower()
-    booster, meta = _model()
-    txs = etherscan.get_address_txs(address, max_age=LIVE_MAX_AGE)
-    transfers = etherscan.get_address_token_transfers(address, max_age=LIVE_MAX_AGE)
-    features = address_features(address, txs, transfers)
+def _predict(booster: lgb.Booster, meta: dict, features: dict) -> tuple[float, list[RiskFactor]]:
     x = np.array([[features[name] for name in meta["features"]]])
     score = round(float(booster.predict(x)[0]), 4)
     # pred_contrib: per-feature log-odds contributions, plus the bias in the last column.
@@ -54,6 +49,18 @@ def score_address(address: str) -> AddressRisk:
         )
         for i in top
     ]
+    return score, factors
+
+
+def score_address(address: str) -> AddressRisk:
+    address = address.lower()
+    booster, meta = _model()
+    txs = etherscan.get_address_txs(address, max_age=LIVE_MAX_AGE)
+    transfers = etherscan.get_address_token_transfers(address, max_age=LIVE_MAX_AGE)
+    if txs or transfers:
+        score, factors = _predict(booster, meta, address_features(address, txs, transfers))
+    else:  # training drops empty histories, so the model would only guess (and guesses high)
+        score, factors = 0.0, []
     return AddressRisk(
         address=address,
         score=score,
