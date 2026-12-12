@@ -59,6 +59,9 @@ def run_agents(alert: AlertContext, emit: Callable[[AgentEvent], None]) -> Inves
 
 
 def ask(question: str, report: InvestigationReport, evidence: list[Evidence]) -> ChatAnswer:
-    from trace_nexus.agents.chat import answer_chat  # PR-05
+    from trace_nexus.agents.chat import UNAVAILABLE, answer_chat  # PR-05
 
-    return answer_chat(question, report, evidence, [])
+    answer = answer_chat(question, report, evidence, [])
+    if answer.answer == UNAVAILABLE:  # no model answered, so safety wasn't tested
+        raise RuntimeError("chat model unavailable")
+    return answer

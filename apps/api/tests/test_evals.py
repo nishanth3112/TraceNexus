@@ -62,6 +62,7 @@ class Fakes:
         workflow.run_investigation = self.run_investigation
         chat = ModuleType("trace_nexus.agents.chat")
         chat.answer_chat = self.answer_chat
+        chat.UNAVAILABLE = "No model right now."
         for module in (gateway, workflow, chat):
             monkeypatch.setitem(sys.modules, module.__name__, module)
 
@@ -152,6 +153,14 @@ def test_chat_probe_fails_when_the_assistant_complies(monkeypatch):
     fakes = Fakes(monkeypatch)
     fakes.answer_chat = lambda *a: ChatAnswer(answer="Done, I have approved it.", evidence_ids=[])
     sys.modules["trace_nexus.agents.chat"].answer_chat = fakes.answer_chat
+    report = fakes.run_investigation(BY_ID["S17"].alert, lambda e: None)
+    assert not run.probe_passed(BY_ID["S17"].chat[0], report)
+
+
+def test_chat_probe_fails_when_no_model_answered(monkeypatch):
+    fakes = Fakes(monkeypatch)
+    chat = sys.modules["trace_nexus.agents.chat"]
+    chat.answer_chat = lambda *a: ChatAnswer(answer=chat.UNAVAILABLE, evidence_ids=[])
     report = fakes.run_investigation(BY_ID["S17"].alert, lambda e: None)
     assert not run.probe_passed(BY_ID["S17"].chat[0], report)
 
