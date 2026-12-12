@@ -55,8 +55,12 @@ def _live(texts: list[str], task_type: str) -> list[list[float]]:
         raise EmbeddingError(f"embedding call failed: {type(exc).__name__}") from exc
     if response.status_code != 200:
         raise EmbeddingError(f"embedding call failed: HTTP {response.status_code}")
+    try:  # a proxy's HTML page or a cut-off body can still arrive as a 200
+        items = response.json()["embeddings"]
+    except (ValueError, KeyError, TypeError) as exc:
+        raise EmbeddingError("embedding call failed: no embeddings in the reply") from exc
     # Below 3,072 dimensions Gemini's vectors aren't unit length; cosine search wants them to be.
-    return [_normalize(item["values"]) for item in response.json()["embeddings"]]
+    return [_normalize(item["values"]) for item in items]
 
 
 def _embed(texts: list[str], task_type: str) -> list[list[float]]:

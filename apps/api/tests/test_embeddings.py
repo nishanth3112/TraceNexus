@@ -86,3 +86,13 @@ def test_live_errors_raise_without_the_body(live: Any, status: int) -> None:
         embed_query("x")
     assert "g-key" not in str(raised.value)
     assert str(status) in str(raised.value)
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [httpx.Response(200, text="<html>"), httpx.Response(200, json={"error": "no embeddings"})],
+)
+def test_a_200_reply_without_embeddings_raises(live: Any, reply: httpx.Response) -> None:
+    live(lambda request: reply)
+    with pytest.raises(EmbeddingError, match="no embeddings in the reply"):
+        embed_query("x")
