@@ -160,12 +160,15 @@ def _make_alert(transaction_id: Any, row: Row, hits: list[ListHit]) -> Alert:
 
 
 def _risk(address: str) -> AddressRisk | None:
-    """The address's ML risk, or None when Etherscan fails: the alert then stays unscored."""
+    """The address's ML risk, or None if scoring fails for any reason: the alert then stays
+    unscored. Anything raised here would roll back the tick and fail it again on every retry."""
     try:
         return scoring.score_address(address)
     except EtherscanError as exc:
         logger.warning("Could not score %s: %s", address, exc)
-        return None
+    except Exception:
+        logger.exception("Scoring %s failed", address)
+    return None
 
 
 def _set_risk(alert: Alert, risk: AddressRisk) -> None:

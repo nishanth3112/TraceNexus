@@ -204,6 +204,19 @@ def test_a_scoring_outage_leaves_alerts_unscored_but_kept(db: Session) -> None:
 
 
 @pytest.mark.usefixtures("listed")
+def test_a_scoring_bug_leaves_alerts_unscored_instead_of_stalling_ingestion(
+    db: Session, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def odd_record(address: str) -> AddressRisk:
+        raise KeyError("timeStamp")  # e.g. an Etherscan record missing a field
+
+    monkeypatch.setattr(scoring, "score_address", odd_record)
+    rows = [row(tx_hash="0xhit", to_address=SANCTIONED), row(tx_hash="0xbig", value_usd=20_000.0)]
+    assert ingestion.process_batch(db, rows, random.Random(1)) == (2, 1)
+    assert db.scalars(select(Alert)).one().risk_score is None
+
+
+@pytest.mark.usefixtures("listed")
 def test_process_batch_is_idempotent(db: Session) -> None:
     rows = [row(tx_hash="0xhit", to_address=SANCTIONED)]
     ingestion.process_batch(db, rows, random.Random(1))
