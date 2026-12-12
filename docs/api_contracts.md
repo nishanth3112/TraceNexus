@@ -176,7 +176,8 @@ PR-06 emits). `data` is a small JSON object:
   "type": "model_call",
   "agent": "behavioral",
   "message": "Qwen3 32B analysed 214 transfers",
-  "data": {"model": "qwen/qwen3-32b", "reason": "tool calls", "fallback": false, "cost_usd": 0.0004}
+  "data": {"model": "qwen/qwen3-32b", "reason": "tool calls", "fallback": false, "cost_usd": 0.0004,
+           "success": true}
 }
 ```
 
