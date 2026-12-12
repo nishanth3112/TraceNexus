@@ -88,7 +88,7 @@ export const SCRIPT: ScriptStep[] = [
     type: 'model_call',
     agent: 'decision_review',
     message: 'Gemini 2.5 Flash drafted the recommendation',
-    data: model('gemini-2.5-flash', 'task=decision: strongest reasoning', 0.012),
+    data: model('gemini-3.5-flash-lite', 'task=decision: strongest reasoning', 0.012),
   },
   {
     at: 9600,
