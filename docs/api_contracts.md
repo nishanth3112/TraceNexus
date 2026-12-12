@@ -199,8 +199,9 @@ PR-02 adds a real database query: 200 `{"status": "ok", "database": "ok"}`, or 5
 
 ### 4.2 Dashboard, transactions, alerts, address risk (PR-02)
 
-`GET /api/dashboard/summary` → 200. Counts cover the rolling ingestion window. An alert is open
-until its investigation is approved or rejected. `alerts_by_band` counts scored alerts only, so
+`GET /api/dashboard/summary` → 200. `transactions_ingested` covers the rolling ingestion window.
+Alert counts cover every open alert, however old, because alerts are kept permanently. An alert is
+open until its investigation is approved or rejected. `alerts_by_band` counts scored alerts only, so
 an unscored alert counts in `alerts_open` but in no band. `ingestion_mode` is `live` or `replay`.
 
 ```json
