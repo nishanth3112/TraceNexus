@@ -85,7 +85,7 @@ class AlertContext(BaseModel):
     address: str
     reasons: list[AlertReason]
     transaction: Transaction
-    address_risk: AddressRisk
+    address_risk: AddressRisk | None  # null until PR-01 scores the address
 
 
 class AgentEvent(BaseModel):

@@ -258,7 +258,8 @@ latest investigation, or are `null`.
 
 `GET /api/alerts/{id}` → 200: the Alert fields plus the full Transaction and AddressRisk.
 `address_risk` is `null` until the address is scored (same as `risk_score` and `risk_band`); the
-AddressRisk object itself and the `AlertContext` seam (section 5) are unchanged. 404 `not_found`.
+AddressRisk object itself is unchanged, and `AlertContext.address_risk` (section 5) is nullable the
+same way. 404 `not_found`.
 
 ```json
 {
@@ -535,6 +536,9 @@ calls can be logged against it):
   "address_risk": {"…": "AddressRisk, section 3"}
 }
 ```
+
+`address_risk` is `null` when the address hasn't been scored (as on every alert until PR-01
+merges). The agents then report that no model score is available; they never estimate one.
 
 ```python
 # trace_nexus/agents/chat.py
