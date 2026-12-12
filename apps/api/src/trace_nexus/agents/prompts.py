@@ -1,5 +1,7 @@
 """Rules every agent prompt starts with, and how untrusted text is fenced off as data."""
 
+import re
+
 RULES = (
     "You are part of a fraud investigation team reviewing Ethereum transfers. Agents recommend; "
     "human analysts decide, and you cannot change a case's status.\n"
@@ -10,6 +12,11 @@ RULES = (
 )
 
 
+_CLOSING_TAG = re.compile(r"</\s*data\s*>", re.IGNORECASE)
+
+
 def data_block(name: str, text: str) -> str:
-    """`text` fenced as data. A closing tag inside it is neutralized so it can't end the block."""
-    return f'<data name="{name}">\n{text.replace("</data>", "</ data>")}\n</data>'
+    """`text` fenced as data. A closing tag inside it, in any case or spacing, is neutralized so it
+    can't end the block."""
+    text = _CLOSING_TAG.sub("</ data>", text)
+    return f'<data name="{name}">\n{text}\n</data>'
