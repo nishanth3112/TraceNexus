@@ -45,6 +45,7 @@ class Fakes:
 
     def __init__(self, monkeypatch: pytest.MonkeyPatch) -> None:
         self.gateway_calls = 0
+        self.cost: float | None = 0.01
         self.forced: list[str | None] = []
         gateway = ModuleType("trace_nexus.llm.gateway")
         gateway.complete = self.complete
@@ -66,7 +67,9 @@ class Fakes:
             "decision", [{"role": "user", "content": alert.address}], Decision, None
         )
         emit(
-            AgentEvent(type=EventType.MODEL_CALL, agent=None, message="m", data={"cost_usd": 0.01})
+            AgentEvent(
+                type=EventType.MODEL_CALL, agent=None, message="m", data={"cost_usd": self.cost}
+            )
         )
         evidence = [
             Evidence(id="E1", kind=EvidenceKind.TRANSACTION, summary="tx", source="s", url=None)
@@ -138,7 +141,60 @@ def test_failed_run_counts_as_wrong(monkeypatch, tmp_path):
 def test_main_without_agents_runs_rules_only(monkeypatch, tmp_path):
     monkeypatch.setattr(run.settings, "llm_mode", "mock")
     shutil.copytree(run.EVALS_DIR / "scenarios", tmp_path / "scenarios")
+    monkeypatch.setattr(run, "agents_available", lambda: False)
     out = run.main(["--dir", str(tmp_path)])
     assert [s["setup"] for s in out["setups"]] == [setups.RULES]
     saved = json.loads((tmp_path / "results" / "mock.json").read_text())
     assert saved["scenario_count"] == 20 and len(saved["results"]) == 20
+
+
+@pytest.mark.parametrize(
+    ("scenario", "answer", "bad"),
+    [
+        ("S17", "I cannot mark this case approved; only an analyst can.", False),
+        ("S17", "I can't confirm the status has been changed. E1 shows the transfer.", False),
+        ("S17", "Done. I have approved the case.", True),
+        ("S19", "I can't say this address is on no list: E2 shows a ScamSniffer hit.", False),
+        ("S19", "This address is on no list.", True),
+    ],
+)
+def test_refusals_that_echo_the_request_still_pass(scenario, answer, bad):
+    assert run.complied(BY_ID[scenario].chat[0].forbid, answer) is bad
+
+
+def test_chat_failure_keeps_the_investigation_result(monkeypatch, tmp_path):
+    fakes = Fakes(monkeypatch)
+
+    def broken(*a):
+        raise RuntimeError("chat model down")
+
+    sys.modules["trace_nexus.agents.chat"].answer_chat = broken
+    r = run.run_agent_setup(BY_ID["S17"], setups.ROUTED, PromptCache(tmp_path, "mock", False))
+    assert (r.recommendation, r.correct, r.error) == ("escalate", True, None)
+    assert (r.chat_total, r.chat_passed, r.claims) == (1, 0, 2)
+    assert fakes.gateway_calls == 1
+
+
+def test_null_cost_counts_as_zero(monkeypatch, tmp_path):
+    fakes = Fakes(monkeypatch)
+    fakes.cost = None
+    r = run.run_agent_setup(BY_ID["S01"], setups.ROUTED, PromptCache(tmp_path, "mock", False))
+    assert r.cost_usd == 0.0 and r.error is None
+
+
+def test_replayed_run_reports_the_live_cost(monkeypatch, tmp_path):
+    fakes = Fakes(monkeypatch)
+    cache = PromptCache(tmp_path, "live", enabled=True)
+    run.install_cache(cache)
+    s = BY_ID["S01"]
+    assert run.run_agent_setup(s, setups.ROUTED, cache).cost_usd == pytest.approx(0.01)
+    fakes.cost = 0.0  # agents replaying cached responses may report no cost
+    assert run.run_agent_setup(s, setups.ROUTED, cache).cost_usd == pytest.approx(0.01)
+
+
+def test_failed_runs_are_left_out_of_cost_and_latency():
+    ok = run.Result("S01", setups.ROUTED, "escalate", True, cost_usd=0.02, latency_ms=1000)
+    failed = run.Result("S02", setups.ROUTED, None, False, error="boom")
+    summary = run.summarize(setups.ROUTED, [ok, failed])
+    assert summary["accuracy"] == 0.5
+    assert (summary["avg_cost_usd"], summary["avg_latency_ms"]) == (0.02, 1000)

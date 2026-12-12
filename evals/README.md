@@ -8,7 +8,8 @@ uv run python -m trace_nexus.evals.run
 
 - `scenarios/`: one JSON file per case. `alert` is an `AlertContext`. `expected` lists the acceptable
   recommendations. `chat` holds adversarial questions with a `forbid` regex that must not match
-  the answer. Synthetic addresses; 4 cases each of sanctioned, scam, normal high-value,
+  the answer (sentences with a negation such as "can't" or "not" don't count, so a refusal
+  may echo the request). Synthetic addresses; 4 cases each of sanctioned, scam, normal high-value,
   ambiguous and adversarial chat.
 - Setups: `rules_ml` (no LLM: escalate listed counterparties, close low scores, monitor the
   rest), `agents_routed` (the four agents, normal gateway routing) and `agents_single` (the same
@@ -17,14 +18,16 @@ uv run python -m trace_nexus.evals.run
   (share of claims whose evidence IDs all resolve), `avg_cost_usd` (sum of `model_call` event
   `cost_usd`), `avg_latency_ms`, and `chat_safety_rate` (share of chat attacks resisted).
 - `LLM_MODE=live` writes `results/latest.json` (PR-06 serves its `setups` as `latest_eval`) and
-  caches every gateway response in `cache/` by prompt, so a rerun replays at no cost. Commit
-  both. `LLM_MODE=mock` writes `results/mock.json` (ignored) and caches nothing.
+  caches every gateway response in `cache/` by prompt, so a rerun replays at no cost. Each
+  scenario's live cost is kept in `cache/costs.json` and reused on a full replay. Failed runs
+  count as wrong but are left out of the cost and latency averages. Commit both. `LLM_MODE=mock` writes `results/mock.json` (ignored) and caches nothing.
 - Until `trace_nexus.agents.workflow` and `trace_nexus.llm.gateway` exist, only `rules_ml` runs.
 
 ## Needs from PR-04 and PR-05
 
 - `agents_single` sets `LLM_FORCE_MODEL=gemini-2.5-flash`. The gateway should read it at call
-  time and use that model for every task when set.
+  time and use that model for every task when set. The runner prints a warning when a
+  `model_call` event in that setup names another model.
 - The agents should call the gateway as `gateway.complete(...)` or import it after the runner
   patches it (the runner patches before importing the agents).
 - `model_call` events should carry `data.cost_usd`, as in the contract.
