@@ -8,6 +8,8 @@ os.environ["DATABASE_URL"] = os.environ.get(
     "postgresql+psycopg://tracenexus:tracenexus@localhost:5432/tracenexus_test",
 )
 os.environ["LLM_MODE"] = "mock"
+os.environ["INGESTION_ENABLED"] = "false"
+os.environ["INGESTION_MODE"] = "live"
 os.environ["ETHERSCAN_API_KEY"] = "test-key"
 # Keep anything a test writes out of the repo's data/raw.
 os.environ["RAW_DATA_DIR"] = tempfile.mkdtemp(prefix="tracenexus-raw-")

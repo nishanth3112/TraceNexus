@@ -2,6 +2,7 @@
 alert on listed addresses, and prune unalerted transfers older than the 48-hour window.
 """
 
+import asyncio
 import logging
 import random
 from collections.abc import Callable, Iterable
@@ -17,6 +18,7 @@ from trace_nexus.clients import etherscan
 from trace_nexus.clients.etherscan import EtherscanError
 from trace_nexus.config import settings
 from trace_nexus.db.models import Alert, IngestionState, Transaction
+from trace_nexus.db.session import SessionLocal
 from trace_nexus.schemas.enums import AlertReason, ListName
 from trace_nexus.schemas.shared import ListHit
 from trace_nexus.services import screening
@@ -318,3 +320,30 @@ def run_tick(db: Session, rng: random.Random | None = None) -> TickResult:
     result.pruned = prune(db, prune_anchor(db))
     db.commit()
     return result
+
+
+# --- Running inside the API container ---------------------------------------------------------
+
+LOCK_ID = 7_302_002  # Postgres advisory lock: one ingestion tick at a time across processes
+
+
+def run_locked_tick(session_factory: Callable[[], Session]) -> TickResult | None:
+    """Run one tick unless another worker or container holds the lock (then return None).
+    The transaction-level lock is released when run_tick commits."""
+    with session_factory() as db:
+        if not db.scalar(select(func.pg_try_advisory_xact_lock(LOCK_ID))):
+            return None
+        return run_tick(db)
+
+
+async def run_forever(interval: float = 60.0) -> None:
+    """The API's background loop: a tick every `interval` seconds, in a worker thread
+    because ingestion is sync. A failed tick is logged and the loop carries on."""
+    while True:
+        try:
+            result = await asyncio.to_thread(run_locked_tick, SessionLocal)
+            if result is not None:
+                logger.info("Ingestion tick: %s", result)
+        except Exception:
+            logger.exception("Ingestion tick failed")
+        await asyncio.sleep(interval)

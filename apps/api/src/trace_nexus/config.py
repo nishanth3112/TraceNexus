@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     app_secret: str = ""
     cors_origins: str = ""
     llm_mode: Literal["mock", "live"] = "mock"
+    ingestion_enabled: bool = True  # the every-minute background loop; off in tests
     # replay: Etherscan responses come only from the disk cache in raw_data_dir/etherscan.
     ingestion_mode: Literal["live", "replay"] = "live"
     raw_data_dir: Path = Path("data/raw")
