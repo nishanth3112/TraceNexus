@@ -15,6 +15,7 @@ from datetime import UTC, datetime
 from importlib.util import find_spec
 from pathlib import Path
 from time import perf_counter
+from uuid import uuid4
 
 from pydantic import BaseModel
 
@@ -105,7 +106,10 @@ def run_agent_setup(s: Scenario, setup: str, cache: PromptCache) -> Result:
     start = perf_counter()
     with setups.setup_env(setup):
         try:
-            report = setups.run_agents(s.alert, events.append)
+            # A fresh investigation id per run: the gateway's 12-call budget counts
+            # agent_executions rows by id, so reruns and the second setup would run out.
+            alert = s.alert.model_copy(update={"investigation_id": uuid4()})
+            report = setups.run_agents(alert, events.append)
         except Exception as exc:  # a failed run counts as wrong, and the run goes on
             return Result(s.id, setup, None, False, chat_total=len(s.chat), error=repr(exc)[:300])
         latency = (perf_counter() - start) * 1000 - cache.wall_ms + cache.llm_ms

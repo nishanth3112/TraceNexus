@@ -22,6 +22,9 @@ uv run python -m trace_nexus.evals.run
   scenario's live cost is kept in `cache/costs.json` and reused on a full replay. Failed runs
   count as wrong but are left out of the cost and latency averages. Commit both. `LLM_MODE=mock` writes `results/mock.json` (ignored) and caches nothing.
 - Until `trace_nexus.agents.workflow` and `trace_nexus.llm.gateway` exist, only `rules_ml` runs.
+- The agent setups need the database with migrations applied (`alembic upgrade head`): the gateway
+  logs to `agent_executions` and the workflow builds `model_call` events from those rows. Each run
+  gets a fresh `investigation_id`, so every run has its own 12-call budget.
 
 ## Limitations
 

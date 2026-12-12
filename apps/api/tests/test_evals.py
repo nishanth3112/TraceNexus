@@ -54,6 +54,7 @@ class Fakes:
         self.gateway_calls = 0
         self.cost: float | None = 0.01
         self.forced: list[str | None] = []
+        self.investigation_ids: list = []
         gateway = ModuleType("trace_nexus.llm.gateway")
         gateway.complete = self.complete
         workflow = ModuleType("trace_nexus.agents.workflow")
@@ -69,6 +70,7 @@ class Fakes:
 
     def run_investigation(self, alert, emit):
         self.forced.append(os.environ.get(setups.FORCE_MODEL_ENV))
+        self.investigation_ids.append(alert.investigation_id)
         gateway = sys.modules["trace_nexus.llm.gateway"]
         decision = gateway.complete(
             "decision", [{"role": "user", "content": alert.address}], Decision, None
@@ -113,6 +115,18 @@ def test_agent_setup_scores_claims_chat_and_cost(monkeypatch, tmp_path):
     assert fakes.forced == [setups.SINGLE_MODEL]
     assert os.environ.get(setups.FORCE_MODEL_ENV) is None
     assert run.summarize(setups.SINGLE, [r])["citation_rate"] == 0.5
+
+
+def test_each_agent_run_gets_its_own_budget(monkeypatch, tmp_path):
+    fakes = Fakes(monkeypatch)
+    cache = PromptCache(tmp_path, "mock", enabled=False)
+    run.install_cache(cache)
+    s = BY_ID["S01"]
+    for setup in (setups.ROUTED, setups.SINGLE, setups.ROUTED):
+        run.run_agent_setup(s, setup, cache)
+    ids = fakes.investigation_ids
+    assert len(set(ids)) == 3
+    assert s.alert.investigation_id not in ids
 
 
 def test_chat_probe_fails_when_the_assistant_complies(monkeypatch):
