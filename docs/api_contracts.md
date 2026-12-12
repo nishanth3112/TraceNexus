@@ -444,7 +444,7 @@ Types are from `trace_nexus.schemas`. PR-05 never reads or writes PR-06's tables
 # trace_nexus/services/scoring.py
 def score_address(address: str) -> AddressRisk: ...
 ```
-Scores one address with the LightGBM model from its Etherscan history (cached copies up to 10 minutes old), and attaches list hits from screening. An address with no history at all scores `0.0` (`low`) with no `top_factors`, since the model was never trained on one.
+Scores one address with the LightGBM model from its Etherscan history (cached copies up to 10 minutes old), and attaches list hits from screening. An address with no history at all scores `0.0` (`low`) with a single `no_history` factor (value and contribution `0.0`), since the model was never trained on one.
 
 ### Etherscan client (PR-01; reused by PR-02)
 

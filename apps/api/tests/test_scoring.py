@@ -88,7 +88,9 @@ def test_no_history_is_low_risk_not_a_model_guess(monkeypatch):
     )
     monkeypatch.setattr(scoring.labels, "screen", lambda address: [hit()])
     risk = scoring.score_address(A)
-    assert risk.score == 0.0 and risk.band == RiskBand.LOW and risk.top_factors == []
+    assert risk.score == 0.0 and risk.band == RiskBand.LOW
+    [factor] = risk.top_factors  # says why it is low, rather than a silent score
+    assert factor.feature == "no_history" and factor.contribution == 0.0
     assert risk.list_hits == [hit()]
 
 

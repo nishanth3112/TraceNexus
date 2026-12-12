@@ -20,6 +20,12 @@ ARTIFACTS = Path(__file__).parent.parent / "artifacts"
 THRESHOLDS = {"medium": 0.5, "high": 0.8}
 LIVE_MAX_AGE = 600  # seconds; older cached history is refetched
 TOP_FACTORS = 5
+NO_HISTORY = RiskFactor(
+    feature="no_history",
+    value=0.0,
+    contribution=0.0,
+    description="No on-chain history yet, so there is no behaviour to score",
+)
 
 
 @cache
@@ -60,7 +66,7 @@ def score_address(address: str) -> AddressRisk:
     if txs or transfers:
         score, factors = _predict(booster, meta, address_features(address, txs, transfers))
     else:  # training drops empty histories, so the model would only guess (and guesses high)
-        score, factors = 0.0, []
+        score, factors = 0.0, [NO_HISTORY]
     return AddressRisk(
         address=address,
         score=score,
