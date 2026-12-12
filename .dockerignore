@@ -1,0 +1,10 @@
+# Only the API, its lock file and the knowledge base go into the image.
+*
+!pyproject.toml
+!uv.lock
+!.python-version
+!apps/api/
+!data/knowledge/
+apps/api/tests/
+**/__pycache__/
+**/.pytest_cache/
