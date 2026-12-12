@@ -31,6 +31,7 @@ file must match field for field; change both in the same PR.
 | 401 | `invalid_credentials` | Login with a wrong username or password |
 | 403 | `forbidden` | A viewer calls an analyst-only endpoint |
 | 404 | `not_found` | Unknown id or address |
+| 405 | `method_not_allowed` | The path exists but not for this HTTP method |
 | 409 | `invalid_state` | The action isn't allowed in the investigation's current status |
 | 422 | `validation_error` | Bad body, query parameter or address format |
 | 500 | `internal_error` | Anything unexpected; the message never includes secrets or stack traces |

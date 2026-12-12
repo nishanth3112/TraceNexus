@@ -13,6 +13,7 @@ CODES_BY_STATUS = {
     401: "unauthorized",
     403: "forbidden",
     404: "not_found",
+    405: "method_not_allowed",
     409: "invalid_state",
     422: "validation_error",
 }

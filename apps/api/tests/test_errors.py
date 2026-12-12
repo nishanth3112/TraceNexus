@@ -53,3 +53,9 @@ def test_unexpected_errors_hide_details() -> None:
     assert response.json() == {
         "error": {"code": "internal_error", "message": "Internal server error"}
     }
+
+
+def test_wrong_method_is_method_not_allowed() -> None:
+    response = client.post("/items")
+    assert response.status_code == 405
+    assert response.json()["error"]["code"] == "method_not_allowed"
