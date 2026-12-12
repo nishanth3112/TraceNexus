@@ -199,7 +199,8 @@ PR-02 adds a real database query: 200 `{"status": "ok", "database": "ok"}`, or 5
 ### 4.2 Dashboard, transactions, alerts, address risk (PR-02)
 
 `GET /api/dashboard/summary` → 200. Counts cover the rolling ingestion window. An alert is open
-until its investigation is approved or rejected. `ingestion_mode` is `live` or `replay`.
+until its investigation is approved or rejected. `alerts_by_band` counts scored alerts only, so
+an unscored alert counts in `alerts_open` but in no band. `ingestion_mode` is `live` or `replay`.
 
 ```json
 {
@@ -254,7 +255,8 @@ latest investigation, or are `null`.
 `{"items": [Alert, ...], "next_cursor": null}`. Newest first; filters optional.
 
 `GET /api/alerts/{id}` → 200: the Alert fields plus the full Transaction and AddressRisk.
-404 `not_found`.
+`address_risk` is `null` until the address is scored (same as `risk_score` and `risk_band`); the
+AddressRisk object itself and the `AlertContext` seam (section 5) are unchanged. 404 `not_found`.
 
 ```json
 {
