@@ -52,3 +52,10 @@ def test_counts(client: TestClient, db: Session, monkeypatch: pytest.MonkeyPatch
 def test_reports_replay_mode(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(dashboard.settings, "ingestion_mode", "replay")
     assert client.get("/api/dashboard/summary").json()["ingestion_mode"] == "replay"
+
+
+def test_last_ingested_at_has_whole_seconds(client: TestClient, db: Session) -> None:
+    db.add(IngestionState(source="eth", last_run_at=datetime(2026, 12, 12, 11, 59, 1, 654321,
+                                                             tzinfo=UTC)))  # fmt: skip
+    db.flush()
+    assert client.get("/api/dashboard/summary").json()["last_ingested_at"] == "2026-12-12T11:59:01Z"

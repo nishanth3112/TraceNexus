@@ -123,3 +123,9 @@ def test_unknown_alert_is_404(client: TestClient) -> None:
     response = client.get("/api/alerts/0d7a5b1e-8c3f-4e2a-9b6d-5f4e3c2b1a09")
     assert response.status_code == 404
     assert response.json()["error"]["code"] == "not_found"
+
+
+def test_server_set_timestamps_have_whole_seconds_and_z(client: TestClient, db: Session) -> None:
+    add_alert(db, 9, ["scam_counterparty"], created_at=None)  # database default: now()
+    created_at = client.get("/api/alerts").json()["items"][0]["created_at"]
+    assert created_at.endswith("Z") and "." not in created_at

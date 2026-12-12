@@ -31,6 +31,6 @@ def summary(db: Session) -> DashboardSummary:
         alerts_by_reason={r: n or 0 for r, n in by_reason.items()},
         alerts_by_band={band: band_counts.get(band.value, 0) for band in RiskBand},
         investigations_by_status=dict.fromkeys(InvestigationStatus, 0),  # PR-06
-        last_ingested_at=last_run.astimezone(UTC) if last_run else None,
+        last_ingested_at=last_run.astimezone(UTC).replace(microsecond=0) if last_run else None,
         ingestion_mode=settings.ingestion_mode,
     )

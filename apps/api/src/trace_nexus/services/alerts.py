@@ -18,7 +18,7 @@ from trace_nexus.services.transactions import to_schema as transaction_schema
 def to_schema(alert: Alert) -> api.Alert:
     return api.Alert(
         id=alert.id,
-        created_at=alert.created_at.astimezone(UTC),
+        created_at=alert.created_at.astimezone(UTC).replace(microsecond=0),
         transaction_id=alert.transaction_id,
         tx_hash=alert.transaction.tx_hash,
         address=alert.address,
