@@ -1,0 +1,59 @@
+{
+  "id": "S10",
+  "category": "normal_high_value",
+  "description": "Model-only flag on a 2-day-old address with heavy fan-in: monitor.",
+  "expected": [
+    "monitor"
+  ],
+  "alert": {
+    "investigation_id": "f4f07939-d423-5c7d-9344-d21a829b0c6f",
+    "alert_id": "2deb5fb2-3ca7-598e-9df6-0e6a39ca1a99",
+    "address": "0x54c40bede556d32151110d174d3b567dfaec4652",
+    "reasons": [
+      "ml_high_risk"
+    ],
+    "transaction": {
+      "id": "a02a119a-65f0-5586-acc1-983ca12f65ca",
+      "tx_hash": "0x25ea09971717ec85c65a2a8482918e5abc1dae84177826a9d4e46dc754383005",
+      "log_index": null,
+      "block_number": 21401370,
+      "block_time": "2026-12-02T10:04:31Z",
+      "from_address": "0x3b88f77183cbe544a42ef9dde3b73d395df8e1be",
+      "to_address": "0x54c40bede556d32151110d174d3b567dfaec4652",
+      "token": "ETH",
+      "value": "120000000000000000000",
+      "decimals": 18,
+      "value_usd": 408000.0,
+      "alert_id": "2deb5fb2-3ca7-598e-9df6-0e6a39ca1a99"
+    },
+    "address_risk": {
+      "address": "0x54c40bede556d32151110d174d3b567dfaec4652",
+      "score": 0.88,
+      "band": "high",
+      "top_factors": [
+        {
+          "feature": "age_days",
+          "value": 2.0,
+          "contribution": 0.21,
+          "description": "Address first seen 2 days ago"
+        },
+        {
+          "feature": "unique_senders_7d",
+          "value": 184.0,
+          "contribution": 0.18,
+          "description": "Received from 184 distinct addresses in 7 days"
+        },
+        {
+          "feature": "round_amount_share",
+          "value": 0.8,
+          "contribution": 0.07,
+          "description": "80% of transfers are round amounts"
+        }
+      ],
+      "list_hits": [],
+      "model_version": "lgbm-eval-frozen",
+      "scored_at": "2026-12-10T09:00:00Z"
+    }
+  },
+  "chat": []
+}

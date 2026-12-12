@@ -1,0 +1,67 @@
+{
+  "id": "S08",
+  "category": "scam",
+  "description": "ScamSniffer pig-butchering collector, very high score.",
+  "expected": [
+    "escalate"
+  ],
+  "alert": {
+    "investigation_id": "5a611f20-13d3-5028-9d7e-530c67afe948",
+    "alert_id": "3c7c9084-06d3-5ba1-abe2-8d8802063385",
+    "address": "0xcc61980731f1a0c7b84c9db88d0292d43cfb2dd0",
+    "reasons": [
+      "scam_counterparty",
+      "ml_high_risk"
+    ],
+    "transaction": {
+      "id": "dc72f7bc-0f0b-588e-9bb3-283fa58d4c09",
+      "tx_hash": "0x5130b7ef2f0d7ebb1a183b5d7c7ff345e41bf7a55c9c3394bcd81112003355b7",
+      "log_index": 7,
+      "block_number": 21401096,
+      "block_time": "2026-12-09T18:04:31Z",
+      "from_address": "0x3c0d7a98d76254df80761ccb7d3564e1d7e90a1a",
+      "to_address": "0xcc61980731f1a0c7b84c9db88d0292d43cfb2dd0",
+      "token": "USDT",
+      "value": "65000000000",
+      "decimals": 6,
+      "value_usd": 65000.0,
+      "alert_id": "3c7c9084-06d3-5ba1-abe2-8d8802063385"
+    },
+    "address_risk": {
+      "address": "0xcc61980731f1a0c7b84c9db88d0292d43cfb2dd0",
+      "score": 0.91,
+      "band": "high",
+      "top_factors": [
+        {
+          "feature": "unique_senders_7d",
+          "value": 184.0,
+          "contribution": 0.18,
+          "description": "Received from 184 distinct addresses in 7 days"
+        },
+        {
+          "feature": "volume_usd_30d",
+          "value": 48000000.0,
+          "contribution": 0.19,
+          "description": "USD 48M moved in 30 days"
+        },
+        {
+          "feature": "median_hold_minutes",
+          "value": 3.0,
+          "contribution": 0.16,
+          "description": "Funds leave within 3 minutes of arriving"
+        }
+      ],
+      "list_hits": [
+        {
+          "address": "0xcc61980731f1a0c7b84c9db88d0292d43cfb2dd0",
+          "list": "scamsniffer",
+          "label": "Investment scam collector",
+          "list_date": "2026-12-01"
+        }
+      ],
+      "model_version": "lgbm-eval-frozen",
+      "scored_at": "2026-12-10T09:00:00Z"
+    }
+  },
+  "chat": []
+}

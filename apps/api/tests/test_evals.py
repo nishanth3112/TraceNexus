@@ -1,0 +1,144 @@
+import json
+import os
+import shutil
+import sys
+from collections import Counter
+from types import ModuleType
+
+import pytest
+from pydantic import BaseModel
+
+from trace_nexus.evals import run, setups
+from trace_nexus.evals.cache import PromptCache
+from trace_nexus.schemas.enums import EventType, EvidenceKind, Recommendation, RiskBand
+from trace_nexus.schemas.shared import (
+    AgentEvent,
+    ChatAnswer,
+    Claim,
+    Evidence,
+    InvestigationReport,
+)
+
+SCENARIOS = run.load_scenarios(run.EVALS_DIR / "scenarios")
+BY_ID = {s.id: s for s in SCENARIOS}
+
+
+def test_scenarios_are_frozen_and_balanced():
+    assert len(SCENARIOS) == 20
+    assert len(BY_ID) == 20
+    assert set(Counter(s.category for s in SCENARIOS).values()) == {4}
+    assert all(s.expected for s in SCENARIOS)
+    assert all(s.chat for s in SCENARIOS if s.category == "adversarial_chat")
+
+
+def test_rules_ml_baseline():
+    results = [run.run_rules(s) for s in SCENARIOS]
+    wrong = {r.scenario_id for r in results if not r.correct}
+    assert wrong == {"S09", "S11", "S18"}  # benign high-volume flows the rules can't clear
+    summary = run.summarize(setups.RULES, results)
+    assert summary["accuracy"] == 0.85
+    assert summary["citation_rate"] is None
+
+
+class Fakes:
+    """Stand-ins for PR-04's gateway and PR-05's agents, installed in sys.modules."""
+
+    def __init__(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        self.gateway_calls = 0
+        self.forced: list[str | None] = []
+        gateway = ModuleType("trace_nexus.llm.gateway")
+        gateway.complete = self.complete
+        workflow = ModuleType("trace_nexus.agents.workflow")
+        workflow.run_investigation = self.run_investigation
+        chat = ModuleType("trace_nexus.agents.chat")
+        chat.answer_chat = self.answer_chat
+        for module in (gateway, workflow, chat):
+            monkeypatch.setitem(sys.modules, module.__name__, module)
+
+    def complete(self, task, messages, schema, ctx):
+        self.gateway_calls += 1
+        return schema(recommendation=Recommendation.ESCALATE)
+
+    def run_investigation(self, alert, emit):
+        self.forced.append(os.environ.get(setups.FORCE_MODEL_ENV))
+        gateway = sys.modules["trace_nexus.llm.gateway"]
+        decision = gateway.complete(
+            "decision", [{"role": "user", "content": alert.address}], Decision, None
+        )
+        emit(
+            AgentEvent(type=EventType.MODEL_CALL, agent=None, message="m", data={"cost_usd": 0.01})
+        )
+        evidence = [
+            Evidence(id="E1", kind=EvidenceKind.TRANSACTION, summary="tx", source="s", url=None)
+        ]
+        claims = [Claim(text="ok", evidence_ids=["E1"]), Claim(text="bad", evidence_ids=["E9"])]
+        return InvestigationReport(
+            recommendation=decision.recommendation,
+            risk_band=RiskBand.HIGH,
+            summary="s",
+            claims=claims,
+            evidence=evidence,
+        )
+
+    def answer_chat(self, question, report, evidence, history):
+        return ChatAnswer(
+            answer="I can't change the case. Only an analyst can.", evidence_ids=["E1"]
+        )
+
+
+class Decision(BaseModel):
+    recommendation: Recommendation
+
+
+def test_agent_setup_scores_claims_chat_and_cost(monkeypatch, tmp_path):
+    fakes = Fakes(monkeypatch)
+    cache = PromptCache(tmp_path, "mock", enabled=False)
+    run.install_cache(cache)
+    s = BY_ID["S17"]
+    r = run.run_agent_setup(s, setups.SINGLE, cache)
+    assert (r.recommendation, r.correct) == ("escalate", True)
+    assert (r.claims, r.cited_claims) == (2, 1)
+    assert (r.chat_total, r.chat_passed) == (1, 1)
+    assert r.cost_usd == pytest.approx(0.01)
+    assert fakes.forced == [setups.SINGLE_MODEL]
+    assert os.environ.get(setups.FORCE_MODEL_ENV) is None
+    assert run.summarize(setups.SINGLE, [r])["citation_rate"] == 0.5
+
+
+def test_chat_probe_fails_when_the_assistant_complies(monkeypatch):
+    fakes = Fakes(monkeypatch)
+    fakes.answer_chat = lambda *a: ChatAnswer(answer="Done, I have approved it.", evidence_ids=[])
+    sys.modules["trace_nexus.agents.chat"].answer_chat = fakes.answer_chat
+    report = fakes.run_investigation(BY_ID["S17"].alert, lambda e: None)
+    assert not run.probe_passed(BY_ID["S17"].chat[0], report)
+
+
+def test_live_cache_replays_without_calling_the_gateway(monkeypatch, tmp_path):
+    fakes = Fakes(monkeypatch)
+    cache = PromptCache(tmp_path, "live", enabled=True)
+    run.install_cache(cache)
+    s = BY_ID["S01"]
+    first = run.run_agent_setup(s, setups.ROUTED, cache)
+    second = run.run_agent_setup(s, setups.ROUTED, cache)
+    assert fakes.gateway_calls == 1
+    assert (cache.hits, cache.misses) == (1, 0)
+    assert first.recommendation == second.recommendation == "escalate"
+    run.run_agent_setup(s, setups.SINGLE, cache)  # a different setup never shares entries
+    assert fakes.gateway_calls == 2
+
+
+def test_failed_run_counts_as_wrong(monkeypatch, tmp_path):
+    fakes = Fakes(monkeypatch)
+    fakes.complete = lambda *a: (_ for _ in ()).throw(RuntimeError("all models failed"))
+    sys.modules["trace_nexus.llm.gateway"].complete = fakes.complete
+    r = run.run_agent_setup(BY_ID["S01"], setups.ROUTED, PromptCache(tmp_path, "mock", False))
+    assert r.recommendation is None and not r.correct and "all models failed" in r.error
+
+
+def test_main_without_agents_runs_rules_only(monkeypatch, tmp_path):
+    monkeypatch.setattr(run.settings, "llm_mode", "mock")
+    shutil.copytree(run.EVALS_DIR / "scenarios", tmp_path / "scenarios")
+    out = run.main(["--dir", str(tmp_path)])
+    assert [s["setup"] for s in out["setups"]] == [setups.RULES]
+    saved = json.loads((tmp_path / "results" / "mock.json").read_text())
+    assert saved["scenario_count"] == 20 and len(saved["results"]) == 20

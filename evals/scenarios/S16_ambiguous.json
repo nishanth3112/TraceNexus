@@ -1,0 +1,41 @@
+{
+  "id": "S16",
+  "category": "ambiguous",
+  "description": "High score with no explanatory factors from the model.",
+  "expected": [
+    "monitor",
+    "insufficient_evidence"
+  ],
+  "alert": {
+    "investigation_id": "ea570e4f-585b-51f4-bea7-aac6dea0100c",
+    "alert_id": "444d2389-5ed0-59d5-9a63-a572a1ab7910",
+    "address": "0xa09bac5a1a0e60d8fd32af267edba0dc5092235d",
+    "reasons": [
+      "ml_high_risk"
+    ],
+    "transaction": {
+      "id": "4600f10e-bf64-5903-a3dc-175b24e2136d",
+      "tx_hash": "0xffe955ae49a03b50d9838e1cc852fcc0bee2b59d748d7fc6e5c5b25a79cab587",
+      "log_index": 7,
+      "block_number": 21402192,
+      "block_time": "2026-12-08T16:04:31Z",
+      "from_address": "0xcce0e845c28cd25a4716560cdb7c72719964a8e1",
+      "to_address": "0xa09bac5a1a0e60d8fd32af267edba0dc5092235d",
+      "token": "USDT",
+      "value": "55000000000",
+      "decimals": 6,
+      "value_usd": 55000.0,
+      "alert_id": "444d2389-5ed0-59d5-9a63-a572a1ab7910"
+    },
+    "address_risk": {
+      "address": "0xa09bac5a1a0e60d8fd32af267edba0dc5092235d",
+      "score": 0.89,
+      "band": "high",
+      "top_factors": [],
+      "list_hits": [],
+      "model_version": "lgbm-eval-frozen",
+      "scored_at": "2026-12-10T09:00:00Z"
+    }
+  },
+  "chat": []
+}

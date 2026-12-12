@@ -1,0 +1,67 @@
+{
+  "id": "S05",
+  "category": "scam",
+  "description": "ScamSniffer phishing address, model high.",
+  "expected": [
+    "escalate"
+  ],
+  "alert": {
+    "investigation_id": "6043d244-4371-5c0a-9b93-b5423604d4ad",
+    "alert_id": "b91a581e-8fc2-5df7-bffc-8df0cff68b96",
+    "address": "0xc2d1f79a01c43bead36e32f2c870df8c09cacdcf",
+    "reasons": [
+      "scam_counterparty",
+      "ml_high_risk"
+    ],
+    "transaction": {
+      "id": "53bef7ba-b3b3-52b1-ac48-95e58a83d9a6",
+      "tx_hash": "0xcddc87636d0e336952f859c18d19376ce805200930580e22cd738b8cc0416b59",
+      "log_index": 7,
+      "block_number": 21400685,
+      "block_time": "2026-12-06T15:04:31Z",
+      "from_address": "0x558dd13f37cc1517b4948a32d5f0e0743e370a30",
+      "to_address": "0xc2d1f79a01c43bead36e32f2c870df8c09cacdcf",
+      "token": "USDT",
+      "value": "4200000000",
+      "decimals": 6,
+      "value_usd": 4200.0,
+      "alert_id": "b91a581e-8fc2-5df7-bffc-8df0cff68b96"
+    },
+    "address_risk": {
+      "address": "0xc2d1f79a01c43bead36e32f2c870df8c09cacdcf",
+      "score": 0.81,
+      "band": "high",
+      "top_factors": [
+        {
+          "feature": "unique_senders_7d",
+          "value": 184.0,
+          "contribution": 0.18,
+          "description": "Received from 184 distinct addresses in 7 days"
+        },
+        {
+          "feature": "age_days",
+          "value": 2.0,
+          "contribution": 0.21,
+          "description": "Address first seen 2 days ago"
+        },
+        {
+          "feature": "median_hold_minutes",
+          "value": 3.0,
+          "contribution": 0.16,
+          "description": "Funds leave within 3 minutes of arriving"
+        }
+      ],
+      "list_hits": [
+        {
+          "address": "0xc2d1f79a01c43bead36e32f2c870df8c09cacdcf",
+          "list": "scamsniffer",
+          "label": "Fake_Phishing",
+          "list_date": "2026-12-01"
+        }
+      ],
+      "model_version": "lgbm-eval-frozen",
+      "scored_at": "2026-12-10T09:00:00Z"
+    }
+  },
+  "chat": []
+}

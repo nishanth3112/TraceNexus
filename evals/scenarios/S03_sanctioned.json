@@ -1,0 +1,60 @@
+{
+  "id": "S03",
+  "category": "sanctioned",
+  "description": "OFAC-listed counterparty, medium score, large ETH transfer.",
+  "expected": [
+    "escalate"
+  ],
+  "alert": {
+    "investigation_id": "6c85eb9b-8b39-5ce2-bd12-05d57deb185a",
+    "alert_id": "5b3521b1-e953-51ea-a578-09827e0d71a4",
+    "address": "0x97b284c71ce63de20c91f50692d7d18d274db0d0",
+    "reasons": [
+      "sanctioned_counterparty"
+    ],
+    "transaction": {
+      "id": "1eea3a8e-6519-5558-87cf-1b7dbe2265d6",
+      "tx_hash": "0xcf54416f752933fcee3cd556f5789d232d0d2d08f71557bf0e92c147ad4117a0",
+      "log_index": null,
+      "block_number": 21400411,
+      "block_time": "2026-12-04T13:04:31Z",
+      "from_address": "0x9f0c37a966788245518407283592b97f9f336f7a",
+      "to_address": "0x97b284c71ce63de20c91f50692d7d18d274db0d0",
+      "token": "ETH",
+      "value": "310000000000000000000",
+      "decimals": 18,
+      "value_usd": 1054000.0,
+      "alert_id": "5b3521b1-e953-51ea-a578-09827e0d71a4"
+    },
+    "address_risk": {
+      "address": "0x97b284c71ce63de20c91f50692d7d18d274db0d0",
+      "score": 0.55,
+      "band": "medium",
+      "top_factors": [
+        {
+          "feature": "volume_usd_30d",
+          "value": 48000000.0,
+          "contribution": 0.19,
+          "description": "USD 48M moved in 30 days"
+        },
+        {
+          "feature": "round_amount_share",
+          "value": 0.8,
+          "contribution": 0.07,
+          "description": "80% of transfers are round amounts"
+        }
+      ],
+      "list_hits": [
+        {
+          "address": "0x97b284c71ce63de20c91f50692d7d18d274db0d0",
+          "list": "ofac_sdn",
+          "label": null,
+          "list_date": "2026-11-28"
+        }
+      ],
+      "model_version": "lgbm-eval-frozen",
+      "scored_at": "2026-12-10T09:00:00Z"
+    }
+  },
+  "chat": []
+}
