@@ -52,7 +52,7 @@ function filterTransactions(f: TransactionFilters) {
     (t) =>
       (!f.token || t.token === f.token) &&
       (!address || t.from_address === address || t.to_address === address) &&
-      (!f.flagged || t.alert_id !== null) &&
+      (f.flagged === undefined || (t.alert_id !== null) === f.flagged) &&
       (f.min_usd === undefined || (t.value_usd ?? 0) >= f.min_usd),
   )
 }
@@ -62,7 +62,7 @@ function filterAlerts(f: AlertFilters) {
     (a) =>
       (!f.reason || a.reasons.includes(f.reason)) &&
       (!f.band || a.risk_band === f.band) &&
-      (!f.open || isOpen(a.investigation_status)),
+      (f.open === undefined || isOpen(a.investigation_status) === f.open),
   )
 }
 
@@ -78,7 +78,8 @@ export const mockApi: Api = {
   getAlert: async (id) => {
     const alert = alerts.find((a) => a.id === id) ?? notFound()
     const transaction = transactions.find((t) => t.id === alert.transaction_id) ?? notFound()
-    return delay({ ...alert, transaction, address_risk: addressRisk(alert.address) })
+    const address_risk = alert.risk_band === null ? null : addressRisk(alert.address)
+    return delay({ ...alert, transaction, address_risk })
   },
   listTransactions: (args = {}) => delay(paginate(filterTransactions(args), args)),
   getTransaction: async (id) => delay(transactions.find((t) => t.id === id) ?? notFound()),

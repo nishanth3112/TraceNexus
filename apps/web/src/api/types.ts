@@ -59,8 +59,8 @@ export interface Alert {
   tx_hash: string
   address: string
   reasons: AlertReason[]
-  risk_score: number
-  risk_band: RiskBand
+  risk_score: number | null // null until the address is scored (PR-01)
+  risk_band: RiskBand | null
   value_usd: number | null
   investigation_id: string | null
   investigation_status: InvestigationStatus | null
@@ -68,7 +68,7 @@ export interface Alert {
 
 export interface AlertDetail extends Alert {
   transaction: Transaction
-  address_risk: AddressRisk
+  address_risk: AddressRisk | null // null until the address is scored
 }
 
 export interface DashboardSummary {

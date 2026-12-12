@@ -9,11 +9,25 @@ const BAND_STYLES: Record<RiskBand, string> = {
   low: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400',
 }
 
-export function RiskBadge({ band, score }: { band: RiskBand; score?: number }) {
+interface RiskBadgeProps {
+  band: RiskBand | null
+  score?: number | null
+}
+
+export function RiskBadge({ band, score }: RiskBadgeProps) {
+  if (band === null) {
+    return (
+      <Badge variant="outline" className="text-muted-foreground" title="No ML score yet">
+        Unscored
+      </Badge>
+    )
+  }
   return (
     <Badge className={cn('capitalize', BAND_STYLES[band])}>
       {band}
-      {score !== undefined && <span className="tabular-nums opacity-70">{score.toFixed(2)}</span>}
+      {typeof score === 'number' && (
+        <span className="tabular-nums opacity-70">{score.toFixed(2)}</span>
+      )}
     </Badge>
   )
 }

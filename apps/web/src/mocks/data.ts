@@ -111,15 +111,19 @@ for (let i = 0; i < 160; i++) {
   if (address) {
     const { score, band } = scoreFor(address)
     const status = pick(STATUSES)
+    const reasons = reasonsFor(address)
+    // Like the real API before PR-01: some listed addresses have no ML score yet.
+    const listed = reasons.some((r) => r !== 'ml_high_risk')
+    const unscored = listed && rand() < 0.35
     const alert: Alert = {
       id: uuid(),
       created_at: iso(Date.parse(tx.block_time) + 5_000),
       transaction_id: tx.id,
       tx_hash: tx.tx_hash,
       address,
-      reasons: reasonsFor(address),
-      risk_score: score,
-      risk_band: band,
+      reasons: unscored ? reasons.filter((r) => r !== 'ml_high_risk') : reasons,
+      risk_score: unscored ? null : score,
+      risk_band: unscored ? null : band,
       value_usd: tx.value_usd,
       investigation_id: status ? uuid() : null,
       investigation_status: status,

@@ -44,6 +44,10 @@ function Breakdowns({ s }: { s: DashboardSummary }) {
     value: s.alerts_by_band[b],
     barClass: BAND_BARS[b],
   }))
+  // alerts_by_band counts scored alerts only, so the rest of the open alerts are unscored.
+  const unscored = s.alerts_open - bands.reduce((sum, b) => sum + b.value, 0)
+  if (unscored > 0)
+    bands.push({ label: 'Unscored', value: unscored, barClass: 'h-full bg-muted-foreground/40' })
   const statuses = Object.entries(s.investigations_by_status).map(([k, v]) => ({
     label: humanize(k),
     value: v,
