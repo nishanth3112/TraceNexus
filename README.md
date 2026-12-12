@@ -60,9 +60,9 @@ uv run python -m trace_nexus.rag.knowledge ingest   # LLM_MODE=live for real emb
 CrewAI's telemetry is turned off, and tests point `CREWAI_STORAGE_DIR` at a temp folder;
 otherwise CrewAI keeps a small local store under your user app-data folder.
 
-Deploying on Supabase: use the session pooler or the direct connection. On the transaction pooler,
-psycopg needs `prepare_threshold=None`, because that pooler doesn't support prepared statements
-(PR-08 sets this).
+Deploying: the API runs on ECS Express Mode, the database on Supabase, and the web app on
+Cloudflare Pages. [docs/deploy.md](docs/deploy.md) has every step, the costs and the teardown.
+Prepared statements are off (`prepare_threshold=None`), so any Supabase pooler works.
 
 Frontend, in `apps/web`:
 
