@@ -1,6 +1,6 @@
-import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
+import { animate, motion, useMotionValue, useTransform } from 'motion/react'
 import { useEffect } from 'react'
-import { countUp, spring } from '@/lib/motion'
+import { countUp, spring, usePrefersReducedMotion } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 interface CountUpProps {
@@ -11,7 +11,7 @@ interface CountUpProps {
 // Counts from 0 on mount, then from the old value to the new one when a polled value changes.
 // With reduced motion it shows the number straight away.
 export function CountUp({ value, format }: CountUpProps) {
-  const reduce = useReducedMotion()
+  const reduce = usePrefersReducedMotion()
   const current = useMotionValue(reduce ? value : 0)
   const text = useTransform(current, format)
   useEffect(() => {

@@ -1,4 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query'
+import { motion } from 'motion/react'
 import { Suspense } from 'react'
 import {
   Activity,
@@ -14,6 +15,7 @@ import { clearSession, useSession } from '@/auth/session'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
+import { enter, spring, usePrefersReducedMotion } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 const NAV = [
@@ -28,7 +30,7 @@ function Sidebar() {
     <aside className="hidden w-60 shrink-0 flex-col border-r bg-sidebar md:flex">
       <div className="flex h-14 items-center gap-2 border-b px-4">
         <Activity className="size-5 text-primary" />
-        <span className="font-semibold tracking-tight">Trace Nexus</span>
+        <span className="font-display font-semibold tracking-tight">Trace Nexus</span>
       </div>
       <nav className="flex flex-col gap-1 p-2">
         {NAV.map(({ to, label, icon: Icon, end }) => (
@@ -38,13 +40,25 @@ function Sidebar() {
             end={end}
             className={({ isActive }) =>
               cn(
-                'flex items-center gap-2 rounded-md px-3 py-2 text-sm text-sidebar-foreground/80 hover:bg-sidebar-accent',
-                isActive && 'bg-sidebar-accent font-medium text-sidebar-foreground',
+                'relative flex items-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground hover:text-sidebar-foreground',
+                isActive && 'font-medium text-sidebar-foreground',
               )
             }
           >
-            <Icon className="size-4" />
-            {label}
+            {({ isActive }) => (
+              <>
+                {isActive && (
+                  // One shared surface that slides to the active item.
+                  <motion.span
+                    layoutId="nav-active"
+                    className="absolute inset-0 rounded-md border border-border-strong bg-sidebar-accent"
+                    transition={spring.panel}
+                  />
+                )}
+                <Icon className="relative size-4" />
+                <span className="relative">{label}</span>
+              </>
+            )}
           </NavLink>
         ))}
       </nav>
@@ -78,7 +92,17 @@ function UserMenu() {
   return (
     <div className="flex items-center gap-2 text-sm">
       <span>{session.username}</span>
-      <Badge variant={session.role === 'analyst' ? 'default' : 'secondary'}>{session.role}</Badge>
+      <Badge
+        variant="outline"
+        className={cn(
+          'capitalize',
+          session.role === 'analyst'
+            ? 'border-border-strong bg-secondary text-foreground'
+            : 'border-border text-muted-foreground',
+        )}
+      >
+        {session.role}
+      </Badge>
       <Button
         size="icon-sm"
         variant="ghost"
@@ -97,6 +121,7 @@ function UserMenu() {
 export function AppLayout() {
   const session = useSession()
   const location = useLocation()
+  const reduce = usePrefersReducedMotion()
   // Every /api endpoint needs a token once PR-06 lands, so nothing renders signed out.
   if (!session) {
     const next = encodeURIComponent(location.pathname + location.search)
@@ -116,7 +141,9 @@ export function AppLayout() {
         <MobileNav />
         <main className="flex-1 p-4 md:p-6">
           <Suspense fallback={<Skeleton className="h-96 w-full" />}>
-            <Outlet />
+            <motion.div key={location.pathname} {...enter(reduce)}>
+              <Outlet />
+            </motion.div>
           </Suspense>
         </main>
         <footer className="border-t px-4 py-3 text-xs text-muted-foreground md:px-6">
