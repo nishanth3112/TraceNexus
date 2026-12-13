@@ -15,6 +15,10 @@ Sign in as the read-only viewer: username `viewer`, password `tracenexus12345`. 
 everything (the live Command Center, transfers, investigations, agent reasoning and evals) but
 can't start investigations or decide cases.
 
+## Video walkthrough
+
+[docs/walkthrough.mp4](docs/walkthrough.mp4) is the video walkthrough of the project.
+
 ## Architecture
 
 Open [docs/architecture.html](docs/architecture.html) in a browser (download it, or open it from
@@ -221,7 +225,7 @@ apps/web/      React web app
 ml/            dataset, training and metrics for the risk model
 evals/         frozen scenarios, the prompt cache and the latest results
 data/knowledge/  the RAG knowledge base
-docs/          API contract, architecture diagram, design system, deploy guide, epics
+docs/          API contract, architecture diagram, video walkthrough, design system, deploy guide, epics
 scripts/       the API deploy script
 ```
 
