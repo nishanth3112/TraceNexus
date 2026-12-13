@@ -146,8 +146,9 @@ Tests never call Etherscan or a real model.
   `docker-compose.yml` and `DATABASE_URL` to match.
 - **`libomp` or LightGBM errors on macOS:** run `brew install libomp`, then `uv sync` again.
 - **No alerts after a few minutes:** check `ETHERSCAN_API_KEY` and the API's log. If Etherscan is
-  slow or down, set `INGESTION_MODE=replay` to replay responses already cached in
-  `data/raw/etherscan/`.
+  slow or down later on, `INGESTION_MODE=replay` replays the responses cached in
+  `data/raw/etherscan/`. That folder is filled by live runs and isn't in the repo, so replay ingests
+  nothing on a fresh clone.
 - **The web app shows sample data:** set `VITE_USE_MOCKS=false` in `.env` and restart `npm run dev`.
 - **Sign-in fails:** `APP_SECRET` and the user's `DEMO_*_PASSWORD` must both be set; restart the
   API after changing `.env`.
