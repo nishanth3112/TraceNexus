@@ -86,7 +86,8 @@ which draws its arc through `stroke-dashoffset`.
 | `enter` | opacity 0 → 1, y 10 px → 0 | Pages, evidence cards, table rows, audit rows, decision confirmation |
 | Stagger | 0.04 s between items, at most 8 items | Evidence cards, transaction rows |
 | `press` | hover y −1 px, tap scale 0.97, `spring.snap` | Defined for pressable controls; not applied yet (buttons keep shadcn's CSS press) |
-| List insert | `AnimatePresence initial={false}`, `layout` on rows keyed by id | Latest transfers, audit log, chat |
+| List insert | `AnimatePresence initial={false}`, `layout` on rows keyed by id | Latest transfers, audit log |
+| Chat bubble | `enter` with `spring.snap`, keyed by position, no `layout` (chat only grows) | Chat |
 | Count-up | 0.9 s, ease-out; from the old value to the new one when polled data changes | KPI numbers |
 | Drawer exit | 0.15 s | Address risk panel (enters with `spring.panel`, leaves faster) |
 

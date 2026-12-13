@@ -7,8 +7,15 @@ import { formatTokenAmount, formatUsd } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
 // The flagged node carries the alert's own badges (list-hit reasons and the model score).
-function Node({ address, alert }: { address: string; alert: AlertDetail }) {
-  const flagged = address.toLowerCase() === alert.address.toLowerCase()
+function Node({
+  address,
+  alert,
+  flagged,
+}: {
+  address: string
+  alert: AlertDetail
+  flagged: boolean
+}) {
   return (
     <div
       className={cn(
@@ -34,10 +41,14 @@ function Node({ address, alert }: { address: string; alert: AlertDetail }) {
 export function TransferPath({ alert }: { alert: AlertDetail }) {
   const tx = alert.transaction
   if (!tx) return null
+  const flagged = alert.address.toLowerCase()
+  const toFlagged = tx.to_address.toLowerCase() === flagged
+  // In a self-transfer both sides are the flagged address: badge only the receiver, once.
+  const fromFlagged = tx.from_address.toLowerCase() === flagged && !toFlagged
   return (
     <section aria-label="Transfer path">
       <div className="flex flex-wrap items-center gap-3">
-        <Node address={tx.from_address} alert={alert} />
+        <Node address={tx.from_address} alert={alert} flagged={fromFlagged} />
         <div className="flex min-w-40 flex-1 flex-col items-center gap-1">
           <span className="font-mono text-sm text-signal">
             {formatTokenAmount(tx.value, tx.decimals)} {tx.token}
@@ -50,7 +61,7 @@ export function TransferPath({ alert }: { alert: AlertDetail }) {
           </div>
           <span className="font-mono text-xs text-muted-foreground">{formatUsd(tx.value_usd)}</span>
         </div>
-        <Node address={tx.to_address} alert={alert} />
+        <Node address={tx.to_address} alert={alert} flagged={toFlagged} />
       </div>
     </section>
   )
