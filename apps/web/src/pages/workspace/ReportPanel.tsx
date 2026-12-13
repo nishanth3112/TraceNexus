@@ -22,7 +22,7 @@ function EvidenceItem({ item, index }: { item: Evidence; index: number }) {
         <Badge variant={citation ? 'outline' : 'secondary'}>
           {citation ? 'Policy citation' : humanize(item.kind)}
         </Badge>
-        <span className="text-muted-foreground">{item.source}</span>
+        <span className="break-all text-muted-foreground">{item.source}</span>
         {item.url && (
           <a
             href={item.url}
