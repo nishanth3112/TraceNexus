@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 1020,
+  "output": {
+    "text": "Thought: I now know the final answer\nFinal Answer: {\"summary\": \"The flagged address received funds from the counterparty, but further transaction history could not be retrieved due to tool unavailability.\", \"claims\": [{\"text\": \"55,000 USDT was transferred from 0xcce0e845c28cd25a4716560cdb7c72719964a8e1 to 0xa09bac5a1a0e60d8fd32af267edba0dc5092235d on 2026-12-08 16:04 UTC.\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"The ML risk score for the flagged address is 0.89 in the high band.\", \"evidence_ids\": [\"E2\"]}]}"
+  }
+}

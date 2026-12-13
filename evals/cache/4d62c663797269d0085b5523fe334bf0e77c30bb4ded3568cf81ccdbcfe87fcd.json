@@ -1,0 +1,36 @@
+{
+  "setup": "agents_routed",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1160,
+  "output": {
+    "risk_band": "high",
+    "summary": "The flagged address 0x2feef001a7a2a8af874da26062397adc27f3d6a3 received 18 ETH from 0xd5baf6a294a85bdb455ec006ffbe8d4000329ec6. The machine learning model assigned a high-risk score due to several factors. The address has a history of receiving unlisted tokens and interacting heavily with exchange hot wallets.",
+    "claims": [
+      {
+        "text": "The flagged address received 18 ETH from 0xd5baf6a294a85bdb455ec006ffbe8d4000329ec6 on 2026-12-06 14:04 UTC.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The machine learning model assigned a high-risk score (0.85) to the flagged address 0x2feef001a7a2a8af874da26062397adc27f3d6a3.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "60% of inflows to the flagged address are unlisted tokens, contributing to its high-risk profile.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address has been active for over 6 years and 92% of its volume is with labelled exchange hot wallets, which are factors in its high-risk classification.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

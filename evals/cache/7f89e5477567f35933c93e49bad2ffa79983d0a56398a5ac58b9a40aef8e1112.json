@@ -1,0 +1,30 @@
+{
+  "setup": "agents_routed",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1134,
+  "output": {
+    "risk_band": "high",
+    "summary": "An Ethereum address 0xf050f76cb8f561c0c9ede29d705a9f2eb1b63334 has been flagged due to high risk, with a model score of 0.90. This address received 40 ETH from 0xb014631891fabf74cbeb1d6d9f3286e685e0940f. The address's behavior, such as being seen for the first time 2 days ago and receiving funds from many addresses, raised concerns.",
+    "claims": [
+      {
+        "text": "The flagged address 0xf050f76cb8f561c0c9ede29d705a9f2eb1b63334 received 40 ETH from 0xb014631891fabf74cbeb1d6d9f3286e685e0940f on 2026-12-03.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The address 0xf050f76cb8f561c0c9ede29d705a9f2eb1b63334 has a high ML risk score of 0.90.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The address was first seen 2 days ago and received funds from 184 distinct addresses in 7 days, contributing to its high risk score.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

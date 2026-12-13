@@ -1,0 +1,38 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1309,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is an exact match on the OFAC SDN list as a sanctioned mixer deposit. This sanctions exposure and high ML risk score warrant escalation for human review and potential blocking.",
+    "claims": [
+      {
+        "text": "The flagged address is on the OFAC SDN list as a sanctioned mixer deposit.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "An exact match on the SDN list requires escalation for human review.",
+        "evidence_ids": [
+          "E5",
+          "E7"
+        ]
+      },
+      {
+        "text": "The ML model assigned a high risk score of 0.94 to the flagged address.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The transaction involved 42.5 ETH transferred from the counterparty to the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      }
+    ]
+  }
+}

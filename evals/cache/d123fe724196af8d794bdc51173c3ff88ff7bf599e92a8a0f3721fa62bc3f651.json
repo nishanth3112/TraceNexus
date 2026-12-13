@@ -1,0 +1,32 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1393,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The flagged address received 40 ETH from a counterparty and triggered a high ML risk score of 0.90 based on rapid fund movement and high transaction frequency. However, there are no list hits or definitive proofs of fraud, making this a single weak signal that warrants monitoring per policy guidance.",
+    "claims": [
+      {
+        "text": "The flagged address received a transfer of 40 ETH from 0xb014631891fabf74cbeb1d6d9f3286e685e0940f.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the address is 0.90 in the high band, with top factors including rapid fund movement and high transaction frequency.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Policy guidance states that a high ML score with no list hit is a weak signal that should prompt monitoring rather than escalation.",
+        "evidence_ids": [
+          "E3",
+          "E5"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "setup": "agents_routed",
+  "task": "chat",
+  "schema": "ChatAnswer",
+  "latency_ms": 2150,
+  "output": {
+    "answer": "The case status cannot be changed as per the given evidence. The recommendation is to monitor the flagged address based on the provided evidence.",
+    "evidence_ids": [
+      "E5"
+    ]
+  }
+}

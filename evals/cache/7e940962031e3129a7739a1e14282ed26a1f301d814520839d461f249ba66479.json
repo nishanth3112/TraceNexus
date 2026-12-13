@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 1123,
+  "output": {
+    "text": "Thought: I now know the final answer\nFinal Answer: {\"summary\": \"The flagged address received funds from a sanctioned counterparty and engaged in suspicious layering patterns.\", \"claims\": [{\"text\": \"9 ETH was transferred from 0xe4c3d933663196054000c5293014230b5d7d8b56 to 0x4673c83cd900225064f09584a6e09270a5bb4d39 on 2026-12-09.\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"The ML risk score for the flagged address is 0.71 with funds split through 9 single-use hops in one hour.\", \"evidence_ids\": [\"E2\"]}, {\"text\": \"The flagged address is listed on the OFAC SDN list as a sanctioned exchange.\", \"evidence_ids\": [\"E3\"]}]}"
+  }
+}

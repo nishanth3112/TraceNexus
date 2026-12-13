@@ -1,0 +1,32 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 19493,
+  "output": {
+    "summary": "The alert involves a high-risk Ethereum transaction to an address listed on the OFAC SDN and ScamSniffer lists. The flagged address has a high ML risk score and is associated with scam activity and sanctions. According to the team-written playbooks, the case should be escalated for human review.",
+    "claims": [
+      {
+        "text": "The flagged address is on the OFAC SDN list as a sanctioned ransomware wallet, which triggers an 'escalate' recommendation according to the team-written playbook.",
+        "evidence_ids": [
+          "E3",
+          "E5"
+        ]
+      },
+      {
+        "text": "The flagged address is also on the ScamSniffer list as a Drainer, which further supports the need for escalation due to the combination of scam-list hits and a high ML score.",
+        "evidence_ids": [
+          "E4",
+          "E2",
+          "E7"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.97, indicating high risk based on factors like rapid fund movement and multiple incoming addresses, which is consistent with scam or fraudulent behavior.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

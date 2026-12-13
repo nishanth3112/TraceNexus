@@ -1,0 +1,37 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1303,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is an exact match on the OFAC SDN list as a sanctioned ransomware wallet and is also listed as a scam drainer on the ScamSniffer list. Additionally, it received a large transfer of 88,000 USDC and exhibits high ML risk scores with rapid fund-splitting behavior.",
+    "claims": [
+      {
+        "text": "The flagged address is on the OFAC SDN list as a Sanctioned ransomware wallet.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The flagged address is on the ScamSniffer list as a Drainer.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "The ML model assigned a high risk score of 0.97 to the flagged address.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "A transaction of 88,000 USDC occurred between the counterparty and the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      }
+    ]
+  }
+}

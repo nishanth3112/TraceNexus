@@ -1,0 +1,44 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1541,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "We recommend escalating this case due to a confirmed match on the OFAC SDN list and ScamSniffer list alongside a high ML risk score. The flagged address received 88,000 USDC from a counterparty and exhibits rapid laundering patterns.",
+    "claims": [
+      {
+        "text": "The flagged address received 88,000 USDC from counterparty 0xfda7b8c800b70546f1dab70fec89ab83e7a2debc.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is 0.97 with rapid fund movement and high-frequency transactions.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address is on the OFAC SDN list as a sanctioned ransomware wallet.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The flagged address is on the ScamSniffer list as a drainer.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "The team-written playbook recommends escalation when the address exactly matches an SDN list entry.",
+        "evidence_ids": [
+          "E5",
+          "E8"
+        ]
+      }
+    ]
+  }
+}

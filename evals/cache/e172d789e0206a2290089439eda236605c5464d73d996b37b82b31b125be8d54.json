@@ -1,0 +1,32 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1535,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The flagged address received a high ML risk score primarily driven by interaction with exchange hot wallets and unlisted tokens, but a high score alone is insufficient for escalation under the playbook guidelines.",
+    "claims": [
+      {
+        "text": "The flagged address received 18 ETH from 0xd5baf6a294a85bdb455ec006ffbe8d4000329ec6.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.85 in the high band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "A high ML score alone with no list hit or other independent signals indicates monitoring.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 822,
+  "output": {
+    "text": "Thought: I now know the final answer\nFinal Answer: {\"summary\": \"The flagged address received funds from a sanctioned counterparty and exhibits high ML risk due to rapid fund splitting and single-use hops.\", \"claims\": [{\"text\": \"Received 88,000 USDC from counterparty 0xfda7b8c800b70546f1dab70fec89ab83e7a2debc\", \"evidence_ids\": [\"E1\"]}, {\text\": \"ML risk score is 0.97 due to rapid fund movement and splitting\", \"evidence_ids\": [\"E2\"]}, {\text\": \"Address is listed on the OFAC SDN list as a sanctioned ransomware wallet\", \"evidence_ids\": [\"E3\"]}]}"
+  }
+}

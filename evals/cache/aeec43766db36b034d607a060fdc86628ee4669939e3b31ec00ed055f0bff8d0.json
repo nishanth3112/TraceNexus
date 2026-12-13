@@ -1,0 +1,24 @@
+{
+  "setup": "agents_single",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1118,
+  "output": {
+    "risk_band": "medium",
+    "summary": "An alert was triggered for address 0x43e1cb8aef72570143c656fc5b1202f15bf1307c due to an ML high risk score of 0.86. Evidence shows a transfer of 1,150,000 USDC from counterparty 0x030f32986079ffdfce62781d98b6462a7c56f683. Since the risk assessment relies solely on model scores without an explicit list hit, the risk band is evaluated as medium.",
+    "claims": [
+      {
+        "text": "A transfer of 1,150,000 USDC occurred between the involved addresses on 2026-12-03.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is 0.86 with high volume and structured outflows.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

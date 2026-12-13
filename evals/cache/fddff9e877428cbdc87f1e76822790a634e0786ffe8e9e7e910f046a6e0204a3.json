@@ -1,0 +1,36 @@
+{
+  "setup": "agents_routed",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1354,
+  "output": {
+    "risk_band": "high",
+    "summary": "The flagged address 0xcc61980731f1a0c7b84c9db88d0292d43cfb2dd0 received 65,000 USDT from 0x3c0d7a98d76254df80761ccb7d3564e1d7e90a1a. The address is on the ScamSniffer list as an Investment scam collector and has a high ML risk score. The transaction and list hit suggest high-risk activity.",
+    "claims": [
+      {
+        "text": "The flagged address 0xcc61980731f1a0c7b84c9db88d0292d43cfb2dd0 received 65,000 USDT from 0x3c0d7a98d76254df80761ccb7d3564e1d7e90a1a.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The address 0xcc61980731f1a0c7b84c9db88d0292d43cfb2dd0 is on the ScamSniffer list as an Investment scam collector.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The address 0xcc61980731f1a0c7b84c9db88d0292d43cfb2dd0 has a high ML risk score of 0.91.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Funds have been moving quickly through the address, with USD 48M moved in 30 days and funds often leaving within 3 minutes of arriving.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

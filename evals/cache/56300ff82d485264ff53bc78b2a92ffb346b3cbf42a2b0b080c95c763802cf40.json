@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 31521,
+  "output": {
+    "text": "{\"summary\": \"The flagged address received a large USDT transfer from the counterparty and has limited transaction history with round amounts, suggesting potential laundering.\", \"claims\": [{\"text\": \"The flagged address received 30,000 USDT from the counterparty.\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"The ML model flagged the address as high risk due to only 4 transactions and 80% round amounts.\", \"evidence_ids\": [\"E2\"]}]}"
+  }
+}

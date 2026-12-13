@@ -1,0 +1,37 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1194,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The flagged address is on the ScamSniffer list as a wallet drainer and received 3.1 ETH from a counterparty. However, according to the playbooks, a ScamSniffer list hit alone with a single transfer is weak evidence and warrants monitoring rather than escalation. The ML score is 0.48 in the medium risk band.",
+    "claims": [
+      {
+        "text": "The flagged address is on the ScamSniffer list as a wallet drainer.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A transaction of 3.1 ETH occurred from the counterparty to the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.48, placing it in the medium band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Playbook guidance indicates that a ScamSniffer list hit alone is usually monitor due to potential mistakes in community lists.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

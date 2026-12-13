@@ -1,0 +1,30 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1535,
+  "output": {
+    "summary": "The alert involves an Ethereum address flagged for a scam counterparty with a medium ML risk score and a hit on the ScamSniffer list as a wallet drainer. According to the team-written playbook, a ScamSniffer hit alone with no other converging pattern usually suggests a monitor recommendation, noting that team playbooks are not official guidance.",
+    "claims": [
+      {
+        "text": "The flagged address is associated with a transaction involving 3.1 ETH from a counterparty and carries a medium ML risk score of 0.48.",
+        "evidence_ids": [
+          "E1",
+          "E2"
+        ]
+      },
+      {
+        "text": "The address appears on the ScamSniffer list as a wallet drainer based on a snapshot.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The Trace Nexus playbook notes that a ScamSniffer hit alone, without other converging victim patterns, typically warrants a monitor recommendation because community lists can contain mistakes.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

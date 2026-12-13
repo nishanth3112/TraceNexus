@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 775,
+  "output": {
+    "text": "Thought: I now know the final answer\nFinal Answer: The flagged address 0x2feef001a7a2a8af874da26062397adc27f3d6a3 received 18 ETH from counterparty 0xd5baf6a294a85bdb455ec006ffbe8d4000329ec6 [E1]. The address holds a high ML risk score of 0.85 driven by unlisted token inflows and exchange hot wallet volume [E2]."
+  }
+}

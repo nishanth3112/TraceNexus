@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 3577,
+  "output": {
+    "text": "{\"summary\": \"The address_history tool could not be used due to Etherscan unavailability, preventing analysis of the flagged address's transaction patterns.\", \"claims\": [{\"text\": \"The flagged address's transaction history could not be retrieved.\", \"evidence_ids\": []}]}"
+  }
+}

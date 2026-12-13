@@ -1,0 +1,43 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 2368,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "low",
+    "summary": "The flagged address appears on the ScamSniffer list as a fake airdrop site and received an unsolicited transfer of 150 USDC. However, the ML risk score remains low and the interaction consists solely of a single incoming transfer, which matches patterns for unsolicited transfers or potential false positives. Therefore, monitoring is recommended until further evidence of active participation emerges.",
+    "claims": [
+      {
+        "text": "The flagged address received 150 USDC from the counterparty on 2026-12-08.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML model assessed a low risk score of 0.20 based on address age.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address is listed on ScamSniffer as a Fake airdrop site.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A ScamSniffer hit alone with no other strong signal is usually recommended for monitoring due to potential list inaccuracies.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "Receiving a small unsolicited transfer from a listed address does not necessarily indicate active wrongdoing by the receiver.",
+        "evidence_ids": [
+          "E6"
+        ]
+      }
+    ]
+  }
+}

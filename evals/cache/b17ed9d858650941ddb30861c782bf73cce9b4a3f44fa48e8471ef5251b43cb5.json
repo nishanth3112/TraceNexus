@@ -1,0 +1,30 @@
+{
+  "setup": "agents_single",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1028,
+  "output": {
+    "risk_band": "high",
+    "summary": "An alert was triggered for an Ethereum transfer involving a flagged address and a sanctioned counterparty. The flagged address is actually on the OFAC SDN list as a Sanctioned OTC desk. Despite a low ML risk score, the list hit heavily outweighs the model score.",
+    "claims": [
+      {
+        "text": "The flagged address is on the OFAC SDN list as a Sanctioned OTC desk.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A transaction of 12,500 USDT occurred between the counterparty and the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is low at 0.12, but list hits outweigh model scores.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "setup": "agents_single",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 838,
+  "output": {
+    "risk_band": "high",
+    "summary": "The flagged address is listed on the OFAC SDN list, which outweighs the medium model score. A transaction of 310 ETH was received from a counterparty. Because a list hit is present, the risk band is elevated to high.",
+    "claims": [
+      {
+        "text": "The flagged address is on the OFAC SDN list.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A transfer of 310 ETH occurred between the counterparty and the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      }
+    ]
+  }
+}

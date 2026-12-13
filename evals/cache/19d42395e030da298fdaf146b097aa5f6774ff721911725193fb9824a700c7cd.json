@@ -1,0 +1,36 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 13554,
+  "output": {
+    "summary": "The flagged Ethereum address is on the ScamSniffer list and has a high ML risk score, indicating it is likely involved in scam activity. The transaction pattern shows a transfer of USDT from a counterparty to the flagged address, and the model highlights behaviors consistent with phishing and scam operations.",
+    "claims": [
+      {
+        "text": "The flagged address is on the ScamSniffer list as a Fake_Phishing address, which is a strong signal of scam activity.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The ML model assigned a high risk score (0.81) due to suspicious patterns such as receiving funds from many distinct addresses in a short period and funds leaving quickly, which are typical of phishing or scam behavior.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The transaction to the flagged address from a known counterparty, combined with the ScamSniffer list hit, supports the possibility of a wallet-drainer phishing pattern as described in the playbook.",
+        "evidence_ids": [
+          "E1",
+          "E4"
+        ]
+      },
+      {
+        "text": "The high ML score should be treated as a reason to investigate further, not as standalone evidence for escalation, per the model limitations playbook.",
+        "evidence_ids": [
+          "E7"
+        ]
+      }
+    ]
+  }
+}

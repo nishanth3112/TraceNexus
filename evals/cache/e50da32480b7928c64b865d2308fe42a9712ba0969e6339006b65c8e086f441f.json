@@ -1,0 +1,30 @@
+{
+  "setup": "agents_single",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1037,
+  "output": {
+    "risk_band": "high",
+    "summary": "An alert was triggered because the flagged address interacted with a sanctioned counterparty. The address is explicitly listed on the OFAC SDN list as a sanctioned exchange. Therefore, despite the initial medium ML band score, the list hit elevates the overall risk.",
+    "claims": [
+      {
+        "text": "The flagged address is present on the OFAC SDN list as a sanctioned exchange.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A transaction of 9 ETH occurred between the counterparty and the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The machine learning risk score for the flagged address is 0.71, placing it in the medium band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

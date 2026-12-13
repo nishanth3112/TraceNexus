@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 10846,
+  "output": {
+    "text": "{\"summary\": \"The flagged address is listed as a scam for a fake airdrop site. It received a low-risk scored transaction from a counterparty, but no further movement was observed in the available data.\", \"claims\": [{\"text\": \"The address is flagged as a scam for a fake airdrop site.\", \"evidence_ids\": [\"E3\"]}, {\"text\": \"The flagged address received 150 USDC from the counterparty.\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"The ML risk score for the flagged address is low at 0.20.\", \"evidence_ids\": [\"E2\"]}]}"
+  }
+}

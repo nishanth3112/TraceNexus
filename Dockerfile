@@ -16,6 +16,7 @@ RUN uv sync --frozen --no-dev --package trace-nexus --no-install-workspace
 
 COPY apps/api apps/api
 COPY data/knowledge data/knowledge
+COPY evals/results/latest.json evals/results/latest.json
 RUN uv sync --frozen --no-dev --package trace-nexus
 
 # Run as a user that can write only the Etherscan cache and its own home (CrewAI's store).

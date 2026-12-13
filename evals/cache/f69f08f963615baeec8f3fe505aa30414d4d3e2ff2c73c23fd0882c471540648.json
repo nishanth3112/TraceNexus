@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 6445,
+  "output": {
+    "text": "{'summary': 'The flagged address has no transaction history on Etherscan, indicating it may be newly created and potentially used for illicit activities.', 'claims': [{'text': 'The flagged address has no transactions on Etherscan.', 'evidence_ids': ['E4']}]}"
+  }
+}

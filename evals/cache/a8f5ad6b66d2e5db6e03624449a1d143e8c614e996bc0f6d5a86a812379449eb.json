@@ -1,0 +1,30 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1192,
+  "output": {
+    "summary": "This case involves an Ethereum transfer flagged for scam counterparty and high ML risk. According to team-written playbooks, the alert features a ScamSniffer list hit and a high ML risk score, but human analysts must decide the final action since agents only recommend.",
+    "claims": [
+      {
+        "text": "The alerted address is on the ScamSniffer list as Fake_Phishing based on a snapshot from December 1, 2026.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The ML risk score is 0.81 in the high band, with top factors including receiving funds from 184 distinct addresses in 7 days and funds leaving within 3 minutes.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Team-written playbooks note that agents recommend actions like escalate, monitor, or close, but human analysts make the final decision.",
+        "evidence_ids": [
+          "E4",
+          "E7"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1211,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The flagged address received a large transfer and triggered a high ML risk score, but there is no list match or confirmed fraud. According to the playbook, a single weak signal with no list hit warrants monitoring.",
+    "claims": [
+      {
+        "text": "The flagged address received 120 ETH from the counterparty on 2026-12-02.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is 0.88 with top factors including being first seen 2 days ago and receiving from 184 distinct addresses.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "A high ML score alone without a list hit or confirmed fraud is a weak signal pointing to monitor rather than escalate.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ]
+      }
+    ]
+  }
+}

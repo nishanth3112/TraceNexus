@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 911,
+  "output": {
+    "text": "Thought: I now know the final answer\nFinal Answer: {\"summary\": \"The flagged address received funds from the counterparty and is associated with phishing activity.\", \"claims\": [{\"text\": \"7,800 USDC was transferred from 0x8234c08f2fe36541a35952be3fb8fbccfcb4b463 to 0x849d783d2d7ce52f3aa33541c556a0d02dea26cf.\", \"evidence_ids\": [\"E1\"]}, {\text\": \"The address is listed as Fake_Phishing on ScamSniffer.\", \"evidence_ids\": [\"E3\"]}]}"
+  }
+}

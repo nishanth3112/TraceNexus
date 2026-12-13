@@ -1,0 +1,31 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1119,
+  "output": {
+    "summary": "This case involves an alert for a sanctioned counterparty and high ML risk. According to the policies and playbooks, exact matches on the OFAC SDN list trigger an escalation recommendation, requiring compliance review and adherence to OFAC blocking and reporting rules.",
+    "claims": [
+      {
+        "text": "The alerted address matched an entry on the OFAC SDN list snapshot from November 28, 2026.",
+        "evidence_ids": [
+          "E3",
+          "E5"
+        ]
+      },
+      {
+        "text": "An exact match on the SDN list results in an escalate recommendation for human compliance review.",
+        "evidence_ids": [
+          "E5",
+          "E7"
+        ]
+      },
+      {
+        "text": "Blocked virtual currency must be reported to OFAC within 10 business days and annually thereafter.",
+        "evidence_ids": [
+          "E6"
+        ]
+      }
+    ]
+  }
+}

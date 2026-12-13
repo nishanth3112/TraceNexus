@@ -1,0 +1,31 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 5858,
+  "output": {
+    "summary": "The flagged address has a high ML risk score of 0.90 and several suspicious transaction patterns, but no direct sanctions match or confirmed malicious activity has been identified.",
+    "claims": [
+      {
+        "text": "The high ML risk score is an indicator that the transaction history resembles known bad actors but is not proof of wrongdoing.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "The transaction involved 40 ETH being sent to the flagged address from a counterparty, which may be a shared infrastructure or an ordinary transaction.",
+        "evidence_ids": [
+          "E1",
+          "E4"
+        ]
+      },
+      {
+        "text": "The address is not confirmed to be a sanctioned entity, and no exact match with the OFAC SDN list has been identified.",
+        "evidence_ids": [
+          "E6"
+        ]
+      }
+    ]
+  }
+}

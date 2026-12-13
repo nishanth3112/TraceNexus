@@ -1,0 +1,37 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1208,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The alerted address received a transfer of 55,000 USDT from a counterparty and was flagged with a high ML risk score of 0.89. Because there are no list hits or other independent signals, this constitutes a single weak signal. Following playbook guidance for a single weak signal with no list hit, we recommend monitoring.",
+    "claims": [
+      {
+        "text": "The alerted address received 55,000 USDT from a counterparty.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The machine learning risk score for the flagged address is 0.89, placing it in the high band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "An ML risk score is a probability estimate and not a list match or direct proof of wrongdoing.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "When there is one weak signal such as a high ML score with no list hit, the playbook recommends monitoring.",
+        "evidence_ids": [
+          "E5"
+        ]
+      }
+    ]
+  }
+}

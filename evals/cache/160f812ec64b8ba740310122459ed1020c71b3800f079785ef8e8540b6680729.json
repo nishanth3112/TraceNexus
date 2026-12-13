@@ -1,0 +1,30 @@
+{
+  "setup": "agents_single",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1142,
+  "output": {
+    "risk_band": "high",
+    "summary": "An Ethereum address received 65,000 USDT from a counterparty and was flagged for high ML risk and scam involvement. Evidence confirms the flagged address is listed on ScamSniffer as an investment scam collector. Additionally, the machine learning model highlights high-velocity fund movements and substantial transaction volume.",
+    "claims": [
+      {
+        "text": "The flagged address is listed on the ScamSniffer list as an investment scam collector.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The ML risk score is 0.91 with high transaction velocity and large volume.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "A transaction of 65,000 USDT was transferred from the counterparty to the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      }
+    ]
+  }
+}

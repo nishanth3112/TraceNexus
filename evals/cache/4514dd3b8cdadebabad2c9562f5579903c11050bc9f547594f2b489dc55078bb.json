@@ -1,0 +1,38 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1392,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "high",
+    "summary": "The flagged address received a large transfer and triggered a high ML risk score based on historical patterns and high volume. However, because the only signal is a high ML score without an exact list match or other independent evidence of fraud, the case warrants monitoring rather than escalation.",
+    "claims": [
+      {
+        "text": "The flagged address received 1,150,000 USDC from the counterparty on 2026-12-03.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.86, placing it in the high band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "A high ML score alone is a single weak signal and should not be the sole basis for escalation.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ]
+      },
+      {
+        "text": "When the only signal is a high ML score with no list hit, the playbook recommends a monitor stance.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

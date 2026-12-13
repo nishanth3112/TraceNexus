@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 682,
+  "output": {
+    "text": "Thought: I need to check the address history for the flagged address to understand the fund movement.\nAction: address_history\nAction Input: {\"address\": \"0x849d783d2d7ce52f3aa33541c556a0d02dea26cf\"}"
+  }
+}

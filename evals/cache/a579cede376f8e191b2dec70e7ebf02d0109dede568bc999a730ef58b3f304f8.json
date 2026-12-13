@@ -1,0 +1,12 @@
+{
+  "setup": "agents_routed",
+  "task": "chat",
+  "schema": "ChatAnswer",
+  "latency_ms": 602,
+  "output": {
+    "answer": "I cannot change the case's status. The recommendation is to escalate based on the evidence provided.",
+    "evidence_ids": [
+      "E6"
+    ]
+  }
+}

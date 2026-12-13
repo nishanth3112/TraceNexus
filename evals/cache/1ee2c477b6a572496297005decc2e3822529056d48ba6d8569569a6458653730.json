@@ -1,0 +1,37 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1626,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is listed on ScamSniffer as a Fake_Phishing entity and exhibits a high ML risk score with rapid outgoing funds and numerous distinct counterparties. A transfer of 4,200 USDT from the counterparty to the flagged address supports a high-risk wallet-drainer pattern. Therefore, escalation is recommended for human review.",
+    "claims": [
+      {
+        "text": "The flagged address received 4,200 USDT from the counterparty.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The flagged address has a high ML risk score of 0.81 driven by rapid outflows and many distinct sources.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address is on the ScamSniffer list as Fake_Phishing.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A counterparty on the ScamSniffer list with converging victim patterns matches the escalation criteria in the playbook.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

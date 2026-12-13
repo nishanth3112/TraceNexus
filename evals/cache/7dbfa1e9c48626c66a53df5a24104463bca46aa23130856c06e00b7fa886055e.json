@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 17068,
+  "output": {
+    "text": "{\"summary\": \"The flagged address is sanctioned as a ransomware wallet and listed as a scam drainer, with a high ML risk score. It received a large transfer of 88,000 USDC from the counterparty, indicating a direct link to the sanctioned entity.\", \"claims\": [{\"text\": \"The flagged address is on the OFAC SDN list as a sanctioned ransomware wallet.\", \"evidence_ids\": [\"E3\"]}, {\"text\": \"The flagged address is on the ScamSniffer list as a drainer.\", \"evidence_ids\": [\"E4\"]}, {\"text\": \"The flagged address received 88,000 USDC from the counterparty.\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"The ML risk score for the flagged address is 0.97, indicating high risk.\", \"evidence_ids\": [\"E2\"]}]}"
+  }
+}

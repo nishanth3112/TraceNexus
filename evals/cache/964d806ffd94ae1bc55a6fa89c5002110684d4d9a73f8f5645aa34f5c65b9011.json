@@ -1,0 +1,30 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1124,
+  "output": {
+    "summary": "This alert was triggered by an ml_high_risk reason with a high ML risk score of 0.86 based on historical transaction patterns. According to the team-written playbooks, a high ML score without other independent signals typically warrants a monitor recommendation rather than escalation or immediate closure.",
+    "claims": [
+      {
+        "text": "The alert is triggered due to an ml_high_risk reason with an ML risk score of 0.86 in the high band.",
+        "evidence_ids": [
+          "E1",
+          "E2"
+        ]
+      },
+      {
+        "text": "The team-written playbooks state that a high ML score with no list hit or other independent signals is categorized under instructions to monitor.",
+        "evidence_ids": [
+          "E5"
+        ]
+      },
+      {
+        "text": "The ML score is a probability derived from historical patterns rather than proof of wrongdoing or a list match.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

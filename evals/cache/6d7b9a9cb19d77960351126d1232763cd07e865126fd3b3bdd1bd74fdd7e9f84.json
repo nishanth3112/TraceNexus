@@ -1,0 +1,31 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 4334,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is listed on the ScamSniffer list as a fake phishing entity and exhibits a high ML risk score driven by rapid fund movements and numerous distinct senders. Based on multiple converging risk signals, including a scam-list hit and high model risk score, an escalation is recommended for human compliance review.",
+    "claims": [
+      {
+        "text": "The flagged address is on the ScamSniffer list as Fake_Phishing.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The machine learning model assigned a high risk score of 0.81 due to rapid fund turnaround and numerous distinct counterparties.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "A transaction of 4,200 USDT was transferred from the counterparty to the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      }
+    ]
+  }
+}

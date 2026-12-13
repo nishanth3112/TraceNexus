@@ -1,0 +1,30 @@
+{
+  "setup": "agents_single",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 4436,
+  "output": {
+    "risk_band": "high",
+    "summary": "An alert was triggered because the flagged address interacted with a scam counterparty, receiving 7,800 USDC. Furthermore, the address is explicitly listed on the ScamSniffer list as a fake phishing entity. The ML model also assigns a medium risk score with additional velocity indicators.",
+    "claims": [
+      {
+        "text": "The flagged address received 7,800 USDC from the counterparty.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is 0.62 in the medium band due to high transaction velocity and a newly created address.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address appears on the ScamSniffer list as Fake_Phishing.",
+        "evidence_ids": [
+          "E3"
+        ]
+      }
+    ]
+  }
+}

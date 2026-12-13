@@ -1,0 +1,30 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 2520,
+  "output": {
+    "summary": "The alerted address has a high ML risk score of 0.88 with no list match. According to the policy playbook, high ML scores alone should be treated as a reason to look closer and do not warrant escalation on their own without corroborating evidence.",
+    "claims": [
+      {
+        "text": "The alert is triggered by an ml_high_risk reason with an ML score of 0.88, but the playbook notes that model scores are probabilities from historical patterns and are not list matches or proof of wrongdoing.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "The playbook advises treating a high ML score as a reason to look closer rather than the sole basis for escalation.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "When there is only one weak signal such as a high ML score with no list hit, the playbook indicates the case should be monitored rather than escalated.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

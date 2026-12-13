@@ -1,0 +1,24 @@
+{
+  "setup": "agents_single",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 4163,
+  "output": {
+    "risk_band": "medium",
+    "summary": "The flagged address received a large USDT transfer from a counterparty. The alert was triggered solely by a high machine learning risk score. There are no external sanctions list hits present in the evidence.",
+    "claims": [
+      {
+        "text": "Address received 55,000 USDT from counterparty on 2026-12-08.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "Machine learning risk score is 0.89 placing it in the high band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

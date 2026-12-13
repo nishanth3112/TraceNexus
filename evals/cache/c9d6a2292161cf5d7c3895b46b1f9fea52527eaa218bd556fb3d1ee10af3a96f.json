@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 6501,
+  "output": {
+    "text": "Thought: I need to analyze the flagged address's transaction history to identify any suspicious patterns such as fan-out, peel chains, or zero-value transfers. I will first use the address_history tool to get an overview of the address's activity.\nAction: address_history\nAction Input: {\"address\": \"0x76183d11ae49ed7cd1ad9edabd56b8bdc43e42cf\"}"
+  }
+}

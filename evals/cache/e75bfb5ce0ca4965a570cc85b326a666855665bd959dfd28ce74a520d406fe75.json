@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 11650,
+  "output": {
+    "text": "{\"summary\": \"The flagged address is sanctioned by OFAC and received funds from a counterparty flagged as sanctioned. The transaction involves 12,500 USDT.\", \"claims\": [{\"text\": \"The flagged address is listed on the OFAC SDN list as Sanctioned OTC desk.\", \"evidence_ids\": [\"E3\"]}, {\"text\": \"The flagged address received 12,500 USDT from the sanctioned counterparty.\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"The ML risk score for the flagged address is low (0.12), with factors including its long activity and high volume with exchange hot wallets.\", \"evidence_ids\": [\"E2\"]}]}"
+  }
+}

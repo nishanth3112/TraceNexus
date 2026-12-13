@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 1212,
+  "output": {
+    "text": "Thought: I now know the final answer\nFinal Answer: {\"summary\": \"The flagged address received funds from the counterparty and has high ML risk due to round amounts and few transactions.\", \"claims\": [{\"text\": \"30,000 USDT was transferred from 0x38845aa4aaad64016acb6b1b10ea916032fe8e7b to 0x76183d11ae49ed7cd1ad9edabd56b8bdc43e42cf\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"The ML risk score for 0x76183d11ae49ed7cd1ad9edabd56b8bdc43e42cf is 0.86 with top factors including few transactions and round amounts\", \"evidence_ids\": [\"E2\"]}]}"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 11672,
+  "output": {
+    "summary": "The flagged address (0xce3cfdf9697b12fe3d9681af92254558c4316bcf) is on the ScamSniffer list as a Spam token airdropper. The alert reason is 'scam_counterparty', and the ML risk score is low. The transaction evidence shows a 900 USDC transfer from the counterparty (0xf9ab3b770b79d124892c43b5c4a99fec6b0324e4) to the flagged address. The team-written playbooks highlight that a ScamSniffer hit alone is usually 'monitor', but if it is part of a converging-victims pattern, it should be 'escalate'.",
+    "claims": [
+      {
+        "text": "The flagged address is on the ScamSniffer list as a Spam token airdropper, which is a known signal of phishing or drainer activity.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ]
+      },
+      {
+        "text": "The ML model assigns a low risk score (0.30), which suggests that the model does not strongly associate this address with high-risk behavior, but the presence on the ScamSniffer list overrides this as a significant flag.",
+        "evidence_ids": [
+          "E2",
+          "E4"
+        ]
+      },
+      {
+        "text": "A single transaction from a counterparty to a ScamSniffer-listed address is not sufficient on its own to conclude malicious intent; further investigation is needed to determine if there is a converging pattern of victim funds.",
+        "evidence_ids": [
+          "E1",
+          "E4"
+        ]
+      }
+    ]
+  }
+}

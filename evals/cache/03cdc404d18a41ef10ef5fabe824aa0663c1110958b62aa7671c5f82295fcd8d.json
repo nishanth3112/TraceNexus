@@ -1,0 +1,37 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1187,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The flagged address is present on the ScamSniffer list as a fake phishing entity and received 7,800 USDC from a counterparty. It also has a medium ML risk score of 0.62 driven by high transaction velocity and recent creation. Because the playbook notes that a list match or single signal without definitive proof of active theft warrants caution, we recommend monitoring rather than escalating immediately.",
+    "claims": [
+      {
+        "text": "The flagged address received 7,800 USDC from the counterparty.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is 0.62 in the medium band due to high transaction velocity and a newly created address.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address appears on the ScamSniffer list as Fake_Phishing.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A ScamSniffer hit alone, with no other strong signal, is usually monitor because community lists can contain mistakes.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

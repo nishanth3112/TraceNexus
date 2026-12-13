@@ -1,0 +1,30 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1135,
+  "output": {
+    "summary": "The alert concerns an address flagged for high ML risk score based on a transfer of 55,000 USDT. According to the team-written playbook, a high ML score with no list hit represents a single weak signal, which typically calls for a monitor recommendation rather than escalation.",
+    "claims": [
+      {
+        "text": "The alerted address received 55,000 USDT from a counterparty and was flagged with an ML high risk band score of 0.89.",
+        "evidence_ids": [
+          "E1",
+          "E2"
+        ]
+      },
+      {
+        "text": "Team-written playbooks note that the ML risk score estimates transaction history resemblance and is not a list match or proof of wrongdoing.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "When there is one weak signal such as a high ML score with no list hit, the playbook recommends monitoring.",
+        "evidence_ids": [
+          "E5"
+        ]
+      }
+    ]
+  }
+}

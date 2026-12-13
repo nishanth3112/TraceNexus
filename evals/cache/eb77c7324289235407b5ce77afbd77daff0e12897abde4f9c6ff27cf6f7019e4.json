@@ -1,0 +1,29 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1103,
+  "output": {
+    "summary": "The alert is triggered by a high ML risk score (0.86), but team-written playbooks indicate that model scores are probabilities rather than proof, and high scores on exchange-heavy addresses can reflect shared infrastructure rather than illicit activity.",
+    "claims": [
+      {
+        "text": "The alert reason is ml_high_risk with an ML band score of 0.86, and top factors include high volume with exchange hot wallets.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Team-written playbooks state that model scores are probabilities from historical patterns and should be treated as a reason to look closer rather than proof of wrongdoing.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "According to the playbook on false positives, exchange hot wallets touch huge numbers of addresses, and a transfer involving them is not evidence of user involvement.",
+        "evidence_ids": [
+          "E3"
+        ]
+      }
+    ]
+  }
+}

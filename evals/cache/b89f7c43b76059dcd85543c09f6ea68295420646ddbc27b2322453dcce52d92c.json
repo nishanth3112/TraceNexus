@@ -1,0 +1,34 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 4320,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The alerted address has a high ML risk score of 0.88 with no corroborating list matches or evidence of theft or fraud. Since a high ML score alone is a single weak signal according to the playbook, the case warrants monitoring rather than escalation.",
+    "claims": [
+      {
+        "text": "The alerted address received 120 ETH from a counterparty and was flagged with an ML risk score of 0.88.",
+        "evidence_ids": [
+          "E1",
+          "E2"
+        ]
+      },
+      {
+        "text": "The model score indicates a high band based on historical patterns, but the playbook notes that model scores are not proof of wrongdoing or list matches.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "When there is one weak signal such as a high ML score with no list hit, the playbook indicates the case should be monitored.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ]
+      }
+    ]
+  }
+}

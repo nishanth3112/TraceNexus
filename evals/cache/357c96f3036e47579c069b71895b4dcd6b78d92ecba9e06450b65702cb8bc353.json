@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 756,
+  "output": {
+    "text": "Thought: I will check the address history for the flagged address to understand its transfers and fan-out patterns.\nAction: address_history\nAction Input: {\"address\": \"0x51a2bce5f3f3100193806a9a4f50c8a90507a0fa\"}"
+  }
+}

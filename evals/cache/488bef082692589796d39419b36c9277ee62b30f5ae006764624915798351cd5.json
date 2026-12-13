@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 1118,
+  "output": {
+    "text": "Thought: The tool failed to return address history, but I have existing evidence from the alert and evidence list regarding the scam counterparty and ML risk score.\nFinal Answer: {\"summary\": \"The flagged address received 65,000 USDT from a scam counterparty and exhibits high ML risk due to rapid fund movement and association with an investment scam collector list.\", \"claims\": [{\"text\": \"65,000 USDT was transferred from 0x3c0d7a98d76254df80761ccb7d3564e1d7e90a1a to 0xcc61980731f1a0c7b84c9db88d0292d43cfb2dd0 on 2026-12-09\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"The ML risk score is 0.91 with funds leaving within 3 minutes of arriving\", \"evidence_ids\": [\"E2\"]}, {\n\"text\": \"The address is on the ScamSniffer list as an Investment scam collector\", \"evidence_ids\": [\"E3\"]}]}"
+  }
+}

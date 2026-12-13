@@ -1,0 +1,38 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1474,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The flagged address received 75 ETH and triggered a high ML risk score based on rapid transaction patterns. Because there is only a high model score without confirming list hits or other independent signals, the guidelines suggest monitoring rather than escalating.",
+    "claims": [
+      {
+        "text": "Address 0xdd0523f9d644bf63ecaf4f01de6169d59d54d750 received 75 ETH from 0xc472ae3964d97ddd436cb072023b65bcddf7177c.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is 0.93 in the high band with top factors including rapid fund departure and splitting.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Playbooks state that a high ML score is a reason to look closer and never the sole basis for escalation.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "When the only signal is a high ML score with no list hit, the recommendation should be to monitor.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

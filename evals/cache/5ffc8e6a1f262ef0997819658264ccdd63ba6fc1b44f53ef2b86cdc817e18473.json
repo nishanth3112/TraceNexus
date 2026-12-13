@@ -1,0 +1,24 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1088,
+  "output": {
+    "summary": "The flagged address is on the ScamSniffer list as a fake airdrop site and received an unsolicited transfer from a counterparty, which aligns with false positive and policy guidelines regarding unsolicited transfers and community lists.",
+    "claims": [
+      {
+        "text": "The flagged address is on the ScamSniffer list as a fake airdrop site.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "According to the false positives policy chunk, receiving an unsolicited transfer or being on a stale list without proactive engagement can indicate a false positive where the address merely received funds.",
+        "evidence_ids": [
+          "E4",
+          "E6"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1327,
+  "output": {
+    "summary": "The alerted address is flagged for high ML risk and a ScamSniffer list hit, matching patterns for an investment scam collector receiving funds from numerous distinct addresses. Team-written playbooks note that agents can only recommend actions and highlight that multiple converging signals support an escalation recommendation.",
+    "claims": [
+      {
+        "text": "The alerted address 0xcc61980731f1a0c7b84c9db88d0292d43cfb2dd0 is listed on ScamSniffer as an Investment scam collector and has an ML risk score of 0.91 in the high band.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "Team-written playbook guidance indicates that several independent signals agreeing, such as a scam-list hit combined with a high ML score, warrant an escalation recommendation.",
+        "evidence_ids": [
+          "E5",
+          "E7"
+        ]
+      },
+      {
+        "text": "Team-written playbooks clarify that agents only recommend actions while human compliance analysts make the final decision.",
+        "evidence_ids": [
+          "E7"
+        ]
+      }
+    ]
+  }
+}

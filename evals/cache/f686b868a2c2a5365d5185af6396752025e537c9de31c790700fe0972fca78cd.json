@@ -1,0 +1,38 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1357,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "high",
+    "summary": "The flagged address received a high ML risk score of 0.90 based on recent activity and rapid outflow patterns, but there is no list match or confirmed malicious activity. According to the playbook, a single high ML score with no list hit warrants a monitor recommendation.",
+    "claims": [
+      {
+        "text": "The flagged address received 40 ETH from the counterparty on 2026-12-03.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML model assigned a high risk score of 0.90 due to factors such as being first seen 2 days ago and receiving funds from 184 distinct addresses in 7 days.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The ML risk score estimates similarity to listed addresses but is not proof of wrongdoing or a list match.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "A high ML score with no other independent signals calls for a monitor recommendation.",
+        "evidence_ids": [
+          "E5"
+        ]
+      }
+    ]
+  }
+}

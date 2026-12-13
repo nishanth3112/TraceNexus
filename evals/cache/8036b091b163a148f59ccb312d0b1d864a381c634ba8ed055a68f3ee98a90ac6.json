@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 1275,
+  "output": {
+    "text": "Thought: The address history tool failed to return data, but I can rely on the existing evidence to form a summary and claims.\nFinal Answer: {\"summary\": \"The flagged address received 2,400,000 USDT from the counterparty, exhibiting high-risk transfer behavior with a high ML risk score. USD 48M was moved in 30 days, predominantly with exchange hot wallets. Further tool lookups failed to retrieve additional transfer history.\", \"claims\": [{\"text\": \"2,400,000 USDT was transferred from 0xd3ed94f2e21f7fd5c99c32782da2539100d0ef8f to the flagged address 0x19c6e26b3308dec70cae93c57bf90c5eb205e73f.\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"The ML risk score for the flagged address is 0.86 in the high band, with 92% of volume with labelled exchange hot wallets.\", \"evidence_ids\": [\"E2\"]}]}"
+  }
+}

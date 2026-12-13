@@ -1,0 +1,39 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 11462,
+  "output": {
+    "summary": "The ML model has flagged the address 0x2feef001a7a2a8af874da26062397adc27f3d6a3 as high risk (0.85 score), with the top contributing factors being that 60% of its inflows are unlisted tokens, the address has been active for over 6 years, and 92% of its volume is with labelled exchange hot wallets. However, based on the playbook, a high ML score alone is not sufficient to escalate. It is important to consider potential false positives, such as interactions with exchange hot wallets or other known services. This case should be carefully reviewed for additional signals before a final decision is made.",
+    "claims": [
+      {
+        "text": "The ML score is not a definitive proof of illicit activity but indicates the address's transaction history resembles that of known sanctioned or scam addresses.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "A high ML score alone is not sufficient to escalate the case and must be considered in the context of other evidence or signals.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ]
+      },
+      {
+        "text": "If the address's activity is primarily with known services like exchange hot wallets, it could be a false positive and may not require escalation.",
+        "evidence_ids": [
+          "E2",
+          "E5"
+        ]
+      },
+      {
+        "text": "The recommendation should be to monitor the case if the only signal is the high ML score without additional suspicious patterns or confirmed sanctions matches.",
+        "evidence_ids": [
+          "E4",
+          "E5"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 26236,
+  "output": {
+    "summary": "The alert involves a high ML risk score for the address 0x54c40bede556d32151110d174d3b567dfaec4652, which is flagged due to factors like being newly created, receiving funds from many addresses, and round transfers. The ML score is not a definitive proof of wrongdoing, but it prompts the need for closer review. There is no evidence of a direct sanctions match or fraud at this stage.",
+    "claims": [
+      {
+        "text": "The ML model score of 0.88 for the address indicates a high risk based on patterns similar to those of sanctioned or scam addresses, but it is not proof of wrongdoing and should not be treated as such.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "The transaction of 120 ETH from the counterparty to the flagged address is a notable transfer, but it does not alone establish malicious intent or sanctions exposure.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The absence of a direct match with a sanctions list or evidence of theft or fraud suggests that the alert should be reviewed further before escalation.",
+        "evidence_ids": [
+          "E4",
+          "E6"
+        ]
+      }
+    ]
+  }
+}

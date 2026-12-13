@@ -1,0 +1,35 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 12134,
+  "output": {
+    "summary": "The flagged Ethereum address is on the OFAC SDN list as a sanctioned OTC desk. This creates an obligation to block and report the associated property. The alert is based on a sanctioned counterparty, and the ML score is low, but the sanctions list match overrides the model's assessment.",
+    "claims": [
+      {
+        "text": "The flagged address 0x51a2bce5f3f3100193806a9a4f50c8a90507a0fa is on the OFAC SDN list as a sanctioned OTC desk, according to a snapshot from 2026-11-28.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "U.S. persons must block the property of persons on the SDN List and report it to OFAC within 10 business days, as per OFAC's guidance on digital currency.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "The alert reason 'sanctioned_counterparty' indicates a match to an address on the OFAC SDN list, and such alerts require escalation regardless of the ML score.",
+        "evidence_ids": [
+          "E6"
+        ]
+      },
+      {
+        "text": "OFAC may add digital currency addresses to the SDN List to alert the public, but these addresses are not exhaustive, so other addresses controlled by the same person may not be listed but still need to be blocked.",
+        "evidence_ids": [
+          "E5"
+        ]
+      }
+    ]
+  }
+}

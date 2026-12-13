@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 3992,
+  "output": {
+    "text": "Thought: The address history tool failed to return data, but I have sufficient evidence from the alert and initial evidence list to summarize the findings.\nFinal Answer: The flagged address 0x43e1cb8aef72570143c656fc5b1202f15bf1307c received 1,150,000 USDC from the counterparty 0x030f32986079ffdfce62781d98b6462a7c56f683 [E1]. The address has an ML risk score of 0.86 with $48M moved in 30 days and fixed monthly outflows [E2]."
+  }
+}

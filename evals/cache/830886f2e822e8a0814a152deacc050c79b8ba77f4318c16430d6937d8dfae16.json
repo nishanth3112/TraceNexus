@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 11026,
+  "output": {
+    "text": "Thought: I need to investigate the flagged address's transaction history to determine if there are patterns of fund movement consistent with laundering or scam activity. I will start by using the address_history tool to summarize its recent transfers.\nAction: address_history\nAction Input: {\"address\": \"0xd33dfca845748106671d7eacc9772f9cf1a84693\"}"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "setup": "agents_single",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 1015,
+  "output": {
+    "text": "Thought: The address history tool was unavailable, but I can use the existing evidence to summarize the findings.\nFinal Answer: The flagged address 0x849d783d2d7ce52f3aa33541c556a0d02dea26cf received 7,800 USDC from the counterparty 0x8234c08f2fe36541a35952be3fb8fbccfcb4b463 [E1]. The address has an ML risk score of 0.62 with high activity including receiving from 184 distinct addresses [E2]. Furthermore, it is listed on the ScamSniffer list as Fake_Phishing [E3]."
+  }
+}

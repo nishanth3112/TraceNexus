@@ -1,0 +1,30 @@
+{
+  "setup": "agents_routed",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 3999,
+  "output": {
+    "risk_band": "high",
+    "summary": "The flagged address 0xce3cfdf9697b12fe3d9681af92254558c4316bcf received 900 USDC from counterparty 0xf9ab3b770b79d124892c43b5c4a99fec6b0324e4, triggering a scam_counterparty alert. The address has a low ML risk score but is listed on ScamSniffer as a Spam token airdropper. This discrepancy suggests a potential high-risk situation.",
+    "claims": [
+      {
+        "text": "The flagged address received 900 USDC from the counterparty 0xf9ab3b770b79d124892c43b5c4a99fec6b0324e4 on 2026-12-07.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The flagged address has a low ML risk score of 0.30, with top factors including 60% of inflows being unlisted tokens and the address being active for over 6 years.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address is listed on ScamSniffer as a Spam token airdropper, indicating potential scam activity.",
+        "evidence_ids": [
+          "E3"
+        ]
+      }
+    ]
+  }
+}

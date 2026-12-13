@@ -1,0 +1,30 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1270,
+  "output": {
+    "summary": "This alert involves a transaction with a sanctioned counterparty matching the OFAC SDN list. According to policy and FAQs, sanctions obligations apply equally to digital currencies, requiring screening, blocking of property when matched, and reporting.",
+    "claims": [
+      {
+        "text": "The alert is triggered due to a sanctioned counterparty match on the OFAC SDN list snapshot from 2026-11-28.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "Sanctions obligations do not change for digital currency, and U.S. persons must block property of persons on the SDN list and run risk-based compliance programs.",
+        "evidence_ids": [
+          "E6",
+          "E7"
+        ]
+      },
+      {
+        "text": "The Trace Nexus playbook suggests confirming exact matches character-by-character and notes that an exact match on the SDN list warrants an escalate recommendation.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

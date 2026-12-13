@@ -1,0 +1,30 @@
+{
+  "setup": "agents_routed",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1096,
+  "output": {
+    "risk_band": "high",
+    "summary": "A high-risk Ethereum address 0x535e82f3781b7c0e791a9091b6ea6d6c11d0c830 was flagged due to a transaction of 640,000 USDT from 0xf95311cd0d54bcb0f1150df12525e1890ead5670. The address has a high ML risk score of 0.86.",
+    "claims": [
+      {
+        "text": "The flagged address 0x535e82f3781b7c0e791a9091b6ea6d6c11d0c830 received 640,000 USDT from 0xf95311cd0d54bcb0f1150df12525e1890ead5670 on December 1, 2026.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The address 0x535e82f3781b7c0e791a9091b6ea6d6c11d0c830 has a high ML risk score of 0.86, indicating a high-risk profile.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The top factors contributing to the high ML risk score include 92% of volume being with labelled exchange hot wallets and USD 48M moved in 30 days.",
+        "evidence_ids": [
+          "E2"
+        ]
+      }
+    ]
+  }
+}

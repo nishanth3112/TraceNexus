@@ -1,0 +1,9 @@
+{
+  "setup": "agents_routed",
+  "task": "behavioral",
+  "schema": "AgentText",
+  "latency_ms": 1167,
+  "output": {
+    "text": "Thought: I now know the final answer\nFinal Answer: {\"summary\": \"The flagged address received 310 ETH from a sanctioned counterparty and exhibits a medium ML risk score due to large volume and round amounts.\", \"claims\": [{\"text\": \"310 ETH was transferred from 0x9f0c37a966788245518407283592b97f9f336f7a to 0x97b284c71ce63de20c91f50692d7d18d274db0d0 on 2026-12-04.\", \"evidence_ids\": [\"E1\"]}, {\"text\": \"The ML risk score for the flagged address is 0.55 in the medium band, with top factors including USD 48M moved in 30 days and 80% round amounts.\", \"evidence_ids\": [\"E2\"]}, {\"text\": \"The flagged address is on the OFAC SDN list as unlabeled.\", \"evidence_ids\": [\"E3\"]}]}"
+  }
+}

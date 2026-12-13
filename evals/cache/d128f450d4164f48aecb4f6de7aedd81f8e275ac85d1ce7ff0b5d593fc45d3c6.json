@@ -1,0 +1,30 @@
+{
+  "setup": "agents_single",
+  "task": "triage",
+  "schema": "TriageResult",
+  "latency_ms": 1125,
+  "output": {
+    "risk_band": "high",
+    "summary": "Address 0xd33dfca845748106671d7eacc9772f9cf1a84693 was flagged due to a scam counterparty and is present on the ScamSniffer list as a fake airdrop site. A transaction of 150 USDC from the counterparty was recorded. Despite a low ML risk score, the list hit elevates the overall risk.",
+    "claims": [
+      {
+        "text": "The flagged address received 150 USDC from the counterparty on 2026-12-08.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML model assessed a low risk score of 0.20 based on address age.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address is listed on ScamSniffer as a fake airdrop site.",
+        "evidence_ids": [
+          "E3"
+        ]
+      }
+    ]
+  }
+}

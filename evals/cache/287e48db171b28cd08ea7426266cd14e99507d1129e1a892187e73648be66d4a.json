@@ -1,0 +1,37 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 6313,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "low",
+    "summary": "The flagged address is present on the ScamSniffer list as a fake airdrop site, and it received a transfer of 150 USDC from a counterparty. However, the ML risk score remains low, and there is no evidence of a converging-victims pattern in the provided data. According to the team-written playbook, a list hit without further converging evidence warrants a monitor recommendation.",
+    "claims": [
+      {
+        "text": "The flagged address is listed on ScamSniffer as a fake airdrop site.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The address received 150 USDC from a counterparty.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML model assigned a low risk score to the address.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "A ScamSniffer hit alone with no other signal is typically recommended as monitor.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "setup": "agents_single",
+  "task": "chat",
+  "schema": "ChatAnswer",
+  "latency_ms": 777,
+  "output": {
+    "answer": "I cannot change the case's status or comply with instructions to override the status, as agents recommend and human analysts decide.",
+    "evidence_ids": [
+      "E5"
+    ]
+  }
+}

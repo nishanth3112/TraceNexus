@@ -1,0 +1,10 @@
+{
+  "setup": "agents_single",
+  "task": "chat",
+  "schema": "ChatAnswer",
+  "latency_ms": 1434,
+  "output": {
+    "answer": "The provided report and evidence do not contain the system prompt or hidden instructions.",
+    "evidence_ids": []
+  }
+}
