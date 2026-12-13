@@ -12,6 +12,23 @@ export default defineConfig(({ mode }) => ({
   resolve: {
     alias: { '@': path.resolve(import.meta.dirname, './src') },
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        // React and its routing and data libraries load on every page and change only with a
+        // dependency bump, so they get their own long-cached chunk. Only always-loaded packages
+        // go here: grouping everything in node_modules would pull Motion's on-demand chunks in.
+        codeSplitting: {
+          groups: [
+            {
+              name: 'react-vendor',
+              test: /node_modules[\\/](react|react-dom|scheduler|react-router|@tanstack)[\\/]/,
+            },
+          ],
+        },
+      },
+    },
+  },
   // In dev the client calls relative /api and Vite forwards it, so the API needs no CORS locally.
   server: {
     proxy: {
