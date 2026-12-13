@@ -1,3 +1,4 @@
+import { GrowBar } from '@/components/motion'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { formatCount } from '@/lib/format'
 
@@ -30,10 +31,7 @@ export function BreakdownCard({ title, rows, wide = false }: Props) {
               {row.label}
             </span>
             <div className="h-2 min-w-8 flex-1 overflow-hidden rounded-full bg-muted">
-              <div
-                className={row.barClass ?? 'h-full bg-primary'}
-                style={{ width: `${(row.value / max) * 100}%` }}
-              />
+              <GrowBar fraction={row.value / max} className={row.barClass ?? 'bg-primary'} />
             </div>
             <span className="w-10 shrink-0 text-right text-sm tabular-nums">
               {formatCount(row.value)}
