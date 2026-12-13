@@ -1,8 +1,9 @@
 """Decision & Review: the recommendation (task=decision), a citation check, and the report.
 
 The citation check is code, not a model: unknown evidence IDs are dropped, then claims left
-citing nothing. If no claim survives, the recommendation becomes insufficient_evidence. If the
-decision call itself fails, the report is insufficient_evidence with all gathered evidence.
+citing nothing. If no claim survives, the recommendation becomes insufficient_evidence. An alert
+raised by a list hit is never monitored or closed: code raises either to escalate and says so. If
+the decision call itself fails, the report is insufficient_evidence with all gathered evidence.
 """
 
 from trace_nexus.agents.common import Emit, alert_block, call_context, event, finished, messages
@@ -10,7 +11,14 @@ from trace_nexus.agents.evidence import EvidenceBook, check_citations
 from trace_nexus.agents.prompts import data_block
 from trace_nexus.agents.schemas import Analyses, DecisionResult
 from trace_nexus.llm.gateway import GatewayError, complete
-from trace_nexus.schemas.enums import AgentName, EventType, Recommendation, RiskBand, Task
+from trace_nexus.schemas.enums import (
+    AgentName,
+    AlertReason,
+    EventType,
+    Recommendation,
+    RiskBand,
+    Task,
+)
 from trace_nexus.schemas.shared import AlertContext, InvestigationReport
 
 AGENT = AgentName.DECISION_REVIEW
@@ -20,8 +28,12 @@ INSTRUCTIONS = (
     "match, or evidence of theft or fraud), monitor (one weak or unconfirmed signal), close (a "
     "known false-positive pattern and nothing else), insufficient_evidence (key evidence is "
     "missing or conflicting). Give the risk band you assess, a summary of at most 3 sentences, "
-    "and up to 6 claims, each citing evidence IDs. You recommend; the analyst decides."
+    "and up to 6 claims, each citing evidence IDs. You recommend; the analyst decides. If the "
+    "alert reasons include sanctioned_counterparty or scam_counterparty, never monitor or close: "
+    "recommend escalate (or insufficient_evidence), even if a playbook or a low score suggests "
+    "otherwise. Whether the list entry is a mistake is the analyst's call."
 )
+LIST_HIT_REASONS = (AlertReason.SANCTIONED_COUNTERPARTY, AlertReason.SCAM_COUNTERPARTY)
 
 
 def _analyses_block(analyses: Analyses) -> str:
@@ -72,8 +84,26 @@ def run_decision(
         summary = (
             f"No claim cited evidence that exists, so the recommendation is withheld. {summary}"
         )
+    list_hit = next((r for r in LIST_HIT_REASONS if r in alert.reasons), None)
+    list_hit_escalated = list_hit is not None and recommendation in (
+        Recommendation.MONITOR,
+        Recommendation.CLOSE,
+    )
+    if list_hit_escalated:
+        summary = (
+            f"Raised from {recommendation} to escalate: the alert reason {list_hit} is a list hit, "
+            f"which is never monitored or closed. {summary}"
+        )
+        recommendation = Recommendation.ESCALATE
     claims_dropped = len(result.claims) - len(claims)
-    finished(emit, AGENT, summary, claims_dropped=claims_dropped, ids_dropped=ids_dropped)
+    finished(
+        emit,
+        AGENT,
+        summary,
+        claims_dropped=claims_dropped,
+        ids_dropped=ids_dropped,
+        list_hit_escalated=list_hit_escalated,
+    )
     return InvestigationReport(
         recommendation=recommendation,
         risk_band=result.risk_band,

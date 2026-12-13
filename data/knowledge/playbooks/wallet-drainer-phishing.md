@@ -25,4 +25,4 @@ Follow the money from the victim to the first collector address, and check wheth
 
 ## Recommendation
 
-A counterparty on the ScamSniffer list with a converging-victims pattern is `escalate`. A ScamSniffer hit alone, with no other signal, is usually `monitor`, because community lists can contain mistakes.
+A counterparty on the ScamSniffer list is `escalate`, never `monitor` or `close`, even as a single transfer with no other signal. Community lists can contain mistakes, so say how strong the other evidence is; whether the entry is a mistake is the analyst's call. A converging-victims pattern makes the case stronger.
