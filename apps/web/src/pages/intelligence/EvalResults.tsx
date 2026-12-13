@@ -1,5 +1,6 @@
 import { USE_MOCKS } from '@/api/client'
 import type { IntelligenceSummary } from '@/api/types'
+import { MiniBar } from '@/components/motion'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import {
   Table,
@@ -40,15 +41,19 @@ function EvalTable({ run }: { run: LatestEval }) {
               {SETUP_LABELS[s.setup] ?? humanize(s.setup)}
             </TableCell>
             <TableCell
-              className={`text-right tabular-nums ${s.accuracy === best ? 'font-semibold' : ''}`}
+              className={`text-right font-mono tabular-nums ${s.accuracy === best ? 'font-semibold' : ''}`}
             >
               {formatPercent(s.accuracy)}
+              <MiniBar fraction={s.accuracy} />
             </TableCell>
-            <TableCell className="text-right tabular-nums">
+            <TableCell className="text-right font-mono tabular-nums">
               {formatPercent(s.citation_rate)}
+              {s.citation_rate !== null && <MiniBar fraction={s.citation_rate} />}
             </TableCell>
-            <TableCell className="text-right tabular-nums">{formatCost(s.avg_cost_usd)}</TableCell>
-            <TableCell className="text-right tabular-nums">
+            <TableCell className="text-right font-mono tabular-nums">
+              {formatCost(s.avg_cost_usd)}
+            </TableCell>
+            <TableCell className="text-right font-mono tabular-nums">
               {formatLatency(s.avg_latency_ms)}
             </TableCell>
           </TableRow>

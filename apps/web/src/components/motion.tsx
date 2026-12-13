@@ -30,6 +30,15 @@ interface GrowBarProps {
   className?: string
 }
 
+// A small inline meter for table cells; the number beside it stays the source of truth.
+export function MiniBar({ fraction, className = 'bg-ice' }: GrowBarProps) {
+  return (
+    <div aria-hidden className="mt-1 ml-auto h-1 w-16 overflow-hidden rounded-full bg-muted">
+      <GrowBar fraction={fraction} className={className} />
+    </div>
+  )
+}
+
 // A bar that grows from the left. MotionConfig's reducedMotion="user" makes it jump instead.
 export function GrowBar({ fraction, className }: GrowBarProps) {
   return (
