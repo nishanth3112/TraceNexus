@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import { useState } from 'react'
 import { useDecision } from '@/api/investigations'
 import type { DecisionChoice, Investigation } from '@/api/types'
@@ -8,15 +9,27 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { formatTime, RECOMMENDATION_LABELS } from '@/lib/format'
+import { enter, usePrefersReducedMotion } from '@/lib/motion'
 
 const NOTE_MAX = 2000
 
-function Decided({ investigation }: { investigation: Investigation }) {
+// justNow: the analyst decided in this session, so the result slides in with a confirmation.
+function Decided({ investigation, justNow }: { investigation: Investigation; justNow: boolean }) {
   const d = investigation.decision!
+  const reduce = usePrefersReducedMotion()
   return (
-    <div className="flex flex-col gap-2 text-sm">
+    <motion.div
+      {...(justNow ? enter(reduce) : { initial: false })}
+      role={justNow ? 'status' : undefined}
+      className="flex flex-col gap-2 text-sm"
+    >
+      {justNow && <p className="font-medium text-ice">Decision recorded.</p>}
       <div className="flex items-center gap-2">
-        <Badge variant={d.decision === 'approve' ? 'default' : 'destructive'}>
+        <Badge
+          className={
+            d.decision === 'approve' ? 'bg-ice text-background' : 'bg-muted text-muted-foreground'
+          }
+        >
           {d.decision === 'approve' ? 'Approved' : 'Rejected (overridden)'}
         </Badge>
         <span className="text-muted-foreground">
@@ -24,7 +37,7 @@ function Decided({ investigation }: { investigation: Investigation }) {
         </span>
       </div>
       {d.note && <p className="rounded-md bg-muted p-2">{d.note}</p>}
-    </div>
+    </motion.div>
   )
 }
 
@@ -51,7 +64,9 @@ export function DecisionPanel({ investigation }: { investigation: Investigation 
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
-        {investigation.decision && <Decided investigation={investigation} />}
+        {investigation.decision && (
+          <Decided investigation={investigation} justNow={decide.isSuccess} />
+        )}
         {open && !isAnalyst && (
           <p className="text-sm text-muted-foreground">Signed in as a viewer: read-only.</p>
         )}
@@ -73,11 +88,16 @@ export function DecisionPanel({ investigation }: { investigation: Investigation 
             </div>
             {decide.error && <p className="text-sm text-destructive">{decide.error.message}</p>}
             <div className="flex gap-2">
-              <Button onClick={() => submit('approve')} disabled={decide.isPending}>
+              <Button
+                className="min-h-11 px-4"
+                onClick={() => submit('approve')}
+                disabled={decide.isPending}
+              >
                 Approve
               </Button>
               <Button
-                variant="destructive"
+                variant="outline"
+                className="min-h-11 px-4"
                 onClick={() => submit('reject')}
                 disabled={decide.isPending}
               >

@@ -25,6 +25,13 @@ export const useTransactions = (filters: TransactionFilters) =>
     getNextPageParam: (last) => last.next_cursor,
   })
 
+export const useLatestTransfers = () =>
+  useQuery({
+    queryKey: ['transactions', 'latest'],
+    queryFn: () => api.listTransactions({ limit: 8 }),
+    refetchInterval: 10_000,
+  })
+
 export const useIntelligenceSummary = () =>
   useQuery({
     queryKey: ['intelligence-summary'],

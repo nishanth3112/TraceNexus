@@ -13,6 +13,7 @@ import { AuditLog } from './AuditLog'
 import { ChatPanel } from './ChatPanel'
 import { DecisionPanel } from './DecisionPanel'
 import { ReportPanel } from './ReportPanel'
+import { TransferPath } from './TransferPath'
 
 function MlRiskCard({ alert }: { alert: AlertDetail }) {
   return (
@@ -90,6 +91,7 @@ export function InvestigationWorkspace() {
   return (
     <div className="flex flex-col gap-6">
       <AlertHeader alert={alert} />
+      <TransferPath alert={alert} />
       {alert.investigation_id ? (
         <CaseBody key={alert.investigation_id} alert={alert} invId={alert.investigation_id} />
       ) : (

@@ -1,3 +1,4 @@
+import { motion } from 'motion/react'
 import { Link } from 'react-router'
 import type { Transaction } from '@/api/types'
 import { HexLink } from '@/components/common'
@@ -11,6 +12,10 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { formatTokenAmount, formatUsd, timeAgo } from '@/lib/format'
+import { enter, usePrefersReducedMotion } from '@/lib/motion'
+
+// Rows enter with a short stagger when they mount: on load, after a filter change, on Load more.
+const MotionRow = motion.create(TableRow)
 
 interface Props {
   rows: Transaction[]
@@ -18,6 +23,7 @@ interface Props {
 }
 
 export function TransactionTable({ rows, onSelectAddress }: Props) {
+  const reduce = usePrefersReducedMotion()
   return (
     <Table>
       <TableHeader>
@@ -32,8 +38,8 @@ export function TransactionTable({ rows, onSelectAddress }: Props) {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {rows.map((tx) => (
-          <TableRow key={tx.id}>
+        {rows.map((tx, i) => (
+          <MotionRow key={tx.id} {...enter(reduce, i)}>
             <TableCell className="text-muted-foreground" title={tx.block_time}>
               {timeAgo(tx.block_time)}
             </TableCell>
@@ -54,19 +60,21 @@ export function TransactionTable({ rows, onSelectAddress }: Props) {
                 onClick={() => onSelectAddress(tx.to_address)}
               />
             </TableCell>
-            <TableCell className="text-right tabular-nums">
+            <TableCell className="text-right font-mono tabular-nums">
               {formatTokenAmount(tx.value, tx.decimals)}{' '}
               <span className="text-muted-foreground">{tx.token}</span>
             </TableCell>
-            <TableCell className="text-right tabular-nums">{formatUsd(tx.value_usd)}</TableCell>
+            <TableCell className="text-right font-mono tabular-nums">
+              {formatUsd(tx.value_usd)}
+            </TableCell>
             <TableCell>
               {tx.alert_id ? (
                 <Link to={`/alerts/${tx.alert_id}`}>
-                  <Badge variant="destructive">Flagged</Badge>
+                  <Badge className="bg-signal text-signal-foreground">Flagged</Badge>
                 </Link>
               ) : null}
             </TableCell>
-          </TableRow>
+          </MotionRow>
         ))}
         {rows.length === 0 && (
           <TableRow>

@@ -75,7 +75,7 @@ export function InvestigationList() {
                     <TableCell>
                       <RiskBadge band={a.risk_band} score={a.risk_score} />
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">
+                    <TableCell className="text-right font-mono tabular-nums">
                       {formatUsd(a.value_usd)}
                     </TableCell>
                   </TableRow>
