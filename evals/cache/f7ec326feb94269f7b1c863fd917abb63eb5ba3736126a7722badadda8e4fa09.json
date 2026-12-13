@@ -1,0 +1,37 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1430,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address received a transfer from a counterparty associated with scam activity and is listed on the ScamSniffer list as a spam token airdropper. According to investigative policy, alert reasons involving scam or sanctioned counterparties must never be monitored or closed. Therefore, this case requires escalation for human analyst review.",
+    "claims": [
+      {
+        "text": "The flagged address received 900 USDC from counterparty 0xf9ab3b770b79d124892c43b5c4a99fec6b0324e4.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is low at 0.30, with top factors including 60% unlisted token inflows and over 6 years of activity.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address is on the ScamSniffer list as a spam token airdropper.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "Playbook guidance specifies that a counterparty on a scam list must be escalated and never monitored or closed.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1162,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is listed on the OFAC SDN list as a sanctioned OTC desk and received 12,500 USDT. Despite a low ML risk score, the presence of a sanctioned counterparty alert requires immediate escalation. Human analysts must review the case for potential blocking and reporting obligations.",
+    "claims": [
+      {
+        "text": "The flagged address is on the OFAC SDN list as a sanctioned OTC desk.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The address received 12,500 USDT from the counterparty.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is low at 0.12.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Alerts with sanctioned counterparty reasons must be escalated regardless of the ML score.",
+        "evidence_ids": [
+          "E6"
+        ]
+      }
+    ]
+  }
+}

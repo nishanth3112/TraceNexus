@@ -1,0 +1,29 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1227,
+  "output": {
+    "summary": "The flagged address is linked to a ScamSniffer list hit for wallet draining and received a transfer from a counterparty. Team-written playbooks note that ScamSniffer list hits normally warrant escalation, though playbooks are not official guidance.",
+    "claims": [
+      {
+        "text": "The flagged address appears on the ScamSniffer list as a wallet drainer based on a snapshot from December 1, 2026.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "According to the wallet-drainer playbook, a counterparty on the ScamSniffer list leads to an escalate recommendation, although these playbooks are team-written and not official guidance.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "A transaction of 3.1 ETH occurred between the counterparty and the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      }
+    ]
+  }
+}

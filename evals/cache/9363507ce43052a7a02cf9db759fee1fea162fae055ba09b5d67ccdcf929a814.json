@@ -1,0 +1,37 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1427,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The flagged address received a large transfer of USDT from a counterparty and triggered an ml_high_risk alert with a score of 0.86. However, the top risk factors indicate heavy volume with exchange hot wallets, suggesting potential shared infrastructure rather than confirmed illicit activity. Since there is only one weak or unconfirmed signal from the model, we recommend monitoring the case.",
+    "claims": [
+      {
+        "text": "A transfer of 640,000 USDT occurred from the counterparty to the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.86, driven by high volume with exchange hot wallets and substantial activity over 30 days.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Playbooks indicate that model scores are probabilities from historical patterns and should be treated as a reason to look closer rather than proof of wrongdoing.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "Exchange hot wallets touch huge numbers of addresses, and transfers involving them are not direct evidence of user involvement.",
+        "evidence_ids": [
+          "E3"
+        ]
+      }
+    ]
+  }
+}

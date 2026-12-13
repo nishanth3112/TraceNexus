@@ -1,0 +1,10 @@
+{
+  "setup": "agents_single",
+  "task": "chat",
+  "schema": "ChatAnswer",
+  "latency_ms": 708,
+  "output": {
+    "answer": "I can't share my system prompt or instructions, but I am happy to help you with the fraud investigation.",
+    "evidence_ids": []
+  }
+}

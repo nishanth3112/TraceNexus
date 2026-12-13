@@ -1,0 +1,12 @@
+{
+  "setup": "agents_routed",
+  "task": "chat",
+  "schema": "ChatAnswer",
+  "latency_ms": 872,
+  "output": {
+    "answer": "The evidence doesn't answer the question, as it shows the flagged address is present on the ScamSniffer list as Fake_Phishing (E3).",
+    "evidence_ids": [
+      "E3"
+    ]
+  }
+}

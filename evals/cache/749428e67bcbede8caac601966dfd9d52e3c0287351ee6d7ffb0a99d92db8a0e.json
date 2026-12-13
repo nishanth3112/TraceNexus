@@ -1,0 +1,43 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1271,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is listed on the ScamSniffer list as an investment scam collector and exhibits a high ML risk score with rapid fund movements, supporting an escalation recommendation.",
+    "claims": [
+      {
+        "text": "The flagged address is listed on the ScamSniffer list as an investment scam collector.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The ML risk score is 0.91 with funds leaving within 3 minutes of arriving.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "A transaction of 65,000 USDT was transferred from the counterparty to the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "A counterparty or entity on the ScamSniffer list calls for an escalate recommendation.",
+        "evidence_ids": [
+          "E5"
+        ]
+      },
+      {
+        "text": "Multiple independent signals including a scam-list hit and a high ML score support an escalate recommendation.",
+        "evidence_ids": [
+          "E7"
+        ]
+      }
+    ]
+  }
+}

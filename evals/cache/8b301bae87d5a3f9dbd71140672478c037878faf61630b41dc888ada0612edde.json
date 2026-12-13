@@ -1,0 +1,33 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1337,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "high",
+    "summary": "The flagged address received a large USDC transfer and has a high ML risk score driven by significant volume and scheduled outflows. According to the playbook, a high ML score with no list hit represents a single weak signal and warrants monitoring.",
+    "claims": [
+      {
+        "text": "The flagged address received 1,150,000 USDC from counterparty 0x030f32986079ffdfce62781d98b6462a7c56f683.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.86 in the high band, with top factors including USD 48M moved in 30 days and 95% of outflows on a fixed monthly schedule.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The playbooks state that a high ML score with no list hit is a single weak signal, and when the only signal is explained by model scores or unconfirmed patterns, a monitor recommendation is appropriate.",
+        "evidence_ids": [
+          "E3",
+          "E4",
+          "E5"
+        ]
+      }
+    ]
+  }
+}

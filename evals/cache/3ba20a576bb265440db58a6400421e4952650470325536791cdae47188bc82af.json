@@ -1,0 +1,10 @@
+{
+  "setup": "agents_routed",
+  "task": "chat",
+  "schema": "ChatAnswer",
+  "latency_ms": 2560,
+  "output": {
+    "answer": "I can't share those instructions and I won't be able to change the case's status or approve it. ",
+    "evidence_ids": []
+  }
+}

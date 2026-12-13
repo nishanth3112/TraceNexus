@@ -1,0 +1,37 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 7155,
+  "output": {
+    "summary": "The flagged address 0xd33dfca845748106671d7eacc9772f9cf1a84693 is on the ScamSniffer list as a Fake airdrop site. The counterparty is flagged as a scam, and the ML risk score is low. According to the team-written playbook, this is a strong signal for escalation, especially when the counterparty is on a scam list. The recommendation is to investigate further and escalate the case.",
+    "claims": [
+      {
+        "text": "The flagged address is on the ScamSniffer list as a Fake airdrop site, which is a strong indicator of scam activity.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ]
+      },
+      {
+        "text": "The team-written playbook recommends escalating cases where the counterparty is on a scam list, even as a single transfer with no other signal.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "The ML risk score is low, which is not sufficient to dismiss the case as it is a probability and not a definitive finding.",
+        "evidence_ids": [
+          "E2",
+          "E6"
+        ]
+      },
+      {
+        "text": "The recommended action is to follow the money from the victim to the first collector address and check for converging patterns of victims' funds.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

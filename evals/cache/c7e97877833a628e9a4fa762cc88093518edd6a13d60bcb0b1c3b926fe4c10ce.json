@@ -1,0 +1,37 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1438,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "medium",
+    "summary": "The flagged address received a transfer of 900 USDC from a counterparty. Although the ML risk score is low at 0.30, the address is present on the ScamSniffer list as a spam token airdropper. Per the investigation playbooks, a ScamSniffer list hit requires an escalation recommendation rather than monitoring or closing.",
+    "claims": [
+      {
+        "text": "Address 0xce3cfdf9697b12fe3d9681af92254558c4316bcf received 900 USDC from 0xf9ab3b770b79d124892c43b5c4a99fec6b0324e4.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.30 in the low band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address is listed on the ScamSniffer list as a spam token airdropper.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A counterparty on the ScamSniffer list dictates an escalate recommendation rather than monitor or close.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

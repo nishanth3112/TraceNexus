@@ -1,0 +1,31 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1255,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "high",
+    "summary": "The flagged address received a high ML risk score of 0.90 based on recent activity and transaction patterns. However, there are no list hits or confirmed fraud, suggesting the activity could be ordinary or require careful monitoring.",
+    "claims": [
+      {
+        "text": "The flagged address received 40 ETH from the counterparty on 2026-12-03.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML model assigned a high-risk score of 0.90 to the flagged address with factors including rapid fund movement and high transaction counts.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "A high ML score indicates similarity to historical patterns but is not proof of wrongdoing on its own.",
+        "evidence_ids": [
+          "E3"
+        ]
+      }
+    ]
+  }
+}

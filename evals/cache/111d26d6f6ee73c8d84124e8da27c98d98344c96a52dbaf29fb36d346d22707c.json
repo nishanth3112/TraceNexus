@@ -1,0 +1,38 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1376,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The flagged address received an ML high-risk score driven by long-term activity and exchange hot wallet volume, but lacks corroborating list hits or direct fraud evidence. According to the playbook, a single high ML score with no list hit is classified as a weak signal requiring monitoring rather than escalation.",
+    "claims": [
+      {
+        "text": "The flagged address received 18 ETH from counterparty 0xd5baf6a294a85bdb455ec006ffbe8d4000329ec6.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is 0.85 in the high band, with 92% of volume involving labelled exchange hot wallets.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "A high ML score alone is not proof and should not serve as the sole basis for escalation.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ]
+      },
+      {
+        "text": "A high ML score with no list hit represents a single weak signal, indicating a recommendation to monitor.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

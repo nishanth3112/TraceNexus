@@ -1,0 +1,31 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1676,
+  "output": {
+    "summary": "The alert concerns an address flagged for a scam counterparty with a medium ML risk score. Based on the provided playbooks, the presence of the address on the ScamSniffer list requires specific handling steps, while model limitations and general false positive checks must be considered.",
+    "claims": [
+      {
+        "text": "The alerted address is on the ScamSniffer list as Fake_Phishing, which under the wallet-drainer phishing playbook recommendations means a counterparty on this list is escalate and never monitor or close.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ]
+      },
+      {
+        "text": "The ML risk score is 0.62 in the medium band, and according to the model limitations playbook, a medium band is near the threshold and deserves a careful second look.",
+        "evidence_ids": [
+          "E2",
+          "E7"
+        ]
+      },
+      {
+        "text": "The false positives playbook notes that an address receiving unsolicited transfers or being a victim must be analyzed carefully to see whether the address chose the interaction.",
+        "evidence_ids": [
+          "E6"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1180,
+  "output": {
+    "summary": "The alerted address is listed on ScamSniffer as a Fake_Phishing address and has a medium ML risk score of 0.62. According to the team playbooks, a counterparty on the ScamSniffer list requires escalation, and the medium ML band warrants a careful review.",
+    "claims": [
+      {
+        "text": "The alerted address is on the ScamSniffer list as Fake_Phishing.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The address has an ML risk score of 0.62, placing it in the medium band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The playbook recommends that a counterparty on the ScamSniffer list must be escalated.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "A medium ML risk band is near the threshold and deserves a careful second look.",
+        "evidence_ids": [
+          "E7"
+        ]
+      }
+    ]
+  }
+}

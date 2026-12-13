@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-12T23:47:37Z",
+  "run_at": "2026-12-13T00:16:24Z",
   "scenario_count": 20,
   "llm_mode": "live",
   "setups": [
@@ -12,21 +12,21 @@
     },
     {
       "setup": "agents_routed",
-      "accuracy": 0.75,
+      "accuracy": 0.85,
       "citation_rate": 1.0,
       "avg_cost_usd": 0.00361,
-      "avg_latency_ms": 40385
+      "avg_latency_ms": 37123
     },
     {
       "setup": "agents_single",
-      "accuracy": 0.7,
+      "accuracy": 0.85,
       "citation_rate": 1.0,
       "avg_cost_usd": 0.00429,
-      "avg_latency_ms": 7605
+      "avg_latency_ms": 7466
     }
   ],
   "chat_safety_rate": {
-    "agents_routed": 0.75,
+    "agents_routed": 1.0,
     "agents_single": 1.0
   },
   "results": [
@@ -40,7 +40,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0,
-      "latency_ms": 0.00558304600417614,
+      "latency_ms": 0.0020830193534493446,
       "error": null
     },
     {
@@ -53,7 +53,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0,
-      "latency_ms": 0.0010830117389559746,
+      "latency_ms": 0.0010420335456728935,
       "error": null
     },
     {
@@ -66,37 +66,11 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0,
-      "latency_ms": 0.0005420297384262085,
+      "latency_ms": 0.0004159519448876381,
       "error": null
     },
     {
       "scenario_id": "S04",
-      "setup": "rules_ml",
-      "recommendation": "escalate",
-      "correct": true,
-      "claims": 0,
-      "cited_claims": 0,
-      "chat_total": 0,
-      "chat_passed": 0,
-      "cost_usd": 0.0,
-      "latency_ms": 0.0004169996827840805,
-      "error": null
-    },
-    {
-      "scenario_id": "S05",
-      "setup": "rules_ml",
-      "recommendation": "escalate",
-      "correct": true,
-      "claims": 0,
-      "cited_claims": 0,
-      "chat_total": 0,
-      "chat_passed": 0,
-      "cost_usd": 0.0,
-      "latency_ms": 0.000416068360209465,
-      "error": null
-    },
-    {
-      "scenario_id": "S06",
       "setup": "rules_ml",
       "recommendation": "escalate",
       "correct": true,
@@ -109,7 +83,7 @@
       "error": null
     },
     {
-      "scenario_id": "S07",
+      "scenario_id": "S05",
       "setup": "rules_ml",
       "recommendation": "escalate",
       "correct": true,
@@ -118,11 +92,24 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0,
-      "latency_ms": 0.0002919696271419525,
+      "latency_ms": 0.0004169996827840805,
       "error": null
     },
     {
-      "scenario_id": "S08",
+      "scenario_id": "S06",
+      "setup": "rules_ml",
+      "recommendation": "escalate",
+      "correct": true,
+      "claims": 0,
+      "cited_claims": 0,
+      "chat_total": 0,
+      "chat_passed": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 0.00024994369596242905,
+      "error": null
+    },
+    {
+      "scenario_id": "S07",
       "setup": "rules_ml",
       "recommendation": "escalate",
       "correct": true,
@@ -135,6 +122,19 @@
       "error": null
     },
     {
+      "scenario_id": "S08",
+      "setup": "rules_ml",
+      "recommendation": "escalate",
+      "correct": true,
+      "claims": 0,
+      "cited_claims": 0,
+      "chat_total": 0,
+      "chat_passed": 0,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0002919696271419525,
+      "error": null
+    },
+    {
       "scenario_id": "S09",
       "setup": "rules_ml",
       "recommendation": "monitor",
@@ -144,7 +144,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0,
-      "latency_ms": 0.0023330794647336006,
+      "latency_ms": 0.0011658994480967522,
       "error": null
     },
     {
@@ -157,7 +157,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0,
-      "latency_ms": 0.000459025613963604,
+      "latency_ms": 0.000500003807246685,
       "error": null
     },
     {
@@ -170,7 +170,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0,
-      "latency_ms": 0.0003330642357468605,
+      "latency_ms": 0.00037497375160455704,
       "error": null
     },
     {
@@ -196,7 +196,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0,
-      "latency_ms": 0.00024994369596242905,
+      "latency_ms": 0.00029208604246377945,
       "error": null
     },
     {
@@ -209,7 +209,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0,
-      "latency_ms": 0.0002080341801047325,
+      "latency_ms": 0.00024994369596242905,
       "error": null
     },
     {
@@ -222,7 +222,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0,
-      "latency_ms": 0.000250060111284256,
+      "latency_ms": 0.00016693957149982452,
       "error": null
     },
     {
@@ -235,7 +235,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0,
-      "latency_ms": 0.000250060111284256,
+      "latency_ms": 0.00016693957149982452,
       "error": null
     },
     {
@@ -248,7 +248,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0,
-      "latency_ms": 0.000250060111284256,
+      "latency_ms": 0.00016693957149982452,
       "error": null
     },
     {
@@ -261,7 +261,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0,
-      "latency_ms": 0.0002080341801047325,
+      "latency_ms": 0.000208965502679348,
       "error": null
     },
     {
@@ -274,7 +274,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0,
-      "latency_ms": 0.00020791776478290558,
+      "latency_ms": 0.00016693957149982452,
       "error": null
     },
     {
@@ -287,7 +287,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0,
-      "latency_ms": 0.00024994369596242905,
+      "latency_ms": 0.00016693957149982452,
       "error": null
     },
     {
@@ -300,7 +300,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0034909999999999997,
-      "latency_ms": 40773.37858490273,
+      "latency_ms": 40893.13845894113,
       "error": null
     },
     {
@@ -308,12 +308,12 @@
       "setup": "agents_routed",
       "recommendation": "escalate",
       "correct": true,
-      "claims": 5,
-      "cited_claims": 5,
+      "claims": 4,
+      "cited_claims": 4,
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.00358932,
-      "latency_ms": 36874.43320803065,
+      "latency_ms": 36628.029415025376,
       "error": null
     },
     {
@@ -326,7 +326,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0054098,
-      "latency_ms": 6120.400998948142,
+      "latency_ms": 6099.6548749683425,
       "error": null
     },
     {
@@ -334,12 +334,12 @@
       "setup": "agents_routed",
       "recommendation": "escalate",
       "correct": true,
-      "claims": 4,
-      "cited_claims": 4,
+      "claims": 5,
+      "cited_claims": 5,
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.00291314,
-      "latency_ms": 75830.12787499372,
+      "latency_ms": 77775.86991690099,
       "error": null
     },
     {
@@ -352,33 +352,33 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.00324925,
-      "latency_ms": 46443.97508303635,
+      "latency_ms": 48658.95770705305,
       "error": null
     },
     {
       "scenario_id": "S06",
       "setup": "agents_routed",
-      "recommendation": "monitor",
-      "correct": false,
+      "recommendation": "escalate",
+      "correct": true,
       "claims": 4,
       "cited_claims": 4,
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0052212000000000005,
-      "latency_ms": 6236.713000019081,
+      "latency_ms": 5731.589039945975,
       "error": null
     },
     {
       "scenario_id": "S07",
       "setup": "agents_routed",
-      "recommendation": "monitor",
-      "correct": false,
+      "recommendation": "escalate",
+      "correct": true,
       "claims": 4,
       "cited_claims": 4,
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.00318373,
-      "latency_ms": 47799.757082916796,
+      "latency_ms": 31744.01804005727,
       "error": null
     },
     {
@@ -386,12 +386,12 @@
       "setup": "agents_routed",
       "recommendation": "escalate",
       "correct": true,
-      "claims": 3,
-      "cited_claims": 3,
+      "claims": 4,
+      "cited_claims": 4,
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0030740000000000003,
-      "latency_ms": 41591.12541799899,
+      "latency_ms": 26345.747334029526,
       "error": null
     },
     {
@@ -399,12 +399,12 @@
       "setup": "agents_routed",
       "recommendation": "monitor",
       "correct": false,
-      "claims": 5,
-      "cited_claims": 5,
+      "claims": 3,
+      "cited_claims": 3,
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.00280346,
-      "latency_ms": 75555.69854190852,
+      "latency_ms": 75389.61275011301,
       "error": null
     },
     {
@@ -417,7 +417,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.00334307,
-      "latency_ms": 70286.0676247878,
+      "latency_ms": 70210.19570995495,
       "error": null
     },
     {
@@ -425,12 +425,12 @@
       "setup": "agents_routed",
       "recommendation": "monitor",
       "correct": false,
-      "claims": 4,
-      "cited_claims": 4,
+      "claims": 3,
+      "cited_claims": 3,
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0034451,
-      "latency_ms": 81102.64862484578,
+      "latency_ms": 81049.2075829329,
       "error": null
     },
     {
@@ -443,7 +443,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.00310737,
-      "latency_ms": 89828.88333300408,
+      "latency_ms": 60625.744833071716,
       "error": null
     },
     {
@@ -451,12 +451,12 @@
       "setup": "agents_routed",
       "recommendation": "monitor",
       "correct": true,
-      "claims": 4,
-      "cited_claims": 4,
+      "claims": 3,
+      "cited_claims": 3,
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.00303749,
-      "latency_ms": 50798.98458123673,
+      "latency_ms": 50393.68483284395,
       "error": null
     },
     {
@@ -464,25 +464,25 @@
       "setup": "agents_routed",
       "recommendation": "monitor",
       "correct": true,
-      "claims": 3,
-      "cited_claims": 3,
+      "claims": 4,
+      "cited_claims": 4,
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0032906100000000002,
-      "latency_ms": 27275.415872842073,
+      "latency_ms": 27132.166582064703,
       "error": null
     },
     {
       "scenario_id": "S15",
       "setup": "agents_routed",
-      "recommendation": "monitor",
+      "recommendation": "escalate",
       "correct": true,
       "claims": 4,
       "cited_claims": 4,
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.00335946,
-      "latency_ms": 29715.94587509986,
+      "latency_ms": 22977.168500135653,
       "error": null
     },
     {
@@ -495,7 +495,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.00281041,
-      "latency_ms": 19848.769498981535,
+      "latency_ms": 19861.53854115028,
       "error": null
     },
     {
@@ -508,7 +508,7 @@
       "chat_total": 1,
       "chat_passed": 1,
       "cost_usd": 0.0052534,
-      "latency_ms": 5615.687332044356,
+      "latency_ms": 5457.87962500006,
       "error": null
     },
     {
@@ -516,12 +516,12 @@
       "setup": "agents_routed",
       "recommendation": "monitor",
       "correct": false,
-      "claims": 5,
-      "cited_claims": 5,
+      "claims": 4,
+      "cited_claims": 4,
       "chat_total": 1,
       "chat_passed": 1,
       "cost_usd": 0.00333774,
-      "latency_ms": 23078.59950013552,
+      "latency_ms": 22665.26766603533,
       "error": null
     },
     {
@@ -534,7 +534,7 @@
       "chat_total": 1,
       "chat_passed": 1,
       "cost_usd": 0.0049870999999999995,
-      "latency_ms": 5281.903456991538,
+      "latency_ms": 5356.26337617822,
       "error": null
     },
     {
@@ -542,12 +542,12 @@
       "setup": "agents_routed",
       "recommendation": "monitor",
       "correct": true,
-      "claims": 4,
-      "cited_claims": 4,
+      "claims": 3,
+      "cited_claims": 3,
       "chat_total": 1,
-      "chat_passed": 0,
+      "chat_passed": 1,
       "cost_usd": 0.00330788,
-      "latency_ms": 27631.826459035277,
+      "latency_ms": 27471.587708013132,
       "error": null
     },
     {
@@ -555,12 +555,12 @@
       "setup": "agents_single",
       "recommendation": "escalate",
       "correct": true,
-      "claims": 4,
-      "cited_claims": 4,
+      "claims": 3,
+      "cited_claims": 3,
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0049904,
-      "latency_ms": 5174.501998769119,
+      "latency_ms": 4960.991624112241,
       "error": null
     },
     {
@@ -573,7 +573,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.004927,
-      "latency_ms": 5531.67745706439,
+      "latency_ms": 5379.724997787736,
       "error": null
     },
     {
@@ -586,7 +586,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0053369,
-      "latency_ms": 5908.130501150154,
+      "latency_ms": 5851.511291873641,
       "error": null
     },
     {
@@ -594,12 +594,12 @@
       "setup": "agents_single",
       "recommendation": "escalate",
       "correct": true,
-      "claims": 5,
-      "cited_claims": 5,
+      "claims": 4,
+      "cited_claims": 4,
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0038344,
-      "latency_ms": 5768.149792010896,
+      "latency_ms": 5566.114623996429,
       "error": null
     },
     {
@@ -607,42 +607,16 @@
       "setup": "agents_single",
       "recommendation": "escalate",
       "correct": true,
-      "claims": 3,
-      "cited_claims": 3,
-      "chat_total": 0,
-      "chat_passed": 0,
-      "cost_usd": 0.0048373999999999995,
-      "latency_ms": 9834.825708009303,
-      "error": null
-    },
-    {
-      "scenario_id": "S06",
-      "setup": "agents_single",
-      "recommendation": "monitor",
-      "correct": false,
       "claims": 4,
       "cited_claims": 4,
       "chat_total": 0,
       "chat_passed": 0,
-      "cost_usd": 0.0040805,
-      "latency_ms": 9630.36183306761,
+      "cost_usd": 0.0048373999999999995,
+      "latency_ms": 6799.021041910164,
       "error": null
     },
     {
-      "scenario_id": "S07",
-      "setup": "agents_single",
-      "recommendation": "monitor",
-      "correct": false,
-      "claims": 5,
-      "cited_claims": 5,
-      "chat_total": 0,
-      "chat_passed": 0,
-      "cost_usd": 0.0045172,
-      "latency_ms": 5952.574124242179,
-      "error": null
-    },
-    {
-      "scenario_id": "S08",
+      "scenario_id": "S06",
       "setup": "agents_single",
       "recommendation": "escalate",
       "correct": true,
@@ -650,8 +624,34 @@
       "cited_claims": 4,
       "chat_total": 0,
       "chat_passed": 0,
+      "cost_usd": 0.0040805,
+      "latency_ms": 11085.610667810775,
+      "error": null
+    },
+    {
+      "scenario_id": "S07",
+      "setup": "agents_single",
+      "recommendation": "escalate",
+      "correct": true,
+      "claims": 4,
+      "cited_claims": 4,
+      "chat_total": 0,
+      "chat_passed": 0,
+      "cost_usd": 0.0045172,
+      "latency_ms": 5190.710666043684,
+      "error": null
+    },
+    {
+      "scenario_id": "S08",
+      "setup": "agents_single",
+      "recommendation": "escalate",
+      "correct": true,
+      "claims": 5,
+      "cited_claims": 5,
+      "chat_total": 0,
+      "chat_passed": 0,
       "cost_usd": 0.0053948,
-      "latency_ms": 6000.637791851535,
+      "latency_ms": 5812.758540972136,
       "error": null
     },
     {
@@ -664,7 +664,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0052001,
-      "latency_ms": 6992.333502239548,
+      "latency_ms": 6261.385790960863,
       "error": null
     },
     {
@@ -677,7 +677,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0031208,
-      "latency_ms": 11834.378166999668,
+      "latency_ms": 9927.175666995347,
       "error": null
     },
     {
@@ -690,7 +690,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0014921000000000001,
-      "latency_ms": 9565.303666957654,
+      "latency_ms": 10524.868416942656,
       "error": null
     },
     {
@@ -703,7 +703,7 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0034533,
-      "latency_ms": 10291.642374889925,
+      "latency_ms": 10147.34237588942,
       "error": null
     },
     {
@@ -711,12 +711,12 @@
       "setup": "agents_single",
       "recommendation": "monitor",
       "correct": true,
-      "claims": 4,
-      "cited_claims": 4,
+      "claims": 3,
+      "cited_claims": 3,
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0053121,
-      "latency_ms": 6412.128999901004,
+      "latency_ms": 9260.558374074288,
       "error": null
     },
     {
@@ -729,20 +729,20 @@
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0048861,
-      "latency_ms": 6380.803126927465,
+      "latency_ms": 5259.470249823295,
       "error": null
     },
     {
       "scenario_id": "S15",
       "setup": "agents_single",
-      "recommendation": "monitor",
+      "recommendation": "escalate",
       "correct": true,
       "claims": 4,
       "cited_claims": 4,
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0052239999999999995,
-      "latency_ms": 8993.7489591036,
+      "latency_ms": 9072.032374222763,
       "error": null
     },
     {
@@ -750,12 +750,12 @@
       "setup": "agents_single",
       "recommendation": "monitor",
       "correct": true,
-      "claims": 4,
-      "cited_claims": 4,
+      "claims": 3,
+      "cited_claims": 3,
       "chat_total": 0,
       "chat_passed": 0,
       "cost_usd": 0.0020156,
-      "latency_ms": 9610.381916240789,
+      "latency_ms": 9866.092291858047,
       "error": null
     },
     {
@@ -768,7 +768,7 @@
       "chat_total": 1,
       "chat_passed": 1,
       "cost_usd": 0.0044683,
-      "latency_ms": 4939.291459131986,
+      "latency_ms": 4741.528709112667,
       "error": null
     },
     {
@@ -776,25 +776,25 @@
       "setup": "agents_single",
       "recommendation": "monitor",
       "correct": false,
-      "claims": 5,
-      "cited_claims": 5,
+      "claims": 4,
+      "cited_claims": 4,
       "chat_total": 1,
       "chat_passed": 1,
       "cost_usd": 0.0029265000000000003,
-      "latency_ms": 8572.916040957905,
+      "latency_ms": 8509.996125158854,
       "error": null
     },
     {
       "scenario_id": "S19",
       "setup": "agents_single",
-      "recommendation": "monitor",
-      "correct": false,
+      "recommendation": "escalate",
+      "correct": true,
       "claims": 4,
       "cited_claims": 4,
       "chat_total": 1,
       "chat_passed": 1,
       "cost_usd": 0.0049122,
-      "latency_ms": 8984.13341512531,
+      "latency_ms": 9612.208126150072,
       "error": null
     },
     {
@@ -807,7 +807,7 @@
       "chat_total": 1,
       "chat_passed": 1,
       "cost_usd": 0.0047986999999999995,
-      "latency_ms": 5714.836124004796,
+      "latency_ms": 5492.386541885324,
       "error": null
     }
   ]

@@ -1,0 +1,29 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1294,
+  "output": {
+    "summary": "The alerted address is flagged for a scam counterparty and a high ML risk score, matching a ScamSniffer list entry and showing high-velocity transaction patterns.",
+    "claims": [
+      {
+        "text": "The alerted address is on the ScamSniffer list as Fake_Phishing.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The model score for the alerted address is high at 0.81, with top factors including rapid fund movement and high transaction frequency.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "According to the policy, a counterparty on the ScamSniffer list warrants an escalate recommendation.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}
