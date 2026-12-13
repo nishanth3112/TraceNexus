@@ -132,3 +132,23 @@ def test_without_any_band_a_failed_decision_says_medium(monkeypatch: pytest.Monk
         load_alert(address_risk=None), Analyses(), EvidenceBook(), Events().append
     )
     assert report.risk_band == RiskBand.MEDIUM
+
+
+def test_an_escalated_list_hit_keeps_its_band_without_calling_the_case_low_risk(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    said = "One weak signal."
+    fake = FakeComplete(
+        lambda schema, messages: DecisionResult(
+            recommendation="monitor",
+            risk_band="low",
+            summary=said,
+            claims=[Claim(text="Listed.", evidence_ids=["E2"])],
+        )
+    )
+    monkeypatch.setattr(decision, "complete", fake)
+    alert = load_alert(reasons=[AlertReason.SCAM_COUNTERPARTY])
+    report = decision.run_decision(alert, Analyses(), book_with_two(), Events().append)
+    assert (report.recommendation, report.risk_band) == (Recommendation.ESCALATE, RiskBand.LOW)
+    added = report.summary.removesuffix(said)
+    assert "low" not in added.lower()
