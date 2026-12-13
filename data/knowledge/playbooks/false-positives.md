@@ -14,7 +14,7 @@ team_written: true
 - **Victims.** Addresses that received poisoning dust or had funds drained are victims, not suspects.
 - **Unsolicited transfers.** Anyone can send tokens to any address. Receiving a small unsolicited transfer from a listed address does not mean the receiver dealt with it.
 - **Stale lists.** An address removed from a list after the snapshot date may still match an old snapshot.
-- **Model scores.** The ML score is a probability from historical patterns, not a finding. New, low-activity addresses are scored with little data.
+- **Model scores.** The ML score ranks addresses by risk from historical patterns; it is not a probability of wrongdoing, and it is not a finding. New, low-activity addresses are scored with little data.
 
 ## How to check
 
