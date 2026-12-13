@@ -1,0 +1,37 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1245,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is present on the ScamSniffer list as Fake_Phishing and received 7,800 USDC from a counterparty. It also holds a medium ML risk score of 0.62. Per the policy guidelines, a counterparty on the ScamSniffer list must be escalated rather than monitored or closed.",
+    "claims": [
+      {
+        "text": "The flagged address received 7,800 USDC from counterparty 0x8234c08f2fe36541a35952be3fb8fbccfcb4b463.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is 0.62 placing it in the medium band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address is present on the ScamSniffer list as Fake_Phishing.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A counterparty on the ScamSniffer list is escalate, never monitor or close.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

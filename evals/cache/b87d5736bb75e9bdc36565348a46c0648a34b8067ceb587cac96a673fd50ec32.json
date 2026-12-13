@@ -1,0 +1,37 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1313,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is listed on the ScamSniffer list as a fake airdrop site. Policy guidelines state that any scam counterparty or list hit must be escalated rather than monitored or closed. Therefore, a human reviewer should examine the transaction details.",
+    "claims": [
+      {
+        "text": "The flagged address is on the ScamSniffer list as a fake airdrop site.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The address received 150 USDC from a counterparty.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is low at 0.20.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The team-written playbook mandates escalation for scam counterparty list hits regardless of low scores.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

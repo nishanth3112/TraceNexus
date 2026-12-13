@@ -1,0 +1,32 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1157,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "high",
+    "summary": "The flagged address received a transfer of 30,000 USDT and triggered a high ML risk score due to its limited transaction history and round amounts. Since the high ML score is the sole suspicious signal, the playbook advises monitoring rather than immediate escalation.",
+    "claims": [
+      {
+        "text": "The flagged address received 30,000 USDT from the counterparty.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The address has an ML risk score of 0.86 in the high band due to having only 4 transactions and 80% round amounts.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "A high ML score is a reason to look closer but should not be the sole basis for escalation without other independent signals.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ]
+      }
+    ]
+  }
+}

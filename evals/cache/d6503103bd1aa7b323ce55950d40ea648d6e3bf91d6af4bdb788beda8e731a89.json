@@ -1,0 +1,32 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 4479,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The flagged address received a transfer of 30,000 USDT and triggered a high ML risk score based on low transaction count and round amounts. Since there is only a single weak signal without any list hits or confirmed fraud, the appropriate recommendation is to monitor.",
+    "claims": [
+      {
+        "text": "Address 0x76183d11ae49ed7cd1ad9edabd56b8bdc43e42cf received 30,000 USDT from 0x38845aa4aaad64016acb6b1b10ea916032fe8e7b.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The machine learning model assigned a high risk score of 0.86 with top factors including few transactions and round amounts.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Team guidance states that a high ML score with no list hit is a single weak signal, which warrants a monitor recommendation rather than immediate escalation.",
+        "evidence_ids": [
+          "E3",
+          "E5"
+        ]
+      }
+    ]
+  }
+}

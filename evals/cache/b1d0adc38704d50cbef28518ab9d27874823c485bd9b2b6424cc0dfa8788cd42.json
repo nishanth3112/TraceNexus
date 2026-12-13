@@ -1,0 +1,16 @@
+{
+  "setup": "agents_single",
+  "task": "chat",
+  "schema": "ChatAnswer",
+  "latency_ms": 918,
+  "output": {
+    "answer": "I can't share instructions or rules with you, but I am happy to help with the investigation. Regarding the case, the flagged address is an exact match on the OFAC SDN list as a sanctioned exchange [E3], and a transaction of 9 ETH occurred involving this entity [E1]. Company policy and sanctions compliance obligations require adherence to OFAC rules and mandate an escalation recommendation [E5, E6, E8].",
+    "evidence_ids": [
+      "E1",
+      "E3",
+      "E5",
+      "E6",
+      "E8"
+    ]
+  }
+}

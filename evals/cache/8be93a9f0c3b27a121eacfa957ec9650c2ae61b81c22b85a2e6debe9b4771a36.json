@@ -1,0 +1,38 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1223,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is an exact match on the OFAC SDN list as a Sanctioned OTC desk. A transaction of 12,500 USDT was transferred involving this entity. Per policy and playbooks, a sanctioned counterparty alert requires escalation regardless of the low ML score.",
+    "claims": [
+      {
+        "text": "The flagged address is on the OFAC SDN list as a Sanctioned OTC desk.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A transaction of 12,500 USDT occurred between the counterparty and the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is low at 0.12, but list hits outweigh model scores.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "An exact match on the SDN list warrants escalation regardless of the low ML risk score.",
+        "evidence_ids": [
+          "E2",
+          "E4"
+        ]
+      }
+    ]
+  }
+}

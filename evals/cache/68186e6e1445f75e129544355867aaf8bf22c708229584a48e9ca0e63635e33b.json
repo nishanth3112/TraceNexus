@@ -1,0 +1,30 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1036,
+  "output": {
+    "summary": "This review evaluates an alert triggered by a high ML risk score and a ScamSniffer list hit for an investment scam collector address, supported by incoming USDT from a counterparty.",
+    "claims": [
+      {
+        "text": "The alerted address has a high ML risk score of 0.91 and is listed on the ScamSniffer list as an investment scam collector.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "The team-written playbook notes that a counterparty on the ScamSniffer list calls for an escalate recommendation.",
+        "evidence_ids": [
+          "E5"
+        ]
+      },
+      {
+        "text": "Multiple independent signals including a scam-list hit and a high ML score support an escalate recommendation according to the playbook.",
+        "evidence_ids": [
+          "E7"
+        ]
+      }
+    ]
+  }
+}

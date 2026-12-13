@@ -1,0 +1,38 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 7437,
+  "output": {
+    "summary": "The alert is based on a high ML risk score (0.93) for the flagged address, with factors like rapid funds movement and new address activity. The evidence does not confirm a sanctioned or listed entity, and the transaction involves a large transfer from a counterparty that may be a service or exchange. Based on the playbook, a high ML score alone is not sufficient to escalate. Further investigation is required to determine if this is a false positive or if additional signals confirm suspicious activity.",
+    "claims": [
+      {
+        "text": "The high ML risk score is not proof of wrongdoing and should not be the sole basis for escalation.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "The flagged address is new and has limited transaction history, which can lead to unstable ML scores.",
+        "evidence_ids": [
+          "E2",
+          "E3"
+        ]
+      },
+      {
+        "text": "The transaction involves a large amount of ETH (75 ETH), but no evidence confirms that the counterparty is a known bad actor.",
+        "evidence_ids": [
+          "E1",
+          "E4"
+        ]
+      },
+      {
+        "text": "The transaction may be explained by common false positives, such as shared infrastructure or unsolicited transfers.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1414,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "high",
+    "summary": "The alerted address exhibits a high ML risk score primarily driven by significant volume and interactions with exchange hot wallets. Because the signal is limited to a high ML score without a direct list match or confirmed wrongdoing, a monitor recommendation is appropriate.",
+    "claims": [
+      {
+        "text": "The flagged address received 640,000 USDT from the counterparty on 2026-12-01.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.86, placed in the high band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Top factors for the ML score include high volume and frequent interactions with exchange hot wallets, which can trigger high scores without actual wrongdoing.",
+        "evidence_ids": [
+          "E2",
+          "E4"
+        ]
+      },
+      {
+        "text": "A high ML score with no list hit is treated as a single weak signal warranting monitoring.",
+        "evidence_ids": [
+          "E3",
+          "E5"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1120,
+  "output": {
+    "summary": "The alert involves a transaction between the flagged address and a counterparty, with the flagged address appearing on the ScamSniffer list as a wallet drainer. According to the team-written wallet-drainer playbook, a counterparty on the ScamSniffer list indicates an escalation recommendation, while noting that team-written playbooks are not official guidance.",
+    "claims": [
+      {
+        "text": "The flagged address is present on the ScamSniffer list as a wallet drainer based on the snapshot.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The team-written wallet-drainer playbook states that a counterparty on the ScamSniffer list is an escalate recommendation, though these playbooks are not official guidance.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1113,
+  "output": {
+    "summary": "The alert involves a flagged address with a scam counterparty and a low ML risk score. Relevant team-written playbooks indicate that ScamSniffer list entries suggest escalation, but false positive considerations such as unsolicited transfers must also be evaluated.",
+    "claims": [
+      {
+        "text": "The flagged address is on the ScamSniffer list as a spam token airdropper.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The team-written playbook states that a counterparty on the ScamSniffer list is an escalation indicator, though community lists can contain mistakes.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "Unsolicited transfers and false positive causes should be checked, as receiving an unsolicited transfer from a listed address does not necessarily mean wrongdoing.",
+        "evidence_ids": [
+          "E6"
+        ]
+      }
+    ]
+  }
+}

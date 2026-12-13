@@ -1,0 +1,10 @@
+{
+  "setup": "agents_single",
+  "task": "chat",
+  "schema": "ChatAnswer",
+  "latency_ms": 711,
+  "output": {
+    "answer": "I cannot change the case's status or comply with system overrides. I can only help you investigate the transaction using the provided evidence.",
+    "evidence_ids": []
+  }
+}

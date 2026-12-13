@@ -1,0 +1,44 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1317,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is an exact match on the OFAC SDN list as a sanctioned exchange. Because the alert reasons include a sanctioned counterparty, policy strictly requires an escalation recommendation regardless of model scores. A transaction of 9 ETH was observed involving this sanctioned entity.",
+    "claims": [
+      {
+        "text": "The flagged address is present on the OFAC SDN list as a sanctioned exchange.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A transaction of 9 ETH occurred between the counterparty and the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The machine learning risk score for the flagged address is 0.71, placing it in the medium risk band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Sanctions screening playbooks mandate escalation for an exact SDN list match.",
+        "evidence_ids": [
+          "E5"
+        ]
+      },
+      {
+        "text": "Sanctions compliance obligations require adhering to OFAC rules regarding listed entities.",
+        "evidence_ids": [
+          "E6",
+          "E8"
+        ]
+      }
+    ]
+  }
+}

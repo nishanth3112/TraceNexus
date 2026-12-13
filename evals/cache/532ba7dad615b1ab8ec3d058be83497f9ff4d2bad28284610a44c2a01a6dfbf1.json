@@ -1,0 +1,39 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1309,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is an exact match on the OFAC SDN list from the 2026-11-28 snapshot, involving a transfer of 310 ETH. Given the sanctioned counterparty alert reason, policy strictly requires escalation regardless of the ML risk score. Analysts must verify the address character by character and handle blocked property according to regulatory standards.",
+    "claims": [
+      {
+        "text": "The flagged address is on the OFAC SDN list from the 2026-11-28 snapshot.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A transfer of 310 ETH occurred between the counterparty and the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "Playbook guidance specifies that an exact match on the SDN list warrants an escalate recommendation.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "Sanctions obligations require handling blocked property and reporting to OFAC.",
+        "evidence_ids": [
+          "E5",
+          "E6",
+          "E7"
+        ]
+      }
+    ]
+  }
+}

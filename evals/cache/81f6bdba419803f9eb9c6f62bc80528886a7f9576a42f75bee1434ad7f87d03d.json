@@ -1,0 +1,31 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1367,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The alerted address received a large USDT transfer from a counterparty and was flagged with a high ML risk score. However, the top factors indicate significant activity with exchange hot wallets, suggesting the high score may be driven by shared exchange infrastructure. Therefore, a monitor recommendation is appropriate given the single weak signal.",
+    "claims": [
+      {
+        "text": "The flagged address received 2,400,000 USDT from the counterparty on 2026-12-01.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk model assigns a high risk score of 0.86, with top factors including 92 percent of volume with labelled exchange hot wallets.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "A high ML score with no list hit represents a single weak signal, calling for a monitor recommendation.",
+        "evidence_ids": [
+          "E5"
+        ]
+      }
+    ]
+  }
+}

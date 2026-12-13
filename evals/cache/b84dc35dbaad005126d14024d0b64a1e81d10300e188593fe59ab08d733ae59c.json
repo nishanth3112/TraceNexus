@@ -1,0 +1,40 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 15909,
+  "output": {
+    "summary": "The alert is based on two factors: a counterparty on the ScamSniffer list and a high ML risk score. According to the team-written playbooks, a counterparty on the ScamSniffer list should be escalated unless other evidence shows it is a false positive. The high ML score indicates a pattern similar to known scam behaviors but is not definitive proof. Analysts should check if the address is a victim (e.g., received dust or was part of a phishing scheme) and whether the ScamSniffer listing is still current. If the evidence supports the scam pattern, the case should be escalated. If the evidence shows it is a false positive (e.g., shared infrastructure or a stale list entry), the case may be closed.",
+    "claims": [
+      {
+        "text": "A counterparty on the ScamSniffer list is a reason to escalate, as per the team-written playbook. This applies regardless of other signals unless other evidence explains it away.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ]
+      },
+      {
+        "text": "The high ML risk score (0.81) indicates a pattern similar to known scam behaviors, such as phishing or drainer-as-a-service schemes, but is not a definitive finding and should be treated as a signal to investigate further.",
+        "evidence_ids": [
+          "E2",
+          "E7"
+        ]
+      },
+      {
+        "text": "The address received funds from 184 distinct addresses in 7 days and sent funds within 3 minutes of receiving it, which are indicators of a phishing or drainer-as-a-service scheme, as per the playbook.",
+        "evidence_ids": [
+          "E2",
+          "E4"
+        ]
+      },
+      {
+        "text": "The team-written playbook warns that high ML scores for new addresses may be unstable and that shared infrastructure (e.g., exchange wallets) can lead to false positives. Analysts should check if this address is an exchange or a victim of phishing.",
+        "evidence_ids": [
+          "E2",
+          "E5",
+          "E7"
+        ]
+      }
+    ]
+  }
+}

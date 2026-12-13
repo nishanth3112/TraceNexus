@@ -1,0 +1,49 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1342,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is an exact match on the OFAC SDN list as a sanctioned exchange, and alert reasons explicitly include sanctioned_counterparty. An amount of 9 ETH was transferred from the counterparty to the flagged address. Because of the confirmed sanctions exposure and matching policy rules, we recommend escalation.",
+    "claims": [
+      {
+        "text": "A transfer of 9 ETH occurred between the counterparty and the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.71 with a medium band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address is on the OFAC SDN list as a sanctioned exchange.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "U.S. persons must block virtual currency of blocked persons and report it within 10 business days.",
+        "evidence_ids": [
+          "E5"
+        ]
+      },
+      {
+        "text": "An alert with reason sanctioned_counterparty requires an escalate recommendation.",
+        "evidence_ids": [
+          "E6"
+        ]
+      },
+      {
+        "text": "Sanctions obligations do not change because a transaction uses digital currency.",
+        "evidence_ids": [
+          "E8"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 5167,
+  "output": {
+    "summary": "The flagged address has been identified as a scam collector on the ScamSniffer list and is associated with a high ML risk score. These signals, especially the ScamSniffer list hit, suggest a strong likelihood of fraudulent activity. The playbook recommends escalation for cases involving scam-list hits, particularly when other evidence supports the claim.",
+    "claims": [
+      {
+        "text": "The counterparty 0xcc61980731f1a0c7b84c9db88d0292d43cfb2dd0 is on the ScamSniffer list as an Investment scam collector.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is high (0.91), indicating a high likelihood of fraudulent behavior based on historical patterns.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "A counterparty on the ScamSniffer list is a reason to escalate, even as a single transfer, as per the team-written playbook.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "The ML score is a probability and should not be the sole basis for escalation, but it can indicate the need for further review.",
+        "evidence_ids": [
+          "E6"
+        ]
+      }
+    ]
+  }
+}

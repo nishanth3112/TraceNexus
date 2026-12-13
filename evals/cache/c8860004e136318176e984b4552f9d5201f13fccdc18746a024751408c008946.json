@@ -1,0 +1,38 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 2498,
+  "output": {
+    "recommendation": "monitor",
+    "risk_band": "medium",
+    "summary": "The alerted address received 120 ETH from a counterparty and triggered a high ML risk score of 0.88. Because the alert is driven solely by a machine learning model score without any confirmed list hits or additional direct evidence of wrongdoing, the appropriate recommendation is to monitor.",
+    "claims": [
+      {
+        "text": "Address 0x54c40bede556d32151110d174d3b567dfaec4652 received 120 ETH from counterparty 0x3b88f77183cbe544a42ef9dde3b73d395df8e1be.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The machine learning risk score for the flagged address is 0.88, placing it in the high band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "A high ML score alone is not proof of wrongdoing and should not be used as the sole basis for escalation.",
+        "evidence_ids": [
+          "E3",
+          "E5"
+        ]
+      },
+      {
+        "text": "When there is only one weak signal like a high ML score with no list hit, the playbook recommends monitoring.",
+        "evidence_ids": [
+          "E5"
+        ]
+      }
+    ]
+  }
+}

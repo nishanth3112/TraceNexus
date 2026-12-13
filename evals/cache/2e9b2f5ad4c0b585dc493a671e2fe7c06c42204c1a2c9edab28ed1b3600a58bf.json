@@ -1,0 +1,37 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1217,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "We recommend escalation because the alerted address is on the ScamSniffer list and has a high machine learning risk score with rapid fund turnover. The address received a large USDT transfer from a scam counterparty. Human analysts should review this case for potential phishing or drainer activity.",
+    "claims": [
+      {
+        "text": "The flagged address is listed on the ScamSniffer list as Fake_Phishing.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The machine learning model assigned a high risk score of 0.81 due to rapid fund movement and high transaction frequency.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "A transaction of 4,200 USDT was transferred from the counterparty to the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "Policy dictates that a counterparty on the ScamSniffer list warrants an escalate recommendation.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

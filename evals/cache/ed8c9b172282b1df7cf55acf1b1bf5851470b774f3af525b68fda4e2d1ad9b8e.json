@@ -1,0 +1,32 @@
+{
+  "setup": "agents_routed",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 4912,
+  "output": {
+    "summary": "The alert involves a transfer from a counterparty on the ScamSniffer list, which is a strong signal for escalation. The receiving address has a low ML risk score, but the policy explicitly states that a counterparty on a scam list should never be monitored or closed. Analysts must assess the strength of other evidence and whether the ScamSniffer listing is accurate.",
+    "claims": [
+      {
+        "text": "The counterparty (0xf9ab3b770b79d124892c43b5c4a99fec6b0324e4) is on the ScamSniffer list as a spam token airdropper, which is a strong signal for escalation.",
+        "evidence_ids": [
+          "E3",
+          "E4"
+        ]
+      },
+      {
+        "text": "The ML risk score is low (0.30), but the policy explicitly states that a counterparty on a scam list should never be monitored or closed.",
+        "evidence_ids": [
+          "E2",
+          "E4"
+        ]
+      },
+      {
+        "text": "The transaction involved 900 USDC from the flagged counterparty to the receiving address, which should be followed to determine if there is a converging-victims pattern.",
+        "evidence_ids": [
+          "E1",
+          "E4"
+        ]
+      }
+    ]
+  }
+}

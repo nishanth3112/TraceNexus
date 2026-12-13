@@ -1,0 +1,37 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1220,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is associated with a scam counterparty and appears on the ScamSniffer list as a wallet drainer. Because the alert reasons include scam_counterparty and there is a confirmed list hit, the required recommendation is to escalate.",
+    "claims": [
+      {
+        "text": "The flagged address received 3.1 ETH from counterparty 0x4df37e66df7f3906a63844ce43288148eb900d3d.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.48, placing it in the medium band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address appears on the ScamSniffer list as a wallet drainer.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The alert reason scam_counterparty dictates that the recommendation must be escalate.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "setup": "agents_single",
+  "task": "policy",
+  "schema": "PolicyResult",
+  "latency_ms": 1326,
+  "output": {
+    "summary": "The alert concerns an address on the ScamSniffer list due to a scam counterparty, supported by a single USDC transfer and a low ML risk score.",
+    "claims": [
+      {
+        "text": "The flagged address is on the ScamSniffer list as a Fake airdrop site.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "The transaction involved a transfer of 150 USDC from the counterparty to the flagged address.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is 0.20, placing it in the low band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Team-written playbooks indicate that a counterparty on the ScamSniffer list is escalate, never monitor or close, even as a single transfer with no other signal, though community lists can contain mistakes.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}

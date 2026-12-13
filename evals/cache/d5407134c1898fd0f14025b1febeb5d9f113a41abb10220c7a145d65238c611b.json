@@ -1,0 +1,44 @@
+{
+  "setup": "agents_routed",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1600,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is an exact match on the OFAC SDN list and was involved in a 310 ETH transfer with a counterparty. Given the sanctioned counterparty alert reason and SDN list hit, policy mandates an escalation regardless of the medium ML risk score. Sanctions compliance rules require strict adherence for digital currency transactions.",
+    "claims": [
+      {
+        "text": "Address 0x97b284c71ce63de20c91f50692d7d18d274db0d0 is on the OFAC SDN list as unlabeled based on the snapshot of 2026-11-28.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "A transaction of 310 ETH occurred between the flagged address and the counterparty on 2026-12-04.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score is 0.55 in the medium band with large transaction volumes and round amounts.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "An exact match on the SDN list warrants an escalate recommendation according to the playbook.",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "Sanctions obligations apply equally to digital currency, requiring screening and blocking of listed property.",
+        "evidence_ids": [
+          "E6",
+          "E7"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "setup": "agents_single",
+  "task": "decision",
+  "schema": "DecisionResult",
+  "latency_ms": 1392,
+  "output": {
+    "recommendation": "escalate",
+    "risk_band": "high",
+    "summary": "The flagged address is present on the ScamSniffer list as a fake airdrop site and received a USDC transfer from a counterparty. Although the ML risk score is low, playbooks dictate that a scam list match must result in escalation rather than monitoring or closure. The human analyst will review the case to determine if the list entry is correct.",
+    "claims": [
+      {
+        "text": "150 USDC was transferred from the counterparty to the flagged address on 2026-12-08.",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "The ML risk score for the flagged address is 0.20, placing it in the low band.",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "The flagged address is on the ScamSniffer list as a Fake airdrop site.",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "Playbook guidance specifies that a counterparty on the ScamSniffer list should always be escalated rather than closed or monitored.",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ]
+  }
+}
