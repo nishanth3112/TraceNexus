@@ -2,7 +2,7 @@
 export function EvidenceChip({ id, known }: { id: string; known: boolean }) {
   if (!known) {
     return (
-      <span className="rounded bg-muted px-1 font-mono text-[11px] text-muted-foreground line-through">
+      <span className="rounded bg-muted px-1 font-mono text-xs text-muted-foreground line-through">
         {id}
       </span>
     )
@@ -16,7 +16,7 @@ export function EvidenceChip({ id, known }: { id: string; known: boolean }) {
         el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
         el?.animate([{ backgroundColor: 'var(--muted)' }, { backgroundColor: 'transparent' }], 1200)
       }}
-      className="rounded bg-primary/10 px-1 font-mono text-[11px] text-primary hover:bg-primary/20"
+      className="rounded bg-ice/12 px-1 font-mono text-xs text-ice hover:bg-ice/20"
     >
       {id}
     </a>

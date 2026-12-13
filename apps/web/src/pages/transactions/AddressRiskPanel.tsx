@@ -26,7 +26,7 @@ export function RiskDetails({ risk }: { risk: AddressRisk }) {
           <ul className="flex flex-col gap-1">
             {risk.list_hits.map((hit, i) => (
               <li key={`${hit.list}-${i}`} className="flex items-center gap-2 text-sm">
-                <Badge variant="destructive">
+                <Badge className="bg-signal text-signal-foreground">
                   {hit.list === 'ofac_sdn' ? 'OFAC SDN' : 'ScamSniffer'}
                 </Badge>
                 {hit.label ?? 'Unlabelled entry'}
@@ -43,7 +43,7 @@ export function RiskDetails({ risk }: { risk: AddressRisk }) {
             <li key={f.feature} className="flex items-start justify-between gap-3 text-sm">
               <span>{f.description}</span>
               <span
-                className={`tabular-nums ${f.contribution > 0 ? 'text-red-600' : 'text-emerald-600'}`}
+                className={`font-mono tabular-nums ${f.contribution > 0 ? 'text-signal' : 'text-muted-foreground'}`}
               >
                 {f.contribution > 0 ? '+' : ''}
                 {f.contribution.toFixed(2)}

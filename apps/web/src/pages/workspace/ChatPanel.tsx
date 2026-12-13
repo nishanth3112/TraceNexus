@@ -74,6 +74,7 @@ export function ChatPanel({ investigation }: { investigation: Investigation }) {
           <Button
             type="submit"
             size="icon"
+            className="size-11"
             aria-label="Send"
             disabled={!canChat || chat.isPending || !message.trim()}
           >

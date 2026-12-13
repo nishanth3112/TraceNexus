@@ -7,9 +7,9 @@ import { AlertQueue } from './AlertQueue'
 import { BreakdownCard } from './BreakdownCard'
 
 const BAND_BARS = {
-  high: 'h-full bg-red-500',
-  medium: 'h-full bg-amber-500',
-  low: 'h-full bg-emerald-500',
+  high: 'h-full bg-signal',
+  medium: 'h-full bg-amber',
+  low: 'h-full bg-muted-foreground',
 }
 
 function Stats({ s }: { s: DashboardSummary }) {

@@ -1,5 +1,6 @@
 import { CheckCircle2, Circle, Loader2 } from 'lucide-react'
 import type { AgentName, InvestigationEvent, InvestigationStatus } from '@/api/types'
+import { StatusBadge } from '@/components/badges'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { AGENT_LABELS, humanize } from '@/lib/format'
@@ -16,8 +17,8 @@ function stepState(agent: AgentName, events: InvestigationEvent[]): StepState {
 
 const ICONS = {
   pending: <Circle className="size-4 text-muted-foreground" />,
-  running: <Loader2 className="size-4 animate-spin text-primary" />,
-  done: <CheckCircle2 className="size-4 text-emerald-600" />,
+  running: <Loader2 className="size-4 animate-spin text-ice motion-reduce:animate-none" />,
+  done: <CheckCircle2 className="size-4 text-ice" />,
 }
 
 // model_call events carry {model, reason, fallback, cost_usd} (contract 3, AgentEvent).
@@ -26,11 +27,11 @@ function ModelCallDetails({ data }: { data: Record<string, unknown> }) {
   return (
     <span className="ml-1 inline-flex flex-wrap gap-1">
       {typeof data.model === 'string' && <Badge variant="outline">{data.model}</Badge>}
-      {data.fallback === true && <Badge variant="destructive">fallback</Badge>}
+      {data.fallback === true && <Badge className="bg-amber/12 text-amber">fallback</Badge>}
       {typeof data.reason === 'string' && (
         <span className="text-xs text-muted-foreground">{data.reason}</span>
       )}
-      {cost && <span className="text-xs text-muted-foreground tabular-nums">{cost}</span>}
+      {cost && <span className="font-mono text-xs text-muted-foreground tabular-nums">{cost}</span>}
     </span>
   )
 }
@@ -55,7 +56,7 @@ export function AgentTimeline({ events, status }: Props) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          Agent timeline <Badge variant="outline">{humanize(status)}</Badge>
+          Agent timeline <StatusBadge status={status} />
         </CardTitle>
       </CardHeader>
       <CardContent>

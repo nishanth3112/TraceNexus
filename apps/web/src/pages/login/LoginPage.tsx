@@ -73,7 +73,7 @@ export function LoginPage() {
               />
             </div>
             {error && <p className="text-sm text-destructive">{error}</p>}
-            <Button type="submit" disabled={busy}>
+            <Button type="submit" className="min-h-11" disabled={busy}>
               {busy ? 'Signing in…' : 'Sign in'}
             </Button>
             {USE_MOCKS && (

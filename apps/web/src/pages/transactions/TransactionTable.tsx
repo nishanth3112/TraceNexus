@@ -54,15 +54,17 @@ export function TransactionTable({ rows, onSelectAddress }: Props) {
                 onClick={() => onSelectAddress(tx.to_address)}
               />
             </TableCell>
-            <TableCell className="text-right tabular-nums">
+            <TableCell className="text-right font-mono tabular-nums">
               {formatTokenAmount(tx.value, tx.decimals)}{' '}
               <span className="text-muted-foreground">{tx.token}</span>
             </TableCell>
-            <TableCell className="text-right tabular-nums">{formatUsd(tx.value_usd)}</TableCell>
+            <TableCell className="text-right font-mono tabular-nums">
+              {formatUsd(tx.value_usd)}
+            </TableCell>
             <TableCell>
               {tx.alert_id ? (
                 <Link to={`/alerts/${tx.alert_id}`}>
-                  <Badge variant="destructive">Flagged</Badge>
+                  <Badge className="bg-signal text-signal-foreground">Flagged</Badge>
                 </Link>
               ) : null}
             </TableCell>

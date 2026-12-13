@@ -16,7 +16,11 @@ function Decided({ investigation }: { investigation: Investigation }) {
   return (
     <div className="flex flex-col gap-2 text-sm">
       <div className="flex items-center gap-2">
-        <Badge variant={d.decision === 'approve' ? 'default' : 'destructive'}>
+        <Badge
+          className={
+            d.decision === 'approve' ? 'bg-ice text-background' : 'bg-muted text-muted-foreground'
+          }
+        >
           {d.decision === 'approve' ? 'Approved' : 'Rejected (overridden)'}
         </Badge>
         <span className="text-muted-foreground">
@@ -73,11 +77,16 @@ export function DecisionPanel({ investigation }: { investigation: Investigation 
             </div>
             {decide.error && <p className="text-sm text-destructive">{decide.error.message}</p>}
             <div className="flex gap-2">
-              <Button onClick={() => submit('approve')} disabled={decide.isPending}>
+              <Button
+                className="min-h-11 px-4"
+                onClick={() => submit('approve')}
+                disabled={decide.isPending}
+              >
                 Approve
               </Button>
               <Button
-                variant="destructive"
+                variant="outline"
+                className="min-h-11 px-4"
                 onClick={() => submit('reject')}
                 disabled={decide.isPending}
               >

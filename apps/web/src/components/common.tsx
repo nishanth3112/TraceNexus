@@ -7,7 +7,9 @@ import { etherscanAddress, etherscanTx, shortHex } from '@/lib/format'
 export function PageHeader({ title, description }: { title: string; description?: string }) {
   return (
     <div className="mb-6">
-      <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+      <h1 className="font-display text-[30px] leading-tight font-semibold tracking-[-0.02em]">
+        {title}
+      </h1>
       {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
     </div>
   )
@@ -28,7 +30,7 @@ export function StatCard({
         <CardTitle className="text-sm font-normal text-muted-foreground">{label}</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="text-2xl font-semibold tabular-nums">{value}</div>
+        <div className="font-display text-2xl font-semibold tabular-nums">{value}</div>
         {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
       </CardContent>
     </Card>
@@ -57,7 +59,7 @@ export function HexLink({ value, kind, onClick }: HexLinkProps) {
         target="_blank"
         rel="noreferrer"
         aria-label="Open on Etherscan"
-        className="text-muted-foreground hover:text-foreground"
+        className="text-ice hover:text-foreground"
       >
         <ExternalLink className="size-3" />
       </a>

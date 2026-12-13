@@ -14,7 +14,7 @@ function StartButton({ alertId, status }: { alertId: string; status: Investigati
   if (session?.role !== 'analyst' || (status && status !== 'failed')) return null
   return (
     <div className="flex flex-col items-end gap-1">
-      <Button onClick={() => start.mutate()} disabled={start.isPending}>
+      <Button className="min-h-11 px-4" onClick={() => start.mutate()} disabled={start.isPending}>
         <Play /> {status === 'failed' ? 'Re-run investigation' : 'Start investigation'}
       </Button>
       {start.error && <span className="text-xs text-destructive">{start.error.message}</span>}

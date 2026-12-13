@@ -96,7 +96,7 @@ export function AlertQueue() {
                   <TableCell>
                     <RiskBadge band={alert.risk_band} score={alert.risk_score} />
                   </TableCell>
-                  <TableCell className="text-right tabular-nums">
+                  <TableCell className="text-right font-mono tabular-nums">
                     {formatUsd(alert.value_usd)}
                   </TableCell>
                   <TableCell>

@@ -1,9 +1,9 @@
 import { ExternalLink } from 'lucide-react'
 import type { Evidence, InvestigationReport, RiskBand } from '@/api/types'
-import { RiskBadge } from '@/components/badges'
+import { RecommendationBadge, RiskBadge } from '@/components/badges'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { humanize, RECOMMENDATION_LABELS } from '@/lib/format'
+import { humanize } from '@/lib/format'
 import { EvidenceChips } from './EvidenceChip'
 
 function EvidenceItem({ item }: { item: Evidence }) {
@@ -11,7 +11,7 @@ function EvidenceItem({ item }: { item: Evidence }) {
   return (
     <li id={`evidence-${item.id}`} className="scroll-mt-20 rounded-md border p-3">
       <div className="mb-1 flex flex-wrap items-center gap-2 text-xs">
-        <span className="font-mono font-semibold">{item.id}</span>
+        <span className="font-mono font-semibold text-ice">{item.id}</span>
         <Badge variant={citation ? 'default' : 'secondary'}>
           {citation ? 'Policy citation' : humanize(item.kind)}
         </Badge>
@@ -41,12 +41,9 @@ export function ReportPanel({ report, mlBand }: Props) {
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
         <div className="flex flex-wrap items-center gap-3">
-          <Badge
-            className="h-7 px-3 text-sm"
-            variant={report.recommendation === 'escalate' ? 'destructive' : 'default'}
-          >
-            Recommendation: {RECOMMENDATION_LABELS[report.recommendation]}
-          </Badge>
+          <span className="flex items-center gap-2 text-sm text-muted-foreground">
+            Recommendation <RecommendationBadge value={report.recommendation} />
+          </span>
           <span className="flex items-center gap-1 text-sm text-muted-foreground">
             Agents' risk <RiskBadge band={report.risk_band} />
           </span>
