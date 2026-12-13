@@ -33,11 +33,11 @@ const MAX_STAGGERED = 8
 
 // Props for an entering element; item 8 and later enter together with item 7. With reduced
 // motion the element just renders in place: MotionConfig stops slides but would still fade.
-export function enter(reduce: boolean, index = 0) {
+export function enter(reduce: boolean, index = 0, transition: Transition = spring.panel) {
   if (reduce) return { initial: false } as const
   return {
     initial: { opacity: 0, y: 10 },
     animate: { opacity: 1, y: 0 },
-    transition: { ...spring.panel, delay: Math.min(index, MAX_STAGGERED - 1) * STAGGER_S },
+    transition: { ...transition, delay: Math.min(index, MAX_STAGGERED - 1) * STAGGER_S },
   }
 }

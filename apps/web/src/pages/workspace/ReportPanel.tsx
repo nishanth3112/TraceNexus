@@ -1,29 +1,42 @@
 import { ExternalLink } from 'lucide-react'
+import { motion } from 'motion/react'
 import type { Evidence, InvestigationReport, RiskBand } from '@/api/types'
 import { RecommendationBadge, RiskBadge } from '@/components/badges'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { humanize } from '@/lib/format'
+import { enter, usePrefersReducedMotion } from '@/lib/motion'
 import { EvidenceChips } from './EvidenceChip'
 
-function EvidenceItem({ item }: { item: Evidence }) {
+function EvidenceItem({ item, index }: { item: Evidence; index: number }) {
   const citation = item.kind === 'policy_chunk'
+  const reduce = usePrefersReducedMotion()
   return (
-    <li id={`evidence-${item.id}`} className="scroll-mt-20 rounded-md border p-3">
+    <motion.li
+      id={`evidence-${item.id}`}
+      {...enter(reduce, index)}
+      className="scroll-mt-20 rounded-md border p-3 data-highlighted:border-ice data-highlighted:bg-ice/10"
+    >
       <div className="mb-1 flex flex-wrap items-center gap-2 text-xs">
         <span className="font-mono font-semibold text-ice">{item.id}</span>
-        <Badge variant={citation ? 'default' : 'secondary'}>
+        <Badge variant={citation ? 'outline' : 'secondary'}>
           {citation ? 'Policy citation' : humanize(item.kind)}
         </Badge>
         <span className="text-muted-foreground">{item.source}</span>
         {item.url && (
-          <a href={item.url} target="_blank" rel="noreferrer" aria-label="Open source">
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open source"
+            className="text-ice"
+          >
             <ExternalLink className="size-3" />
           </a>
         )}
       </div>
       <p className={citation ? 'border-l-2 pl-2 text-sm italic' : 'text-sm'}>{item.summary}</p>
-    </li>
+    </motion.li>
   )
 }
 
@@ -68,8 +81,8 @@ export function ReportPanel({ report, mlBand }: Props) {
         <section>
           <h3 className="mb-2 text-xs font-medium text-muted-foreground uppercase">Evidence</h3>
           <ol className="flex flex-col gap-2">
-            {report.evidence.map((item) => (
-              <EvidenceItem key={item.id} item={item} />
+            {report.evidence.map((item, i) => (
+              <EvidenceItem key={item.id} item={item} index={i} />
             ))}
           </ol>
         </section>

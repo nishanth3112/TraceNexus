@@ -1,7 +1,9 @@
 import { Loader2 } from 'lucide-react'
+import { AnimatePresence, motion } from 'motion/react'
 import type { AlertReason, InvestigationStatus, Recommendation, RiskBand } from '@/api/types'
 import { Badge } from '@/components/ui/badge'
 import { humanize, RECOMMENDATION_LABELS, REASON_LABELS } from '@/lib/format'
+import { spring, usePrefersReducedMotion } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 // Colour roles (docs/design.md): signal = high risk and list hits, amber = medium risk and
@@ -64,13 +66,25 @@ const STATUS_STYLES: Record<InvestigationStatus, string> = {
   failed: MUTED,
 }
 
+// When the status changes (say, after a decision) the new chip pops in; the first render doesn't.
 export function StatusBadge({ status }: { status: InvestigationStatus | null }) {
+  const reduce = usePrefersReducedMotion()
   if (!status) return <span className="text-xs text-muted-foreground">Not started</span>
   return (
-    <Badge variant="outline" className={STATUS_STYLES[status]}>
-      {status === 'running' && <Loader2 className="animate-spin motion-reduce:animate-none" />}
-      {humanize(status)}
-    </Badge>
+    <AnimatePresence initial={false} mode="wait">
+      <motion.span
+        key={status}
+        className="inline-flex"
+        initial={reduce ? false : { opacity: 0, scale: 0.85 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={spring.snap}
+      >
+        <Badge variant="outline" className={STATUS_STYLES[status]}>
+          {status === 'running' && <Loader2 className="animate-spin motion-reduce:animate-none" />}
+          {humanize(status)}
+        </Badge>
+      </motion.span>
+    </AnimatePresence>
   )
 }
 
@@ -85,7 +99,7 @@ export function RecommendationBadge({ value }: { value: Recommendation }) {
   return (
     <Badge
       variant="outline"
-      className={cn('h-7 px-3 text-sm font-semibold', RECOMMENDATION_STYLES[value])}
+      className={cn('h-8 px-3.5 text-base font-semibold', RECOMMENDATION_STYLES[value])}
     >
       {RECOMMENDATION_LABELS[value]}
     </Badge>

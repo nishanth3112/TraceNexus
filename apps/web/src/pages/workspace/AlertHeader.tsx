@@ -27,7 +27,7 @@ export function AlertHeader({ alert }: { alert: AlertDetail }) {
   return (
     <div className="flex flex-wrap items-start justify-between gap-4">
       <div className="flex flex-col gap-2">
-        <h1 className="flex flex-wrap items-center gap-2 text-2xl font-semibold tracking-tight">
+        <h1 className="flex flex-wrap items-center gap-2 font-display text-[30px] leading-tight font-semibold tracking-[-0.02em]">
           Investigation <HexLink value={alert.address} kind="address" />
         </h1>
         <div className="flex flex-wrap items-center gap-2 text-sm">
