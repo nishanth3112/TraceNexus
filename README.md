@@ -11,7 +11,7 @@ and draft a recommendation in which every claim cites evidence. The analyst appr
 
 **<https://trace-nexus.pages.dev>**
 
-Sign in as the read-only viewer: username `viewer`, password `VIEWER_PASSWORD`. The viewer sees
+Sign in as the read-only viewer: username `viewer`, password `tracenexus12345`. The viewer sees
 everything (the live Command Center, transfers, investigations, agent reasoning and evals) but
 can't start investigations or decide cases.
 
