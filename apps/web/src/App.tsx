@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { MotionConfig } from 'motion/react'
 import { lazy } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { ApiError } from '@/api/errors'
@@ -35,19 +36,21 @@ const queryClient = new QueryClient({
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <Routes>
-          <Route path="login" element={<LoginPage />} />
-          <Route element={<AppLayout />}>
-            <Route index element={<CommandCenter />} />
-            <Route path="transactions" element={<TransactionExplorer />} />
-            <Route path="investigations" element={<InvestigationList />} />
-            <Route path="alerts/:alertId" element={<InvestigationWorkspace />} />
-            <Route path="intelligence" element={<AgentIntelligence />} />
-            <Route path="*" element={<NotFound />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <MotionConfig reducedMotion="user">
+        <BrowserRouter>
+          <Routes>
+            <Route path="login" element={<LoginPage />} />
+            <Route element={<AppLayout />}>
+              <Route index element={<CommandCenter />} />
+              <Route path="transactions" element={<TransactionExplorer />} />
+              <Route path="investigations" element={<InvestigationList />} />
+              <Route path="alerts/:alertId" element={<InvestigationWorkspace />} />
+              <Route path="intelligence" element={<AgentIntelligence />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </MotionConfig>
     </QueryClientProvider>
   )
 }
