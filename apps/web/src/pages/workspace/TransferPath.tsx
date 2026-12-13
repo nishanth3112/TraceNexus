@@ -6,7 +6,9 @@ import { GrowBar } from '@/components/motion'
 import { formatTokenAmount, formatUsd } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
-function Node({ address, flagged }: { address: string; flagged: boolean }) {
+// The flagged node carries the alert's own badges (list-hit reasons and the model score).
+function Node({ address, alert }: { address: string; alert: AlertDetail }) {
+  const flagged = address.toLowerCase() === alert.address.toLowerCase()
   return (
     <div
       className={cn(
@@ -18,20 +20,24 @@ function Node({ address, flagged }: { address: string; flagged: boolean }) {
         {flagged ? 'Flagged address' : 'Address'}
       </span>
       <HexLink value={address} kind="address" />
+      {flagged && (
+        <div className="flex flex-wrap items-center gap-1">
+          <ReasonBadges reasons={alert.reasons} />
+          <RiskBadge band={alert.risk_band} score={alert.risk_score} />
+        </div>
+      )}
     </div>
   )
 }
 
-// Only the alert's own transfer: sender → receiver, nothing inferred beyond it. The flagged
-// address carries its badges (list-hit reasons and the model score) from the alert itself.
+// Only the alert's own transfer: sender → receiver, nothing inferred beyond it.
 export function TransferPath({ alert }: { alert: AlertDetail }) {
   const tx = alert.transaction
   if (!tx) return null
-  const flagged = alert.address.toLowerCase()
   return (
-    <section aria-label="Transfer path" className="flex flex-col gap-2">
+    <section aria-label="Transfer path">
       <div className="flex flex-wrap items-center gap-3">
-        <Node address={tx.from_address} flagged={tx.from_address.toLowerCase() === flagged} />
+        <Node address={tx.from_address} alert={alert} />
         <div className="flex min-w-40 flex-1 flex-col items-center gap-1">
           <span className="font-mono text-sm text-signal">
             {formatTokenAmount(tx.value, tx.decimals)} {tx.token}
@@ -44,12 +50,7 @@ export function TransferPath({ alert }: { alert: AlertDetail }) {
           </div>
           <span className="font-mono text-xs text-muted-foreground">{formatUsd(tx.value_usd)}</span>
         </div>
-        <Node address={tx.to_address} flagged={tx.to_address.toLowerCase() === flagged} />
-      </div>
-      <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-        Flagged address:
-        <ReasonBadges reasons={alert.reasons} />
-        <RiskBadge band={alert.risk_band} score={alert.risk_score} />
+        <Node address={tx.to_address} alert={alert} />
       </div>
     </section>
   )
